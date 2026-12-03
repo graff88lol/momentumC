@@ -41,46 +41,93 @@ static void draw_nozzle_world(Vector2 center_px, Vector2 thrust_dir, float throt
     DrawLineEx(p4, p3, 2.0f, GRAY);
 }
 
-void render_flight_scene(const Ship* ship) {
-    // Земля
-    DrawRectangle(0, (int)((22.0f - 1.0f) * PPM), 1280, (int)(2.0f * PPM), (Color){35, 55, 45, 255});
+static void draw_cannon_barrel(Vector2 center_px, Vector2 dir, float cooldown_ratio, float scale_px) {
+    Vector2 barrel_end = {
+        center_px.x + dir.x * scale_px * 0.72f,
+        center_px.y + dir.y * scale_px * 0.72f
+    };
+    DrawLineEx(center_px, barrel_end, scale_px * 0.22f, BLACK);
+    DrawLineEx(center_px, barrel_end, scale_px * 0.14f, LIGHTGRAY);
+    DrawCircleV(center_px, scale_px * 0.24f, DARKGRAY);
 
-    b2Rot rot = b2Body_GetRotation(ship->body_id);
-    float angle_deg = b2Rot_GetAngle(rot) * RAD2DEG;
-
-    // 1. Блоки
-    for (int i = 0; i < ship->block_count; i++) {
-        const ShipBlock* b = &ship->blocks[i];
-        if (!b->active) continue;
-
-        b2Vec2 world_pos = b2Body_GetWorldPoint(ship->body_id, (b2Vec2){(float)b->bp.gx, (float)b->bp.gy});
-        Rectangle rect = {world_pos.x * PPM, world_pos.y * PPM, PPM, PPM};
-        Vector2 origin = {PPM * 0.5f, PPM * 0.5f};
-
-        Color c = (b->bp.type == BLOCK_THRUSTER) ? DARKBLUE : ((b->bp.gx == 0 && b->bp.gy == 0) ? GOLD : GRAY);
-        DrawRectanglePro(rect, origin, angle_deg, c);
-    }
-
-    // 2. Сопла и огонь
-    for (int i = 0; i < ship->block_count; i++) {
-        const ShipBlock* b = &ship->blocks[i];
-        if (!b->active || b->bp.type != BLOCK_THRUSTER) continue;
-
-        b2Vec2 world_pos = b2Body_GetWorldPoint(ship->body_id, (b2Vec2){(float)b->bp.gx, (float)b->bp.gy});
-        b2Vec2 world_dir = b2Body_GetWorldVector(ship->body_id, b->thrust_dir);
-        draw_nozzle_world((Vector2){world_pos.x * PPM, world_pos.y * PPM}, (Vector2){world_dir.x, world_dir.y}, b->throttle, PPM);
-    }
-
-    // 3. Центр тяжести
-    b2Vec2 world_com = b2Body_GetWorldCenter(ship->body_id);
-    DrawCircle((int)(world_com.x * PPM), (int)(world_com.y * PPM), 5.0f, RED);
-    DrawCircleLines((int)(world_com.x * PPM), (int)(world_com.y * PPM), 8.0f, RED);
-
-    DrawText("[FLIGHT] WASD - Thrust | QE - Rotate | R - Randomize | X - Damage | TAB - Editor", 20, 20, 20, RAYWHITE);
+    Color status = (cooldown_ratio <= 0.0f) ? GREEN : RED;
+    DrawCircleV(center_px, scale_px * 0.10f, status);
 }
 
-void render_editor_scene(const ShipEditor* ed, Vector2 grid_center_px, float cell_size_px) {
-    // 1. Фоновая сетка
+void render_flight_scene(const Ship* ships, int ship_count, int active_ship_idx, const Projectile* projs, int max_projs) {
+    DrawRectangle(0, (int)((22.0f - 1.0f) * PPM), 1280, (int)(2.0f * PPM), (Color){35, 55, 45, 255});
+
+    for (int s = 0; s < ship_count; s++) {
+        const Ship* ship = &ships[s];
+        b2Rot rot = b2Body_GetRotation(ship->body_id);
+        float angle_deg = b2Rot_GetAngle(rot) * RAD2DEG;
+
+        for (int i = 0; i < ship->block_count; i++) {
+            const ShipBlock* b = &ship->blocks[i];
+            if (!b->active) continue;
+
+            b2Vec2 world_pos = b2Body_GetWorldPoint(ship->body_id, (b2Vec2){(float)b->bp.gx, (float)b->bp.gy});
+            Rectangle rect = {world_pos.x * PPM, world_pos.y * PPM, PPM, PPM};
+            Vector2 origin = {PPM * 0.5f, PPM * 0.5f};
+
+            Color c = GRAY;
+            if (b->bp.type == BLOCK_THRUSTER) c = DARKBLUE;
+            else if (b->bp.type == BLOCK_CANNON) c = MAROON;
+            else if (b->bp.gx == 0 && b->bp.gy == 0) c = (s == active_ship_idx) ? GOLD : ORANGE;
+
+            float hp_ratio = b->hp / b->max_hp;
+            c = ColorBrightness(c, -0.45f * (1.0f - hp_ratio));
+            DrawRectanglePro(rect, origin, angle_deg, c);
+        }
+
+        for (int i = 0; i < ship->block_count; i++) {
+            const ShipBlock* b = &ship->blocks[i];
+            if (!b->active) continue;
+
+            b2Vec2 world_pos = b2Body_GetWorldPoint(ship->body_id, (b2Vec2){(float)b->bp.gx, (float)b->bp.gy});
+            Vector2 pos_px = {world_pos.x * PPM, world_pos.y * PPM};
+
+            if (b->bp.type == BLOCK_THRUSTER) {
+                b2Vec2 world_dir = b2Body_GetWorldVector(ship->body_id, b->dir);
+                draw_nozzle_world(pos_px, (Vector2){world_dir.x, world_dir.y}, b->throttle, PPM);
+            } else if (b->bp.type == BLOCK_CANNON) {
+                b2Vec2 world_dir = b2Body_GetWorldVector(ship->body_id, b->dir);
+                draw_cannon_barrel(pos_px, (Vector2){world_dir.x, world_dir.y}, b->cooldown / CANNON_COOLDOWN, PPM);
+            }
+
+            if (b->hp < b->max_hp) {
+                float w = PPM * 0.8f;
+                float ratio = b->hp / b->max_hp;
+                DrawRectangle((int)(pos_px.x - w * 0.5f), (int)(pos_px.y - PPM * 0.65f), (int)w, 4, BLACK);
+                DrawRectangle((int)(pos_px.x - w * 0.5f), (int)(pos_px.y - PPM * 0.65f), (int)(w * ratio), 4, LIME);
+            }
+        }
+
+        b2Vec2 world_com = b2Body_GetWorldCenter(ship->body_id);
+        int cx = (int)(world_com.x * PPM);
+        int cy = (int)(world_com.y * PPM);
+        DrawCircle(cx, cy, 4.0f, RED);
+        if (s == active_ship_idx) {
+            DrawCircleLines(cx, cy, 12.0f, GREEN);
+        }
+    }
+
+    for (int i = 0; i < max_projs; i++) {
+        if (!projs[i].active) continue;
+        Vector2 p_px = {projs[i].pos.x * PPM, projs[i].pos.y * PPM};
+        Vector2 tail_px = {
+            (projs[i].pos.x - projs[i].vel.x * 0.03f) * PPM,
+            (projs[i].pos.y - projs[i].vel.y * 0.03f) * PPM
+        };
+        DrawLineEx(tail_px, p_px, 4.0f, ORANGE);
+        DrawCircleV(p_px, 3.5f, YELLOW);
+    }
+
+    DrawText(TextFormat("[FLIGHT - Ship #%d] WASD - Thrust | QE - Rotate | SPACE - Fire | C - Switch Ship | R - Randomize | TAB - Editor",
+             active_ship_idx + 1), 20, 20, 19, RAYWHITE);
+}
+
+void render_editor_scene(const ShipEditor* ed, int active_ship_idx, Vector2 grid_center_px, float cell_size_px) {
     for (int y = -GRID_RADIUS; y <= GRID_RADIUS; y++) {
         for (int x = -GRID_RADIUS; x <= GRID_RADIUS; x++) {
             int px = (int)(grid_center_px.x + x * cell_size_px - cell_size_px * 0.5f);
@@ -89,25 +136,28 @@ void render_editor_scene(const ShipEditor* ed, Vector2 grid_center_px, float cel
         }
     }
 
-    // 2. Установленные блоки чертежа
     for (int i = 0; i < ed->count; i++) {
         const BlueprintBlock* b = &ed->blocks[i];
         float cx = grid_center_px.x + b->gx * cell_size_px;
         float cy = grid_center_px.y + b->gy * cell_size_px;
 
-        Color c = (b->type == BLOCK_THRUSTER) ? DARKBLUE : ((b->gx == 0 && b->gy == 0) ? GOLD : GRAY);
+        Color c = GRAY;
+        if (b->type == BLOCK_THRUSTER) c = DARKBLUE;
+        else if (b->type == BLOCK_CANNON) c = MAROON;
+        else if (b->gx == 0 && b->gy == 0) c = GOLD;
+
         DrawRectangle((int)(cx - cell_size_px * 0.5f + 1), (int)(cy - cell_size_px * 0.5f + 1),
                       (int)cell_size_px - 2, (int)cell_size_px - 2, c);
 
+        Vector2 dir = {cosf(b->angle), sinf(b->angle)};
         if (b->type == BLOCK_THRUSTER) {
-            Vector2 dir = {cosf(b->thrust_angle), sinf(b->thrust_angle)};
             draw_nozzle_world((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
-            // Зеленая стрелка направления тяги в редакторе
             DrawLineEx((Vector2){cx, cy}, (Vector2){cx + dir.x * cell_size_px * 0.6f, cy + dir.y * cell_size_px * 0.6f}, 2.0f, GREEN);
+        } else if (b->type == BLOCK_CANNON) {
+            draw_cannon_barrel((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
         }
     }
 
-    // 3. Предпросмотр курсора под мышью
     Vector2 mouse = GetMousePosition();
     int gx = (int)roundf((mouse.x - grid_center_px.x) / cell_size_px);
     int gy = (int)roundf((mouse.y - grid_center_px.y) / cell_size_px);
@@ -116,22 +166,23 @@ void render_editor_scene(const ShipEditor* ed, Vector2 grid_center_px, float cel
         float cy = grid_center_px.y + gy * cell_size_px;
         DrawRectangleLinesEx((Rectangle){cx - cell_size_px * 0.5f, cy - cell_size_px * 0.5f, cell_size_px, cell_size_px}, 2.0f, YELLOW);
 
+        Vector2 dir = {cosf(ed->brush_angle), sinf(ed->brush_angle)};
         if (ed->selected_tool == BLOCK_THRUSTER) {
-            Vector2 dir = {cosf(ed->brush_angle), sinf(ed->brush_angle)};
             draw_nozzle_world((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
+        } else if (ed->selected_tool == BLOCK_CANNON) {
+            draw_cannon_barrel((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
         }
     }
 
-    // 4. Предпросмотр Центра Тяжести
     Vector2 com = editor_compute_com(ed);
     int com_x = (int)(grid_center_px.x + com.x * cell_size_px);
     int com_y = (int)(grid_center_px.y + com.y * cell_size_px);
     DrawCircle(com_x, com_y, 6.0f, RED);
     DrawCircleLines(com_x, com_y, 10.0f, RED);
 
-    // 5. Подсказки интерфейса
-    DrawText("[EDITOR] LMB - Place / Rotate Thruster | RMB - Delete | Wheel / QE - Brush Angle", 20, 20, 20, RAYWHITE);
-    DrawText(TextFormat("Tool: [1] Hull  [2] Thruster (%s) | R - Random Blueprint | TAB - Launch!",
-             ed->selected_tool == BLOCK_HULL ? "HULL" : "THRUSTER"), 20, 48, 20, SKYBLUE);
+    const char* tool_name = (ed->selected_tool == BLOCK_HULL) ? "HULL (40 HP)" :
+                            (ed->selected_tool == BLOCK_THRUSTER) ? "THRUSTER (15 HP)" : "CANNON (40 HP, 10 DMG)";
+    DrawText(TextFormat("[EDITOR - Ship #%d] LMB - Place / Rotate | RMB - Delete | Wheel / QE - Angle", active_ship_idx + 1), 20, 20, 20, RAYWHITE);
+    DrawText(TextFormat("Tool: [1] Hull  [2] Thruster  [3] Cannon -> %s | R - Random | TAB - Launch!", tool_name), 20, 48, 20, SKYBLUE);
 }
 

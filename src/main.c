@@ -18,12 +18,14 @@ static ShipCommand get_player_command(void) {
     else if (IsKeyDown(KEY_D)) cmd.move.x =  1.0f;
     else if (IsKeyDown(KEY_Q)) cmd.torque = -1.0f;
     else if (IsKeyDown(KEY_E)) cmd.torque =  1.0f;
+
+    if (IsKeyDown(KEY_SPACE))  cmd.fire = true;
     return cmd;
 }
 
 int main(void) {
     SetRandomSeed((unsigned int)time(NULL));
-    InitWindow(1280, 720, "MomentumC - Ship Editor & Flight");
+    InitWindow(1280, 720, "MomentumC - Multi-Ship & Cannons");
     SetTargetFPS(60);
 
     b2WorldDef world_def = b2DefaultWorldDef();
@@ -37,52 +39,74 @@ int main(void) {
     b2ShapeDef ground_shape = b2DefaultShapeDef();
     b2CreatePolygonShape(ground_id, &ground_shape, &ground_box);
 
-    ShipEditor editor;
-    editor_init(&editor);
+    const int SHIP_COUNT = 2;
+    Ship ships[MAX_SHIPS] = {0};
+    ShipEditor editors[MAX_SHIPS] = {0};
+    b2Vec2 spawn_positions[MAX_SHIPS] = {
+        {10.0f, 10.0f},
+        {30.0f, 10.0f}
+    };
 
-    Ship ship = {0};
-    b2Vec2 spawn_pos = {20.0f, 10.0f};
-    ship_build_from_blueprint(world_id, &ship, editor.blocks, editor.count, spawn_pos);
+    for (int i = 0; i < SHIP_COUNT; i++) {
+        editor_init(&editors[i], 7, 2);
+        ship_build_from_blueprint(world_id, &ships[i], editors[i].blocks, editors[i].count, spawn_positions[i]);
+    }
+
+    Projectile projectiles[MAX_PROJECTILES] = {0};
+    int active_ship = 0;
 
     GameMode mode = MODE_FLIGHT;
     Vector2 editor_center = {640.0f, 380.0f};
     float editor_cell_px = 44.0f;
+    float dt = 1.0f / 60.0f;
 
     while (!WindowShouldClose()) {
-        // Переключение между полетом и редактором
+        if (IsKeyPressed(KEY_C)) {
+            active_ship = (active_ship + 1) % SHIP_COUNT;
+        }
+
         if (IsKeyPressed(KEY_TAB)) {
             if (mode == MODE_FLIGHT) {
                 mode = MODE_EDITOR;
             } else {
-                ship_build_from_blueprint(world_id, &ship, editor.blocks, editor.count, spawn_pos);
+                ship_build_from_blueprint(world_id, &ships[active_ship], editors[active_ship].blocks, editors[active_ship].count, spawn_positions[active_ship]);
                 mode = MODE_FLIGHT;
             }
         }
 
         if (mode == MODE_FLIGHT) {
             if (IsKeyPressed(KEY_R)) {
-                ship_generate_random_blueprint(editor.blocks, &editor.count, 15, 8);
-                ship_build_from_blueprint(world_id, &ship, editor.blocks, editor.count, spawn_pos);
-            }
-            if (IsKeyPressed(KEY_X)) {
-                ship_remove_random_thruster(&ship);
+                for (int i = 0; i < SHIP_COUNT; i++) {
+                    ship_generate_random_blueprint(editors[i].blocks, &editors[i].count, 15, 7, 2);
+                    ship_build_from_blueprint(world_id, &ships[i], editors[i].blocks, editors[i].count, spawn_positions[i]);
+                }
             }
 
-            ShipCommand cmd = get_player_command();
-            ship_execute_command(&ship, cmd);
-            ship_apply_thrust(&ship);
-            b2World_Step(world_id, 1.0f / 60.0f, 4);
+            for (int i = 0; i < SHIP_COUNT; i++) {
+                ShipCommand cmd = {0};
+                if (i == active_ship) {
+                    cmd = get_player_command();
+                } else {
+                    b2Vec2 pos = b2Body_GetPosition(ships[i].body_id);
+                    if (pos.y > 11.0f) cmd.move.y = -1.0f;
+                }
+                ship_update_and_execute(world_id, &ships[i], cmd, projectiles, MAX_PROJECTILES, dt);
+                ship_apply_thrust(&ships[i]);
+            }
+
+            projectiles_update(world_id, projectiles, MAX_PROJECTILES, ships, SHIP_COUNT, dt);
+            b2World_Step(world_id, dt, 4);
         } else {
-            editor_update(&editor, editor_center, editor_cell_px);
+            editor_update(&editors[active_ship], editor_center, editor_cell_px);
         }
 
         BeginDrawing();
         ClearBackground((Color){18, 22, 28, 255});
 
         if (mode == MODE_FLIGHT) {
-            render_flight_scene(&ship);
+            render_flight_scene(ships, SHIP_COUNT, active_ship, projectiles, MAX_PROJECTILES);
         } else {
-            render_editor_scene(&editor, editor_center, editor_cell_px);
+            render_editor_scene(&editors[active_ship], active_ship, editor_center, editor_cell_px);
         }
 
         EndDrawing();

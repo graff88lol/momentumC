@@ -1,11 +1,11 @@
 #include "editor.h"
 #include <math.h>
 
-void editor_init(ShipEditor* ed) {
+void editor_init(ShipEditor* ed, int thrusters, int cannons) {
     *ed = (ShipEditor){0};
     ed->selected_tool = BLOCK_THRUSTER;
     ed->brush_angle = -PI / 2.0f;
-    ship_generate_random_blueprint(ed->blocks, &ed->count, 15, 8);
+    ship_generate_random_blueprint(ed->blocks, &ed->count, 15, thrusters, cannons);
 }
 
 static int find_block_at(const ShipEditor* ed, int gx, int gy) {
@@ -16,8 +16,9 @@ static int find_block_at(const ShipEditor* ed, int gx, int gy) {
 }
 
 void editor_update(ShipEditor* ed, Vector2 grid_center_px, float cell_size_px) {
-    if (IsKeyPressed(KEY_ONE)) ed->selected_tool = BLOCK_HULL;
-    if (IsKeyPressed(KEY_TWO)) ed->selected_tool = BLOCK_THRUSTER;
+    if (IsKeyPressed(KEY_ONE))   ed->selected_tool = BLOCK_HULL;
+    if (IsKeyPressed(KEY_TWO))   ed->selected_tool = BLOCK_THRUSTER;
+    if (IsKeyPressed(KEY_THREE)) ed->selected_tool = BLOCK_CANNON;
 
     float wheel = GetMouseWheelMove();
     if (wheel != 0.0f) {
@@ -27,7 +28,7 @@ void editor_update(ShipEditor* ed, Vector2 grid_center_px, float cell_size_px) {
     if (IsKeyPressed(KEY_E)) ed->brush_angle += 45.0f * DEG2RAD;
 
     if (IsKeyPressed(KEY_R)) {
-        ship_generate_random_blueprint(ed->blocks, &ed->count, 15, 8);
+        ship_generate_random_blueprint(ed->blocks, &ed->count, 15, 7, 2);
     }
 
     Vector2 mouse = GetMousePosition();
@@ -40,15 +41,15 @@ void editor_update(ShipEditor* ed, Vector2 grid_center_px, float cell_size_px) {
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
         if (idx >= 0) {
-            if (ed->blocks[idx].type == BLOCK_THRUSTER) {
-                ed->blocks[idx].thrust_angle += 45.0f * DEG2RAD;
+            if (ed->blocks[idx].type == BLOCK_THRUSTER || ed->blocks[idx].type == BLOCK_CANNON) {
+                ed->blocks[idx].angle += 45.0f * DEG2RAD;
             }
         } else if (ed->count < MAX_BLOCKS) {
             BlueprintBlock nb = {
                 .gx = gx,
                 .gy = gy,
                 .type = ed->selected_tool,
-                .thrust_angle = ed->brush_angle,
+                .angle = ed->brush_angle,
                 .max_force = (ed->selected_tool == BLOCK_THRUSTER) ? 45.0f : 0.0f
             };
             ed->blocks[ed->count++] = nb;
@@ -72,3 +73,4 @@ Vector2 editor_compute_com(const ShipEditor* ed) {
     }
     return (Vector2){sx / (float)ed->count, sy / (float)ed->count};
 }
+
