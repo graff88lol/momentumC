@@ -1,0 +1,27 @@
+# Сборка CMake и бинарники
+build/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+highfleet_proto
+
+# Скачанные зависимости (подтягиваются через Makefile)
+deps/
+
+# Кэш компиляторов и IDE (VS Code, CLion, Vim/Neovim)
+.cache/
+compile_commands.json
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
