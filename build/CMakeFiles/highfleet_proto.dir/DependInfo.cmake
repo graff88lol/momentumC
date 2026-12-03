@@ -8,7 +8,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/g_raff/Projects/momentumC/src/editor.c" "CMakeFiles/highfleet_proto.dir/src/editor.c.o" "gcc" "CMakeFiles/highfleet_proto.dir/src/editor.c.o.d"
   "/home/g_raff/Projects/momentumC/src/main.c" "CMakeFiles/highfleet_proto.dir/src/main.c.o" "gcc" "CMakeFiles/highfleet_proto.dir/src/main.c.o.d"
+  "/home/g_raff/Projects/momentumC/src/render.c" "CMakeFiles/highfleet_proto.dir/src/render.c.o" "gcc" "CMakeFiles/highfleet_proto.dir/src/render.c.o.d"
+  "/home/g_raff/Projects/momentumC/src/ship.c" "CMakeFiles/highfleet_proto.dir/src/ship.c.o" "gcc" "CMakeFiles/highfleet_proto.dir/src/ship.c.o.d"
   "" "highfleet_proto" "gcc" "CMakeFiles/highfleet_proto.dir/link.d"
   )
 

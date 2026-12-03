@@ -1,23 +1,45 @@
-BUILD_DIR = build
-TARGET = $(BUILD_DIR)/highfleet_proto
+PROJECT    := highfleet_proto
+BUILD_DIR  := build
+SRC_DIR    := src
+DEPS_DIR   := deps
+TARGET     := $(BUILD_DIR)/$(PROJECT)
 
-all: $(TARGET)
+# Автоматически находим все исходники и заголовки
+SRCS       := $(wildcard $(SRC_DIR)/*.c)
+HDRS       := $(wildcard $(SRC_DIR)/*.h)
 
-# Автоматически клонируем зависимости, если папок еще нет
-deps/raylib:
-	mkdir -p deps
-	git clone --depth 1 --branch 6.2 https://github.com deps/raylib
+# Версии зависимостей
+RAYLIB_TAG := 6.2
+BOX2D_TAG  := v3.2.0
 
-deps/box2d:
-	mkdir -p deps
-	git clone --depth 1 --branch v3.2.0 https://github.com deps/box2d
+NPROC      := $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 
-deps: deps/raylib deps/box2d
+.PHONY: all run debug release clean distclean
 
-# Конфигурируем CMake и компилируем
-$(TARGET): deps src/main.c CMakeLists.txt
+all: release
+
+# Скачиваем зависимости только если папок еще нет
+$(DEPS_DIR)/raylib:
+	@mkdir -p $(DEPS_DIR)
+	git clone --depth 1 --branch $(RAYLIB_TAG) https://github.com $@
+
+$(DEPS_DIR)/box2d:
+	@mkdir -p $(DEPS_DIR)
+	git clone --depth 1 --branch $(BOX2D_TAG) https://github.com $@
+
+# Конфигурация CMake запускается только при изменении CMakeLists.txt или списка файлов
+$(BUILD_DIR)/Makefile: CMakeLists.txt $(SRCS) $(DEPS_DIR)/raylib $(DEPS_DIR)/box2d
 	cmake -B $(BUILD_DIR) -DCMAKE_BUILD_TYPE=Release
-	cmake --build $(BUILD_DIR) -j$$(nproc)
+
+# Сборка бинарника
+$(TARGET): $(BUILD_DIR)/Makefile $(SRCS) $(HDRS)
+	cmake --build $(BUILD_DIR) -j$(NPROC)
+
+release: $(TARGET)
+
+debug: $(DEPS_DIR)/raylib $(DEPS_DIR)/box2d
+	cmake -B $(BUILD_DIR) -DCMAKE_BUILD_TYPE=Debug
+	cmake --build $(BUILD_DIR) -j$(NPROC)
 
 run: $(TARGET)
 	./$(TARGET)
@@ -26,7 +48,5 @@ clean:
 	rm -rf $(BUILD_DIR)
 
 distclean: clean
-	rm -rf deps
-
-.PHONY: all deps run clean distclean
+	rm -rf $(DEPS_DIR)
 

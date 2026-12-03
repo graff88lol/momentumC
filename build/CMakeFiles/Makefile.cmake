@@ -11,6 +11,8 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/3.31.5/CMakeCCompiler.cmake"
   "CMakeFiles/3.31.5/CMakeCXXCompiler.cmake"
   "CMakeFiles/3.31.5/CMakeSystem.cmake"
+  "CMakeFiles/VerifyGlobs.cmake"
+  "CMakeFiles/cmake.verify_globs"
   "deps/box2d/src/box2d.pc.gen"
   "/home/g_raff/Projects/momentumC/deps/box2d/CMakeLists.txt"
   "/home/g_raff/Projects/momentumC/deps/box2d/src/CMakeLists.txt"

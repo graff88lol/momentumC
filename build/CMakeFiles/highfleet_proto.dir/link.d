@@ -2,7 +2,10 @@ highfleet_proto: \
   /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o \
   /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o \
   /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o \
+  CMakeFiles/highfleet_proto.dir/src/editor.c.o \
   CMakeFiles/highfleet_proto.dir/src/main.c.o \
+  CMakeFiles/highfleet_proto.dir/src/render.c.o \
+  CMakeFiles/highfleet_proto.dir/src/ship.c.o \
   deps/raylib/raylib/libraylib.a \
   deps/box2d/src/libbox2d.a \
   /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/libm.so \
@@ -73,7 +76,13 @@ highfleet_proto: \
 
 /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o:
 
+CMakeFiles/highfleet_proto.dir/src/editor.c.o:
+
 CMakeFiles/highfleet_proto.dir/src/main.c.o:
+
+CMakeFiles/highfleet_proto.dir/src/render.c.o:
+
+CMakeFiles/highfleet_proto.dir/src/ship.c.o:
 
 deps/raylib/raylib/libraylib.a:
 

@@ -39,8 +39,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz"
     cmakeVariables:
       CMAKE_C_FLAGS: ""
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -49,14 +49,14 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_433a0/fast
-        gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_433a0.dir/build.make CMakeFiles/cmTC_433a0.dir/build
-        gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb'
-        Building C object CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o
-        /usr/bin/cc   -v -o CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o -c /usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_59bce/fast
+        gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_59bce.dir/build.make CMakeFiles/cmTC_59bce.dir/build
+        gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz'
+        Building C object CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o
+        /usr/bin/cc   -v -o CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o -c /usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c
         Using built-in specs.
         COLLECT_GCC=/usr/bin/cc
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -66,8 +66,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_433a0.dir/'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_433a0.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cc1F29qM.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_59bce.dir/'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_59bce.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccgXJhRr.s
         GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)
         	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -84,14 +84,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: b220a7f1a1f69970d969d254ad9ec166
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_433a0.dir/'
-         as -v --64 -o CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o /tmp/cc1F29qM.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_59bce.dir/'
+         as -v --64 -o CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o /tmp/ccgXJhRr.s
         GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.'
-        Linking C executable cmTC_433a0
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_433a0.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_59bce
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_59bce.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/cc
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper
@@ -104,15 +104,15 @@ events:
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_433a0' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_433a0.'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccZfnXzg.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_433a0 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_59bce' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_59bce.'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccPfKJQs.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_59bce /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
         collect2 version 13.3.0
-        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccZfnXzg.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_433a0 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccPfKJQs.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_59bce /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
         GNU ld (GNU Binutils for Ubuntu) 2.42
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_433a0' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_433a0.'
-        /usr/bin/cc  -v -Wl,-v CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o -o cmTC_433a0
-        gmake[2]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb'
-        gmake[1]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_59bce' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_59bce.'
+        /usr/bin/cc  -v -Wl,-v CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o -o cmTC_59bce
+        gmake[2]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz'
+        gmake[1]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz'
         
       exitCode: 0
   -
@@ -147,14 +147,14 @@ events:
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
-        ignore line: [Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb']
+        ignore line: [Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_433a0/fast]
-        ignore line: [gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb']
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_433a0.dir/build.make CMakeFiles/cmTC_433a0.dir/build]
-        ignore line: [gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-FVF0Rb']
-        ignore line: [Building C object CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o]
-        ignore line: [/usr/bin/cc   -v -o CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o -c /usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_59bce/fast]
+        ignore line: [gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz']
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_59bce.dir/build.make CMakeFiles/cmTC_59bce.dir/build]
+        ignore line: [gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-jeCmMz']
+        ignore line: [Building C object CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/cc   -v -o CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o -c /usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/cc]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -164,8 +164,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_433a0.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_433a0.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cc1F29qM.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_59bce.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_59bce.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccgXJhRr.s]
         ignore line: [GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)]
         ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -182,14 +182,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: b220a7f1a1f69970d969d254ad9ec166]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_433a0.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o /tmp/cc1F29qM.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_59bce.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o /tmp/ccgXJhRr.s]
         ignore line: [GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.']
-        ignore line: [Linking C executable cmTC_433a0]
-        ignore line: [/usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_433a0.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_59bce]
+        ignore line: [/usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_59bce.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/cc]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper]
@@ -202,13 +202,13 @@ events:
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_433a0' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_433a0.']
-        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccZfnXzg.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_433a0 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_59bce' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_59bce.']
+        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccPfKJQs.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_59bce /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccZfnXzg.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccPfKJQs.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -226,7 +226,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_433a0] ==> ignore
+          arg [cmTC_59bce] ==> ignore
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
@@ -239,7 +239,7 @@ events:
           arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
           arg [-L/usr/lib/gcc/x86_64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/13/../../..]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o] ==> ignore
           arg [-lgcc] ==> lib [gcc]
           arg [--push-state] ==> ignore
           arg [--as-needed] ==> ignore
@@ -254,7 +254,7 @@ events:
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
         ignore line: [collect2 version 13.3.0]
-        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccZfnXzg.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_433a0 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_433a0.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccPfKJQs.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_59bce /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_59bce.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
         linker tool for 'C': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> [/usr/lib/x86_64-linux-gnu/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> [/usr/lib/x86_64-linux-gnu/crti.o]
@@ -314,8 +314,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -325,14 +325,14 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_631e6/fast
-        gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_631e6.dir/build.make CMakeFiles/cmTC_631e6.dir/build
-        gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx'
-        Building CXX object CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -v -o CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o -c /usr/local/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_cd9f1/fast
+        gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_cd9f1.dir/build.make CMakeFiles/cmTC_cd9f1.dir/build
+        gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD'
+        Building CXX object CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -v -o CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o -c /usr/local/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -342,8 +342,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_631e6.dir/'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/local/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_631e6.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cc4eqWGV.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cd9f1.dir/'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/local/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_cd9f1.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccomFHaC.s
         GNU C++17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)
         	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -364,14 +364,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: 7896445e4990772fdae9dc0659a99266
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_631e6.dir/'
-         as -v --64 -o CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc4eqWGV.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cd9f1.dir/'
+         as -v --64 -o CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccomFHaC.s
         GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_631e6
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_631e6.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_cd9f1
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cd9f1.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper
@@ -384,15 +384,15 @@ events:
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_631e6' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_631e6.'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRgPP1H.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_631e6 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_cd9f1' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_cd9f1.'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccYfr0gz.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_cd9f1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
         collect2 version 13.3.0
-        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRgPP1H.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_631e6 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccYfr0gz.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_cd9f1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
         GNU ld (GNU Binutils for Ubuntu) 2.42
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_631e6' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_631e6.'
-        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_631e6
-        gmake[2]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx'
-        gmake[1]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_cd9f1' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_cd9f1.'
+        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_cd9f1
+        gmake[2]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD'
+        gmake[1]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD'
         
       exitCode: 0
   -
@@ -433,14 +433,14 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
-        ignore line: [Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx']
+        ignore line: [Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_631e6/fast]
-        ignore line: [gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx']
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_631e6.dir/build.make CMakeFiles/cmTC_631e6.dir/build]
-        ignore line: [gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-4VOOFx']
-        ignore line: [Building CXX object CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o -c /usr/local/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_cd9f1/fast]
+        ignore line: [gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD']
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_cd9f1.dir/build.make CMakeFiles/cmTC_cd9f1.dir/build]
+        ignore line: [gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y6bGoD']
+        ignore line: [Building CXX object CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o -c /usr/local/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -450,8 +450,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_631e6.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/local/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_631e6.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cc4eqWGV.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cd9f1.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/local/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_cd9f1.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccomFHaC.s]
         ignore line: [GNU C++17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)]
         ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -472,14 +472,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 7896445e4990772fdae9dc0659a99266]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_631e6.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc4eqWGV.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cd9f1.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccomFHaC.s]
         ignore line: [GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_631e6]
-        ignore line: [/usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_631e6.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_cd9f1]
+        ignore line: [/usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cd9f1.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper]
@@ -492,13 +492,13 @@ events:
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_631e6' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_631e6.']
-        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRgPP1H.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_631e6 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_cd9f1' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_cd9f1.']
+        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccYfr0gz.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_cd9f1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccRgPP1H.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccYfr0gz.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -516,7 +516,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_631e6] ==> ignore
+          arg [cmTC_cd9f1] ==> ignore
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
@@ -529,7 +529,7 @@ events:
           arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
           arg [-L/usr/lib/gcc/x86_64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/13/../../..]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -540,7 +540,7 @@ events:
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
         ignore line: [collect2 version 13.3.0]
-        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRgPP1H.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_631e6 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_631e6.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccYfr0gz.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_cd9f1 /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -v CMakeFiles/cmTC_cd9f1.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
         linker tool for 'CXX': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> [/usr/lib/x86_64-linux-gnu/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> [/usr/lib/x86_64-linux-gnu/crti.o]
@@ -581,8 +581,8 @@ events:
     checks:
       - "Performing Test COMPILER_HAS_THOSE_TOGGLES"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Kfi76P"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Kfi76P"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-7hUA3M"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-7hUA3M"
     cmakeVariables:
       CMAKE_C_FLAGS: ""
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -592,19 +592,19 @@ events:
       variable: "COMPILER_HAS_THOSE_TOGGLES"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Kfi76P'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-7hUA3M'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e4124/fast
-        gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Kfi76P'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_e4124.dir/build.make CMakeFiles/cmTC_e4124.dir/build
-        gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Kfi76P'
-        Building C object CMakeFiles/cmTC_e4124.dir/src.c.o
-        /usr/bin/cc -DCOMPILER_HAS_THOSE_TOGGLES  -std=gnu11   -Werror=pointer-arith -o CMakeFiles/cmTC_e4124.dir/src.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Kfi76P/src.c
-        Linking C executable cmTC_e4124
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e4124.dir/link.txt --verbose=1
-        /usr/bin/cc CMakeFiles/cmTC_e4124.dir/src.c.o -o cmTC_e4124
-        gmake[2]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Kfi76P'
-        gmake[1]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Kfi76P'
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6c57d/fast
+        gmake[1]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-7hUA3M'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_6c57d.dir/build.make CMakeFiles/cmTC_6c57d.dir/build
+        gmake[2]: Entering directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-7hUA3M'
+        Building C object CMakeFiles/cmTC_6c57d.dir/src.c.o
+        /usr/bin/cc -DCOMPILER_HAS_THOSE_TOGGLES  -std=gnu11   -Werror=pointer-arith -o CMakeFiles/cmTC_6c57d.dir/src.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-7hUA3M/src.c
+        Linking C executable cmTC_6c57d
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6c57d.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_6c57d.dir/src.c.o -o cmTC_6c57d
+        gmake[2]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-7hUA3M'
+        gmake[1]: Leaving directory '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-7hUA3M'
         
       exitCode: 0
   -
@@ -618,8 +618,8 @@ events:
     checks:
       - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-SJUuFB"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-SJUuFB"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-ILxzOn"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-ILxzOn"
     cmakeVariables:
       CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -629,19 +629,19 @@ events:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-SJUuFB'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-ILxzOn'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b60cd/fast
-        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-SJUuFB»
-        /usr/bin/gmake  -f CMakeFiles/cmTC_b60cd.dir/build.make CMakeFiles/cmTC_b60cd.dir/build
-        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-SJUuFB»
-        Building C object CMakeFiles/cmTC_b60cd.dir/src.c.o
-        /usr/bin/cc -DCMAKE_HAVE_LIBC_PTHREAD  -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   -std=gnu99 -o CMakeFiles/cmTC_b60cd.dir/src.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-SJUuFB/src.c
-        Linking C executable cmTC_b60cd
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b60cd.dir/link.txt --verbose=1
-        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   CMakeFiles/cmTC_b60cd.dir/src.c.o -o cmTC_b60cd
-        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-SJUuFB»
-        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-SJUuFB»
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7b72a/fast
+        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-ILxzOn»
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7b72a.dir/build.make CMakeFiles/cmTC_7b72a.dir/build
+        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-ILxzOn»
+        Building C object CMakeFiles/cmTC_7b72a.dir/src.c.o
+        /usr/bin/cc -DCMAKE_HAVE_LIBC_PTHREAD  -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   -std=gnu99 -o CMakeFiles/cmTC_7b72a.dir/src.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-ILxzOn/src.c
+        Linking C executable cmTC_7b72a
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7b72a.dir/link.txt --verbose=1
+        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   CMakeFiles/cmTC_7b72a.dir/src.c.o -o cmTC_7b72a
+        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-ILxzOn»
+        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-ILxzOn»
         
       exitCode: 0
   -
@@ -653,8 +653,8 @@ events:
     checks:
       - "Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-I8slSM"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-I8slSM"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-RSAcJc"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-RSAcJc"
     cmakeVariables:
       CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -664,19 +664,19 @@ events:
       variable: "X11_LIB_X11_SOLO"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-I8slSM'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-RSAcJc'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9661b/fast
-        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-I8slSM»
-        /usr/bin/gmake  -f CMakeFiles/cmTC_9661b.dir/build.make CMakeFiles/cmTC_9661b.dir/build
-        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-I8slSM»
-        Building C object CMakeFiles/cmTC_9661b.dir/CheckFunctionExists.c.o
-        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=XOpenDisplay -std=gnu99 -o CMakeFiles/cmTC_9661b.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-I8slSM/CheckFunctionExists.c
-        Linking C executable cmTC_9661b
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9661b.dir/link.txt --verbose=1
-        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=XOpenDisplay CMakeFiles/cmTC_9661b.dir/CheckFunctionExists.c.o -o cmTC_9661b  /usr/lib/x86_64-linux-gnu/libX11.so /usr/lib/x86_64-linux-gnu/libXext.so
-        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-I8slSM»
-        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-I8slSM»
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d45df/fast
+        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-RSAcJc»
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d45df.dir/build.make CMakeFiles/cmTC_d45df.dir/build
+        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-RSAcJc»
+        Building C object CMakeFiles/cmTC_d45df.dir/CheckFunctionExists.c.o
+        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=XOpenDisplay -std=gnu99 -o CMakeFiles/cmTC_d45df.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-RSAcJc/CheckFunctionExists.c
+        Linking C executable cmTC_d45df
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d45df.dir/link.txt --verbose=1
+        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=XOpenDisplay CMakeFiles/cmTC_d45df.dir/CheckFunctionExists.c.o -o cmTC_d45df  /usr/lib/x86_64-linux-gnu/libX11.so /usr/lib/x86_64-linux-gnu/libXext.so
+        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-RSAcJc»
+        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-RSAcJc»
         
       exitCode: 0
   -
@@ -688,8 +688,8 @@ events:
     checks:
       - "Looking for gethostbyname"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-yvpMlP"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-yvpMlP"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-heJCJB"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-heJCJB"
     cmakeVariables:
       CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -699,19 +699,19 @@ events:
       variable: "CMAKE_HAVE_GETHOSTBYNAME"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-yvpMlP'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-heJCJB'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4ff35/fast
-        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-yvpMlP»
-        /usr/bin/gmake  -f CMakeFiles/cmTC_4ff35.dir/build.make CMakeFiles/cmTC_4ff35.dir/build
-        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-yvpMlP»
-        Building C object CMakeFiles/cmTC_4ff35.dir/CheckFunctionExists.c.o
-        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=gethostbyname -std=gnu99 -o CMakeFiles/cmTC_4ff35.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-yvpMlP/CheckFunctionExists.c
-        Linking C executable cmTC_4ff35
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4ff35.dir/link.txt --verbose=1
-        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=gethostbyname CMakeFiles/cmTC_4ff35.dir/CheckFunctionExists.c.o -o cmTC_4ff35
-        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-yvpMlP»
-        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-yvpMlP»
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2fbc2/fast
+        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-heJCJB»
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2fbc2.dir/build.make CMakeFiles/cmTC_2fbc2.dir/build
+        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-heJCJB»
+        Building C object CMakeFiles/cmTC_2fbc2.dir/CheckFunctionExists.c.o
+        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=gethostbyname -std=gnu99 -o CMakeFiles/cmTC_2fbc2.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-heJCJB/CheckFunctionExists.c
+        Linking C executable cmTC_2fbc2
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2fbc2.dir/link.txt --verbose=1
+        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=gethostbyname CMakeFiles/cmTC_2fbc2.dir/CheckFunctionExists.c.o -o cmTC_2fbc2
+        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-heJCJB»
+        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-heJCJB»
         
       exitCode: 0
   -
@@ -723,8 +723,8 @@ events:
     checks:
       - "Looking for connect"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-mDP2Yj"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-mDP2Yj"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uZ1oRO"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uZ1oRO"
     cmakeVariables:
       CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -734,19 +734,19 @@ events:
       variable: "CMAKE_HAVE_CONNECT"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-mDP2Yj'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uZ1oRO'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_628a9/fast
-        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-mDP2Yj»
-        /usr/bin/gmake  -f CMakeFiles/cmTC_628a9.dir/build.make CMakeFiles/cmTC_628a9.dir/build
-        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-mDP2Yj»
-        Building C object CMakeFiles/cmTC_628a9.dir/CheckFunctionExists.c.o
-        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=connect -std=gnu99 -o CMakeFiles/cmTC_628a9.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-mDP2Yj/CheckFunctionExists.c
-        Linking C executable cmTC_628a9
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_628a9.dir/link.txt --verbose=1
-        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=connect CMakeFiles/cmTC_628a9.dir/CheckFunctionExists.c.o -o cmTC_628a9
-        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-mDP2Yj»
-        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-mDP2Yj»
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_24040/fast
+        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uZ1oRO»
+        /usr/bin/gmake  -f CMakeFiles/cmTC_24040.dir/build.make CMakeFiles/cmTC_24040.dir/build
+        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uZ1oRO»
+        Building C object CMakeFiles/cmTC_24040.dir/CheckFunctionExists.c.o
+        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=connect -std=gnu99 -o CMakeFiles/cmTC_24040.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uZ1oRO/CheckFunctionExists.c
+        Linking C executable cmTC_24040
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_24040.dir/link.txt --verbose=1
+        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=connect CMakeFiles/cmTC_24040.dir/CheckFunctionExists.c.o -o cmTC_24040
+        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uZ1oRO»
+        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uZ1oRO»
         
       exitCode: 0
   -
@@ -758,8 +758,8 @@ events:
     checks:
       - "Looking for remove"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-m9aNkX"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-m9aNkX"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Na19HH"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Na19HH"
     cmakeVariables:
       CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -769,19 +769,19 @@ events:
       variable: "CMAKE_HAVE_REMOVE"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-m9aNkX'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Na19HH'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9eedd/fast
-        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-m9aNkX»
-        /usr/bin/gmake  -f CMakeFiles/cmTC_9eedd.dir/build.make CMakeFiles/cmTC_9eedd.dir/build
-        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-m9aNkX»
-        Building C object CMakeFiles/cmTC_9eedd.dir/CheckFunctionExists.c.o
-        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=remove -std=gnu99 -o CMakeFiles/cmTC_9eedd.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-m9aNkX/CheckFunctionExists.c
-        Linking C executable cmTC_9eedd
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9eedd.dir/link.txt --verbose=1
-        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=remove CMakeFiles/cmTC_9eedd.dir/CheckFunctionExists.c.o -o cmTC_9eedd
-        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-m9aNkX»
-        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-m9aNkX»
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7b1e1/fast
+        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Na19HH»
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7b1e1.dir/build.make CMakeFiles/cmTC_7b1e1.dir/build
+        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Na19HH»
+        Building C object CMakeFiles/cmTC_7b1e1.dir/CheckFunctionExists.c.o
+        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=remove -std=gnu99 -o CMakeFiles/cmTC_7b1e1.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Na19HH/CheckFunctionExists.c
+        Linking C executable cmTC_7b1e1
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7b1e1.dir/link.txt --verbose=1
+        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=remove CMakeFiles/cmTC_7b1e1.dir/CheckFunctionExists.c.o -o cmTC_7b1e1
+        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Na19HH»
+        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Na19HH»
         
       exitCode: 0
   -
@@ -793,8 +793,8 @@ events:
     checks:
       - "Looking for shmat"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-v7Oggu"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-v7Oggu"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uacncx"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uacncx"
     cmakeVariables:
       CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -804,19 +804,19 @@ events:
       variable: "CMAKE_HAVE_SHMAT"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-v7Oggu'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uacncx'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_8e71a/fast
-        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-v7Oggu»
-        /usr/bin/gmake  -f CMakeFiles/cmTC_8e71a.dir/build.make CMakeFiles/cmTC_8e71a.dir/build
-        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-v7Oggu»
-        Building C object CMakeFiles/cmTC_8e71a.dir/CheckFunctionExists.c.o
-        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=shmat -std=gnu99 -o CMakeFiles/cmTC_8e71a.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-v7Oggu/CheckFunctionExists.c
-        Linking C executable cmTC_8e71a
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8e71a.dir/link.txt --verbose=1
-        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=shmat CMakeFiles/cmTC_8e71a.dir/CheckFunctionExists.c.o -o cmTC_8e71a
-        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-v7Oggu»
-        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-v7Oggu»
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3c8be/fast
+        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uacncx»
+        /usr/bin/gmake  -f CMakeFiles/cmTC_3c8be.dir/build.make CMakeFiles/cmTC_3c8be.dir/build
+        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uacncx»
+        Building C object CMakeFiles/cmTC_3c8be.dir/CheckFunctionExists.c.o
+        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=shmat -std=gnu99 -o CMakeFiles/cmTC_3c8be.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uacncx/CheckFunctionExists.c
+        Linking C executable cmTC_3c8be
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3c8be.dir/link.txt --verbose=1
+        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=shmat CMakeFiles/cmTC_3c8be.dir/CheckFunctionExists.c.o -o cmTC_3c8be
+        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uacncx»
+        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-uacncx»
         
       exitCode: 0
   -
@@ -828,8 +828,8 @@ events:
     checks:
       - "Looking for IceConnectionNumber in ICE"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-koN2e4"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-koN2e4"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y9CYN4"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y9CYN4"
     cmakeVariables:
       CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -839,19 +839,19 @@ events:
       variable: "CMAKE_LIB_ICE_HAS_ICECONNECTIONNUMBER"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-koN2e4'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y9CYN4'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_cb873/fast
-        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-koN2e4»
-        /usr/bin/gmake  -f CMakeFiles/cmTC_cb873.dir/build.make CMakeFiles/cmTC_cb873.dir/build
-        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-koN2e4»
-        Building C object CMakeFiles/cmTC_cb873.dir/CheckFunctionExists.c.o
-        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=IceConnectionNumber -std=gnu99 -o CMakeFiles/cmTC_cb873.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-koN2e4/CheckFunctionExists.c
-        Linking C executable cmTC_cb873
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cb873.dir/link.txt --verbose=1
-        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=IceConnectionNumber CMakeFiles/cmTC_cb873.dir/CheckFunctionExists.c.o -o cmTC_cb873  -lICE
-        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-koN2e4»
-        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-koN2e4»
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3fa13/fast
+        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y9CYN4»
+        /usr/bin/gmake  -f CMakeFiles/cmTC_3fa13.dir/build.make CMakeFiles/cmTC_3fa13.dir/build
+        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y9CYN4»
+        Building C object CMakeFiles/cmTC_3fa13.dir/CheckFunctionExists.c.o
+        /usr/bin/cc   -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=IceConnectionNumber -std=gnu99 -o CMakeFiles/cmTC_3fa13.dir/CheckFunctionExists.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y9CYN4/CheckFunctionExists.c
+        Linking C executable cmTC_3fa13
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3fa13.dir/link.txt --verbose=1
+        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -DCHECK_FUNCTION_EXISTS=IceConnectionNumber CMakeFiles/cmTC_3fa13.dir/CheckFunctionExists.c.o -o cmTC_3fa13  -lICE
+        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y9CYN4»
+        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-Y9CYN4»
         
       exitCode: 0
   -
@@ -865,8 +865,8 @@ events:
     checks:
       - "Performing Test RAYLIB_ATOMICS_WITHOUT_LIBATOMIC"
     directories:
-      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-UwMyjO"
-      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-UwMyjO"
+      source: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-egCgmG"
+      binary: "/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-egCgmG"
     cmakeVariables:
       CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -876,19 +876,19 @@ events:
       variable: "RAYLIB_ATOMICS_WITHOUT_LIBATOMIC"
       cached: true
       stdout: |
-        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-UwMyjO'
+        Change Dir: '/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-egCgmG'
         
-        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e9ea4/fast
-        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-UwMyjO»
-        /usr/bin/gmake  -f CMakeFiles/cmTC_e9ea4.dir/build.make CMakeFiles/cmTC_e9ea4.dir/build
-        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-UwMyjO»
-        Building C object CMakeFiles/cmTC_e9ea4.dir/src.c.o
-        /usr/bin/cc -DRAYLIB_ATOMICS_WITHOUT_LIBATOMIC  -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   -std=gnu99 -o CMakeFiles/cmTC_e9ea4.dir/src.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-UwMyjO/src.c
-        Linking C executable cmTC_e9ea4
-        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e9ea4.dir/link.txt --verbose=1
-        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   CMakeFiles/cmTC_e9ea4.dir/src.c.o -o cmTC_e9ea4
-        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-UwMyjO»
-        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-UwMyjO»
+        Run Build Command(s): /usr/local/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2f8b6/fast
+        gmake[1]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-egCgmG»
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2f8b6.dir/build.make CMakeFiles/cmTC_2f8b6.dir/build
+        gmake[2]: вход в каталог «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-egCgmG»
+        Building C object CMakeFiles/cmTC_2f8b6.dir/src.c.o
+        /usr/bin/cc -DRAYLIB_ATOMICS_WITHOUT_LIBATOMIC  -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   -std=gnu99 -o CMakeFiles/cmTC_2f8b6.dir/src.c.o -c /home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-egCgmG/src.c
+        Linking C executable cmTC_2f8b6
+        /usr/local/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2f8b6.dir/link.txt --verbose=1
+        /usr/bin/cc -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   CMakeFiles/cmTC_2f8b6.dir/src.c.o -o cmTC_2f8b6
+        gmake[2]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-egCgmG»
+        gmake[1]: выход из каталога «/home/g_raff/Projects/momentumC/build/CMakeFiles/CMakeScratch/TryCompile-egCgmG»
         
       exitCode: 0
 ...

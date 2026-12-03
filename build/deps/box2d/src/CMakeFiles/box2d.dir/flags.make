@@ -6,5 +6,5 @@ C_DEFINES =
 
 C_INCLUDES = -I/home/g_raff/Projects/momentumC/deps/box2d/src/../include -I/home/g_raff/Projects/momentumC/build/deps/box2d/src -I/home/g_raff/Projects/momentumC/deps/box2d/src
 
-C_FLAGS = -O3 -DNDEBUG -std=gnu17 -fvisibility=hidden -ffp-contract=off -Wmissing-prototypes -Wall -Wextra -pedantic -Wno-unused-value
+C_FLAGS = -O3 -DNDEBUG -std=gnu17 -fvisibility=hidden -Wall -Wextra -ffp-contract=off -Wmissing-prototypes -pedantic -Wno-unused-value
 

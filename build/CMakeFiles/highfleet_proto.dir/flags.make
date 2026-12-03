@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP
 
-C_INCLUDES = -I/home/g_raff/Projects/momentumC/deps/raylib/src -I/home/g_raff/Projects/momentumC/deps/box2d/src/../include -I/home/g_raff/Projects/momentumC/build/deps/box2d/src
+C_INCLUDES = -I/home/g_raff/Projects/momentumC/src -I/home/g_raff/Projects/momentumC/deps/raylib/src -I/home/g_raff/Projects/momentumC/deps/box2d/src/../include -I/home/g_raff/Projects/momentumC/build/deps/box2d/src
 
-C_FLAGS = -O3 -DNDEBUG -std=gnu11
+C_FLAGS = -O3 -DNDEBUG -std=gnu11 -Wall -Wextra
 

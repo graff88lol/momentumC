@@ -64,19 +64,14 @@ CMAKE_BINARY_DIR = /home/g_raff/Projects/momentumC/build
 
 # The main recursive "all" target.
 all: CMakeFiles/highfleet_proto.dir/all
-all: deps/raylib/all
-all: deps/box2d/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/highfleet_proto.dir/codegen
-codegen: deps/raylib/codegen
-codegen: deps/box2d/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
-preinstall: deps/raylib/preinstall
-preinstall: deps/box2d/preinstall
+preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
@@ -212,12 +207,12 @@ CMakeFiles/highfleet_proto.dir/all: deps/raylib/raylib/external/glfw/src/CMakeFi
 CMakeFiles/highfleet_proto.dir/all: deps/box2d/src/CMakeFiles/box2d.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=68,69 "Built target highfleet_proto"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=68,69,70,71,72 "Built target highfleet_proto"
 .PHONY : CMakeFiles/highfleet_proto.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/highfleet_proto.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 76
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 79
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/highfleet_proto.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 0
 .PHONY : CMakeFiles/highfleet_proto.dir/rule
@@ -229,7 +224,7 @@ highfleet_proto: CMakeFiles/highfleet_proto.dir/rule
 # codegen rule for target.
 CMakeFiles/highfleet_proto.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=68,69 "Finished codegen for target highfleet_proto"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=68,69,70,71,72 "Finished codegen for target highfleet_proto"
 .PHONY : CMakeFiles/highfleet_proto.dir/codegen
 
 # clean rule for target.
@@ -244,7 +239,7 @@ CMakeFiles/highfleet_proto.dir/clean:
 deps/raylib/raylib/CMakeFiles/raylib.dir/all: deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/CMakeFiles/raylib.dir/build.make deps/raylib/raylib/CMakeFiles/raylib.dir/depend
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/CMakeFiles/raylib.dir/build.make deps/raylib/raylib/CMakeFiles/raylib.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=70,71,72,73,74,75,76 "Built target raylib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=73,74,75,76,77,78,79 "Built target raylib"
 .PHONY : deps/raylib/raylib/CMakeFiles/raylib.dir/all
 
 # Build rule for subdir invocation for target.
@@ -261,7 +256,7 @@ raylib: deps/raylib/raylib/CMakeFiles/raylib.dir/rule
 # codegen rule for target.
 deps/raylib/raylib/CMakeFiles/raylib.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/CMakeFiles/raylib.dir/build.make deps/raylib/raylib/CMakeFiles/raylib.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=70,71,72,73,74,75,76 "Finished codegen for target raylib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=73,74,75,76,77,78,79 "Finished codegen for target raylib"
 .PHONY : deps/raylib/raylib/CMakeFiles/raylib.dir/codegen
 
 # clean rule for target.
@@ -308,7 +303,7 @@ deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/clean:
 deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/all:
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/depend
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=77 "Built target update_mappings"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=80 "Built target update_mappings"
 .PHONY : deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/all
 
 # Build rule for subdir invocation for target.
@@ -325,7 +320,7 @@ update_mappings: deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings
 # codegen rule for target.
 deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=77 "Finished codegen for target update_mappings"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=80 "Finished codegen for target update_mappings"
 .PHONY : deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen
 
 # clean rule for target.
@@ -372,6 +367,7 @@ deps/box2d/src/CMakeFiles/box2d.dir/clean:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
+	$(CMAKE_COMMAND) -P /home/g_raff/Projects/momentumC/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

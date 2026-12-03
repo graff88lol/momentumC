@@ -72,10 +72,24 @@ include CMakeFiles/highfleet_proto.dir/flags.make
 CMakeFiles/highfleet_proto.dir/codegen:
 .PHONY : CMakeFiles/highfleet_proto.dir/codegen
 
+CMakeFiles/highfleet_proto.dir/src/editor.c.o: CMakeFiles/highfleet_proto.dir/flags.make
+CMakeFiles/highfleet_proto.dir/src/editor.c.o: /home/g_raff/Projects/momentumC/src/editor.c
+CMakeFiles/highfleet_proto.dir/src/editor.c.o: CMakeFiles/highfleet_proto.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/highfleet_proto.dir/src/editor.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/highfleet_proto.dir/src/editor.c.o -MF CMakeFiles/highfleet_proto.dir/src/editor.c.o.d -o CMakeFiles/highfleet_proto.dir/src/editor.c.o -c /home/g_raff/Projects/momentumC/src/editor.c
+
+CMakeFiles/highfleet_proto.dir/src/editor.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/highfleet_proto.dir/src/editor.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/editor.c > CMakeFiles/highfleet_proto.dir/src/editor.c.i
+
+CMakeFiles/highfleet_proto.dir/src/editor.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/highfleet_proto.dir/src/editor.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/editor.c -o CMakeFiles/highfleet_proto.dir/src/editor.c.s
+
 CMakeFiles/highfleet_proto.dir/src/main.c.o: CMakeFiles/highfleet_proto.dir/flags.make
 CMakeFiles/highfleet_proto.dir/src/main.c.o: /home/g_raff/Projects/momentumC/src/main.c
 CMakeFiles/highfleet_proto.dir/src/main.c.o: CMakeFiles/highfleet_proto.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/highfleet_proto.dir/src/main.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/highfleet_proto.dir/src/main.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/highfleet_proto.dir/src/main.c.o -MF CMakeFiles/highfleet_proto.dir/src/main.c.o.d -o CMakeFiles/highfleet_proto.dir/src/main.c.o -c /home/g_raff/Projects/momentumC/src/main.c
 
 CMakeFiles/highfleet_proto.dir/src/main.c.i: cmake_force
@@ -86,14 +100,48 @@ CMakeFiles/highfleet_proto.dir/src/main.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/highfleet_proto.dir/src/main.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/main.c -o CMakeFiles/highfleet_proto.dir/src/main.c.s
 
+CMakeFiles/highfleet_proto.dir/src/render.c.o: CMakeFiles/highfleet_proto.dir/flags.make
+CMakeFiles/highfleet_proto.dir/src/render.c.o: /home/g_raff/Projects/momentumC/src/render.c
+CMakeFiles/highfleet_proto.dir/src/render.c.o: CMakeFiles/highfleet_proto.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/highfleet_proto.dir/src/render.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/highfleet_proto.dir/src/render.c.o -MF CMakeFiles/highfleet_proto.dir/src/render.c.o.d -o CMakeFiles/highfleet_proto.dir/src/render.c.o -c /home/g_raff/Projects/momentumC/src/render.c
+
+CMakeFiles/highfleet_proto.dir/src/render.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/highfleet_proto.dir/src/render.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/render.c > CMakeFiles/highfleet_proto.dir/src/render.c.i
+
+CMakeFiles/highfleet_proto.dir/src/render.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/highfleet_proto.dir/src/render.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/render.c -o CMakeFiles/highfleet_proto.dir/src/render.c.s
+
+CMakeFiles/highfleet_proto.dir/src/ship.c.o: CMakeFiles/highfleet_proto.dir/flags.make
+CMakeFiles/highfleet_proto.dir/src/ship.c.o: /home/g_raff/Projects/momentumC/src/ship.c
+CMakeFiles/highfleet_proto.dir/src/ship.c.o: CMakeFiles/highfleet_proto.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/highfleet_proto.dir/src/ship.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/highfleet_proto.dir/src/ship.c.o -MF CMakeFiles/highfleet_proto.dir/src/ship.c.o.d -o CMakeFiles/highfleet_proto.dir/src/ship.c.o -c /home/g_raff/Projects/momentumC/src/ship.c
+
+CMakeFiles/highfleet_proto.dir/src/ship.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/highfleet_proto.dir/src/ship.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/ship.c > CMakeFiles/highfleet_proto.dir/src/ship.c.i
+
+CMakeFiles/highfleet_proto.dir/src/ship.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/highfleet_proto.dir/src/ship.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/ship.c -o CMakeFiles/highfleet_proto.dir/src/ship.c.s
+
 # Object files for target highfleet_proto
 highfleet_proto_OBJECTS = \
-"CMakeFiles/highfleet_proto.dir/src/main.c.o"
+"CMakeFiles/highfleet_proto.dir/src/editor.c.o" \
+"CMakeFiles/highfleet_proto.dir/src/main.c.o" \
+"CMakeFiles/highfleet_proto.dir/src/render.c.o" \
+"CMakeFiles/highfleet_proto.dir/src/ship.c.o"
 
 # External object files for target highfleet_proto
 highfleet_proto_EXTERNAL_OBJECTS =
 
+highfleet_proto: CMakeFiles/highfleet_proto.dir/src/editor.c.o
 highfleet_proto: CMakeFiles/highfleet_proto.dir/src/main.c.o
+highfleet_proto: CMakeFiles/highfleet_proto.dir/src/render.c.o
+highfleet_proto: CMakeFiles/highfleet_proto.dir/src/ship.c.o
 highfleet_proto: CMakeFiles/highfleet_proto.dir/build.make
 highfleet_proto: CMakeFiles/highfleet_proto.dir/compiler_depend.ts
 highfleet_proto: deps/raylib/raylib/libraylib.a
@@ -108,7 +156,7 @@ highfleet_proto: /usr/lib/x86_64-linux-gnu/libICE.so
 highfleet_proto: /usr/lib/x86_64-linux-gnu/libX11.so
 highfleet_proto: /usr/lib/x86_64-linux-gnu/libXext.so
 highfleet_proto: CMakeFiles/highfleet_proto.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking C executable highfleet_proto"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking C executable highfleet_proto"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/highfleet_proto.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

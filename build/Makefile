@@ -178,6 +178,7 @@ preinstall/fast:
 
 # clear depends
 depend:
+	$(CMAKE_COMMAND) -P /home/g_raff/Projects/momentumC/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
@@ -246,6 +247,30 @@ box2d/fast:
 	$(MAKE) $(MAKESILENT) -f deps/box2d/src/CMakeFiles/box2d.dir/build.make deps/box2d/src/CMakeFiles/box2d.dir/build
 .PHONY : box2d/fast
 
+src/editor.o: src/editor.c.o
+.PHONY : src/editor.o
+
+# target to build an object file
+src/editor.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/editor.c.o
+.PHONY : src/editor.c.o
+
+src/editor.i: src/editor.c.i
+.PHONY : src/editor.i
+
+# target to preprocess a source file
+src/editor.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/editor.c.i
+.PHONY : src/editor.c.i
+
+src/editor.s: src/editor.c.s
+.PHONY : src/editor.s
+
+# target to generate assembly for a file
+src/editor.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/editor.c.s
+.PHONY : src/editor.c.s
+
 src/main.o: src/main.c.o
 .PHONY : src/main.o
 
@@ -270,6 +295,54 @@ src/main.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/main.c.s
 .PHONY : src/main.c.s
 
+src/render.o: src/render.c.o
+.PHONY : src/render.o
+
+# target to build an object file
+src/render.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/render.c.o
+.PHONY : src/render.c.o
+
+src/render.i: src/render.c.i
+.PHONY : src/render.i
+
+# target to preprocess a source file
+src/render.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/render.c.i
+.PHONY : src/render.c.i
+
+src/render.s: src/render.c.s
+.PHONY : src/render.s
+
+# target to generate assembly for a file
+src/render.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/render.c.s
+.PHONY : src/render.c.s
+
+src/ship.o: src/ship.c.o
+.PHONY : src/ship.o
+
+# target to build an object file
+src/ship.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/ship.c.o
+.PHONY : src/ship.c.o
+
+src/ship.i: src/ship.c.i
+.PHONY : src/ship.i
+
+# target to preprocess a source file
+src/ship.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/ship.c.i
+.PHONY : src/ship.c.i
+
+src/ship.s: src/ship.c.s
+.PHONY : src/ship.s
+
+# target to generate assembly for a file
+src/ship.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/ship.c.s
+.PHONY : src/ship.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -289,9 +362,18 @@ help:
 	@echo "... glfw"
 	@echo "... highfleet_proto"
 	@echo "... raylib"
+	@echo "... src/editor.o"
+	@echo "... src/editor.i"
+	@echo "... src/editor.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/render.o"
+	@echo "... src/render.i"
+	@echo "... src/render.s"
+	@echo "... src/ship.o"
+	@echo "... src/ship.i"
+	@echo "... src/ship.s"
 .PHONY : help
 
 
@@ -303,6 +385,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
+	$(CMAKE_COMMAND) -P /home/g_raff/Projects/momentumC/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 
