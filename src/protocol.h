@@ -8,33 +8,46 @@
 
 #define WORLD_GRID_W 64
 #define WORLD_GRID_H 64
-#define VIEW_RADIUS_X 23.0f      // Чуть больше половины экрана (1280 / 32 / 2 = 20м)
-#define VIEW_RADIUS_Y 14.5f      // Чуть больше половины экрана (720 / 32 / 2 = 11.25м)
+#define VIEW_RADIUS_X 23.0f
+#define VIEW_RADIUS_Y 14.5f
 
 #define MAX_VISIBLE_WORLD_BLOCKS 512
+#define MAX_WORLD_RESOURCES 256
+#define MAX_VISIBLE_RESOURCES 128
+
 #define MAX_BLOCKS 32
 #define MAX_PLAYERS 2
 #define MAX_PROJECTILES 64
 #define GRID_RADIUS 6
+#define STORAGE_CAPACITY 4
 
 #define THRUSTER_FORCE 130.0f
 #define HP_HULL 40.0f
 #define HP_THRUSTER 15.0f
 #define HP_CANNON 40.0f
+#define HP_STORAGE 40.0f
 #define CANNON_DAMAGE 10.0f
 #define CANNON_COOLDOWN 1.0f
 
 typedef enum {
     BLOCK_NONE = 0,
-    BLOCK_HULL,
-    BLOCK_THRUSTER,
-    BLOCK_CANNON
+    BLOCK_HULL,     // Щит (обычный блок): 2 стали
+    BLOCK_THRUSTER, // Двигатель: 1 сталь, 1 топливо
+    BLOCK_CANNON,   // Пушка: 1 сталь, 1 механизм, 1 топливо
+    BLOCK_STORAGE   // Хранилище: 1 сталь, 1 механизм
 } BlockType;
 
 typedef enum {
+    RES_NONE = 0,
+    RES_STEEL,      // Сталь
+    RES_MECH,       // Механизмы
+    RES_FUEL        // Топливо
+} ResourceType;
+
+typedef enum {
     WORLD_TILE_EMPTY = 0,
-    WORLD_TILE_HULL,         // Разрушимый блок корпуса (40 HP)
-    WORLD_TILE_INDESTRUCTIBLE // Неразрушимый периметр
+    WORLD_TILE_HULL,
+    WORLD_TILE_INDESTRUCTIBLE
 } WorldTileType;
 
 typedef enum {
@@ -50,6 +63,8 @@ typedef struct {
     uint8_t type;
     float angle;
     float max_force;
+    uint8_t stored_count;
+    uint8_t stored_res[STORAGE_CAPACITY]; // ResourceType внутри хранилища
 } NetBlueprintBlock;
 
 typedef struct {
@@ -75,11 +90,13 @@ typedef struct {
     float max_hp;
     float throttle;
     float cooldown_ratio;
+    uint8_t stored_count;
+    uint8_t stored_res[STORAGE_CAPACITY];
 } NetBlockState;
 
 typedef struct {
     uint8_t connected;
-    uint8_t visible;         // 1 если в поле зрения, 0 если скрыт сервером
+    uint8_t visible;
     float pos_x, pos_y;
     float angle;
     float com_x, com_y;
@@ -95,18 +112,27 @@ typedef struct {
 
 typedef struct {
     uint8_t gx, gy;
-    uint8_t type;            // WorldTileType
+    uint8_t type;
     float hp;
 } NetWorldTile;
 
 typedef struct {
+    uint8_t type; // ResourceType
+    float x, y;
+    float angle;
+} NetWorldResource;
+
+typedef struct {
     uint8_t pkt_type;
     uint8_t your_player_id;
-    float cam_x, cam_y;      // Координаты камеры (центр вашего корабля)
+    float server_time; // Для синхронного вращения ресурсов в хранилище
+    float cam_x, cam_y;
     NetShipState ships[MAX_PLAYERS];
     NetProjectileState projectiles[MAX_PROJECTILES];
     uint16_t visible_tile_count;
     NetWorldTile visible_tiles[MAX_VISIBLE_WORLD_BLOCKS];
+    uint16_t visible_res_count;
+    NetWorldResource visible_resources[MAX_VISIBLE_RESOURCES];
 } ServerStatePacket;
 
 #pragma pack(pop)

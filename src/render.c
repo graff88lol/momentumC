@@ -1,6 +1,40 @@
 #include "render.h"
 #include <math.h>
 
+static Color get_resource_color(uint8_t res_type) {
+    if (res_type == RES_STEEL) return (Color){180, 190, 205, 255}; // Сталь (светло-серая)
+    if (res_type == RES_MECH)  return (Color){230, 130, 40, 255};  // Механизмы (янтарно-оранжевые)
+    if (res_type == RES_FUEL)  return (Color){50, 200, 240, 255};  // Топливо (ярко-голубое)
+    return WHITE;
+}
+
+// Отрисовка ресурса-восьмиугольника (диаметр в 2.5 раза меньше блока -> радиус = scale_px / 5.0)
+static void draw_resource_octagon(Vector2 center_px, uint8_t res_type, float angle_deg, float scale_px) {
+    float radius = scale_px / 5.0f;
+    Color col = get_resource_color(res_type);
+    DrawPoly(center_px, 8, radius, angle_deg, col);
+    DrawPolyLinesEx(center_px, 8, radius, angle_deg, 1.5f, BLACK);
+}
+
+// Карусель ресурсов внутри хранилища:
+// радиус = 1/2 блока (0.5 * scale_px), скорость = 1 оборот / 3 сек (2*PI / 3 рад/с), шаг = 360 / count
+static void draw_storage_contents(Vector2 block_center_px, const uint8_t* stored_res, uint8_t count, float time_sec, float scale_px) {
+    if (count == 0) return;
+
+    float orbit_radius = scale_px * 0.5f;
+    float base_angle = time_sec * (2.0f * PI / 3.0f);
+    float step = (2.0f * PI) / (float)count;
+
+    for (uint8_t i = 0; i < count; i++) {
+        float a = base_angle + step * (float)i;
+        Vector2 item_pos = {
+            block_center_px.x + cosf(a) * orbit_radius,
+            block_center_px.y + sinf(a) * orbit_radius
+        };
+        draw_resource_octagon(item_pos, stored_res[i], a * RAD2DEG, scale_px);
+    }
+}
+
 static void draw_nozzle_world(Vector2 center_px, Vector2 thrust_dir, float throttle, float scale_px) {
     Vector2 exhaust = {-thrust_dir.x, -thrust_dir.y};
     Vector2 perp = {-exhaust.y, exhaust.x};
@@ -58,6 +92,14 @@ static Vector2 local_to_world_px(float ship_x, float ship_y, float ship_angle, f
     };
 }
 
+static Color get_block_base_color(uint8_t type, bool is_core, bool is_mine) {
+    if (type == BLOCK_THRUSTER) return DARKBLUE;
+    if (type == BLOCK_CANNON)   return MAROON;
+    if (type == BLOCK_STORAGE)  return (Color){45, 95, 75, 255};
+    if (is_core) return is_mine ? GOLD : ORANGE;
+    return GRAY;
+}
+
 void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
     if (!connected) {
         DrawText("Connecting to server...", 480, 340, 28, YELLOW);
@@ -72,7 +114,7 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
 
     BeginMode2D(cam);
 
-    // 0. Фоновая координатная сетка мира (чтобы ощущалась скорость полета)
+    // 0. Сетка мира
     int start_x = (int)floorf(state->cam_x - VIEW_RADIUS_X);
     int end_x   = (int)ceilf(state->cam_x + VIEW_RADIUS_X);
     int start_y = (int)floorf(state->cam_y - VIEW_RADIUS_Y);
@@ -85,7 +127,7 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
         }
     }
 
-    // 1. Видимые блоки мира (присланные сервером)
+    // 1. Видимые блоки карты
     for (uint16_t i = 0; i < state->visible_tile_count; i++) {
         const NetWorldTile* t = &state->visible_tiles[i];
         int px = t->gx * (int)PPM;
@@ -102,12 +144,19 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
         }
     }
 
-    // 2. Корабли в поле зрения
+    // 2. Видимые свободные ресурсы в мире (восьмиугольники)
+    for (uint16_t i = 0; i < state->visible_res_count; i++) {
+        const NetWorldResource* res = &state->visible_resources[i];
+        draw_resource_octagon((Vector2){res->x * PPM, res->y * PPM}, res->type, res->angle * RAD2DEG, PPM);
+    }
+
+    // 3. Видимые корабли
     for (int s = 0; s < MAX_PLAYERS; s++) {
         const NetShipState* ship = &state->ships[s];
         if (!ship->connected || !ship->visible) continue;
 
         float angle_deg = ship->angle * RAD2DEG;
+        bool is_mine = (s == state->your_player_id);
 
         for (int i = 0; i < ship->block_count; i++) {
             const NetBlockState* b = &ship->blocks[i];
@@ -117,16 +166,13 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
             Rectangle rect = {pos_px.x, pos_px.y, PPM, PPM};
             Vector2 origin = {PPM * 0.5f, PPM * 0.5f};
 
-            Color c = GRAY;
-            if (b->type == BLOCK_THRUSTER) c = DARKBLUE;
-            else if (b->type == BLOCK_CANNON) c = MAROON;
-            else if (b->gx == 0 && b->gy == 0) c = (s == state->your_player_id) ? GOLD : ORANGE;
-
+            Color c = get_block_base_color(b->type, (b->gx == 0 && b->gy == 0), is_mine);
             float hp_ratio = (b->max_hp > 0.0f) ? (b->hp / b->max_hp) : 1.0f;
             c = ColorBrightness(c, -0.45f * (1.0f - hp_ratio));
             DrawRectanglePro(rect, origin, angle_deg, c);
         }
 
+        // Детали поверх блоков (сопла, пушки, карусель ресурсов в хранилище, полоски ХП)
         for (int i = 0; i < ship->block_count; i++) {
             const NetBlockState* b = &ship->blocks[i];
             if (!b->active) continue;
@@ -139,6 +185,9 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
                 draw_nozzle_world(pos_px, world_dir, b->throttle, PPM);
             } else if (b->type == BLOCK_CANNON) {
                 draw_cannon_barrel(pos_px, world_dir, b->cooldown_ratio, PPM);
+            } else if (b->type == BLOCK_STORAGE) {
+                DrawCircleLines((int)pos_px.x, (int)pos_px.y, PPM * 0.5f, Fade(LIME, 0.35f));
+                draw_storage_contents(pos_px, b->stored_res, b->stored_count, state->server_time, PPM);
             }
 
             if (b->hp < b->max_hp) {
@@ -152,12 +201,10 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
         int cx = (int)(ship->com_x * PPM);
         int cy = (int)(ship->com_y * PPM);
         DrawCircle(cx, cy, 4.0f, RED);
-        if (s == state->your_player_id) {
-            DrawCircleLines(cx, cy, 12.0f, GREEN);
-        }
+        if (is_mine) DrawCircleLines(cx, cy, 12.0f, GREEN);
     }
 
-    // 3. Снаряды в поле зрения
+    // 4. Видимые снаряды
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         const NetProjectileState* pr = &state->projectiles[i];
         if (!pr->active) continue;
@@ -169,65 +216,67 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
 
     EndMode2D();
 
-    // Экранный HUD поверх камеры
-    DrawText(TextFormat("[ONLINE - Player #%d] Pos: (%.1f, %.1f) | Visible Tiles: %u | WASD/QE/SPACE | TAB - Editor",
-             state->your_player_id + 1, state->cam_x, state->cam_y, state->visible_tile_count), 20, 20, 19, RAYWHITE);
+    // Подсчет ресурсов в хранилищах своего корабля для HUD
+    int s_cnt = 0, m_cnt = 0, f_cnt = 0;
+    const NetShipState* my_ship = &state->ships[state->your_player_id];
+for (int i = 0; i < my_ship->block_count; i++) {
+if (!my_ship->blocks[i].active || my_ship->blocks[i].type != BLOCK_STORAGE) continue;
+for (int r = 0; r < my_ship->blocks[i].stored_count; r++) {
+uint8_t rt = my_ship->blocks[i].stored_res[r];
+if (rt == RES_STEEL) s_cnt++;
+else if (rt == RES_MECH) m_cnt++;
+else if (rt == RES_FUEL) f_cnt++;
 }
-
-
+}
+DrawText(TextFormat("[Player #%d] Cargo -> Steel: %d | Mech: %d | Fuel: %d  ||  WASD/QE - Fly | SPACE - Fire | TAB - Build",
+state->your_player_id + 1, s_cnt, m_cnt, f_cnt), 20, 20, 19, RAYWHITE);
+}
 void render_editor_scene(const ShipEditor* ed, Vector2 grid_center_px, float cell_size_px) {
-    for (int y = -GRID_RADIUS; y <= GRID_RADIUS; y++) {
-        for (int x = -GRID_RADIUS; x <= GRID_RADIUS; x++) {
-            int px = (int)(grid_center_px.x + x * cell_size_px - cell_size_px * 0.5f);
-            int py = (int)(grid_center_px.y + y * cell_size_px - cell_size_px * 0.5f);
-            DrawRectangleLines(px, py, (int)cell_size_px, (int)cell_size_px, (Color){45, 55, 70, 255});
-        }
-    }
-
-    for (int i = 0; i < ed->count; i++) {
-        const NetBlueprintBlock* b = &ed->blocks[i];
-        float cx = grid_center_px.x + b->gx * cell_size_px;
-        float cy = grid_center_px.y + b->gy * cell_size_px;
-
-        Color c = GRAY;
-        if (b->type == BLOCK_THRUSTER) c = DARKBLUE;
-        else if (b->type == BLOCK_CANNON) c = MAROON;
-        else if (b->gx == 0 && b->gy == 0) c = GOLD;
-
-        DrawRectangle((int)(cx - cell_size_px * 0.5f + 1), (int)(cy - cell_size_px * 0.5f + 1),
-                      (int)cell_size_px - 2, (int)cell_size_px - 2, c);
-
-        Vector2 dir = {cosf(b->angle), sinf(b->angle)};
-        if (b->type == BLOCK_THRUSTER) {
-            draw_nozzle_world((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
-            DrawLineEx((Vector2){cx, cy}, (Vector2){cx + dir.x * cell_size_px * 0.6f, cy + dir.y * cell_size_px * 0.6f}, 2.0f, GREEN);
-        } else if (b->type == BLOCK_CANNON) {
-            draw_cannon_barrel((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
-        }
-    }
-
-    Vector2 mouse = GetMousePosition();
-    int gx = (int)roundf((mouse.x - grid_center_px.x) / cell_size_px);
-    int gy = (int)roundf((mouse.y - grid_center_px.y) / cell_size_px);
-    if (gx >= -GRID_RADIUS && gx <= GRID_RADIUS && gy >= -GRID_RADIUS && gy <= GRID_RADIUS) {
-        float cx = grid_center_px.x + gx * cell_size_px;
-        float cy = grid_center_px.y + gy * cell_size_px;
-        DrawRectangleLinesEx((Rectangle){cx - cell_size_px * 0.5f, cy - cell_size_px * 0.5f, cell_size_px, cell_size_px}, 2.0f, YELLOW);
-
-        Vector2 dir = {cosf(ed->brush_angle), sinf(ed->brush_angle)};
-        if (ed->selected_tool == BLOCK_THRUSTER) draw_nozzle_world((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
-        else if (ed->selected_tool == BLOCK_CANNON) draw_cannon_barrel((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
-    }
-
-    Vector2 com = editor_compute_com(ed);
-    int com_x = (int)(grid_center_px.x + com.x * cell_size_px);
-    int com_y = (int)(grid_center_px.y + com.y * cell_size_px);
-    DrawCircle(com_x, com_y, 6.0f, RED);
-    DrawCircleLines(com_x, com_y, 10.0f, RED);
-
-    const char* tool_name = (ed->selected_tool == BLOCK_HULL) ? "HULL (40 HP)" :
-                            (ed->selected_tool == BLOCK_THRUSTER) ? "THRUSTER (15 HP)" : "CANNON (40 HP, 10 DMG)";
-    DrawText("[EDITOR] LMB - Place / Rotate | RMB - Delete | Wheel / QE - Brush Angle", 20, 20, 20, RAYWHITE);
-    DrawText(TextFormat("Tool: [1] Hull  [2] Thruster  [3] Cannon -> %s | R - Random | TAB - Deploy to Server!", tool_name), 20, 48, 20, SKYBLUE);
+float time_now = (float)GetTime();
+for (int y = -GRID_RADIUS; y <= GRID_RADIUS; y++) {
+for (int x = -GRID_RADIUS; x <= GRID_RADIUS; x++) {
+int px = (int)(grid_center_px.x + x * cell_size_px - cell_size_px * 0.5f);
+int py = (int)(grid_center_px.y + y * cell_size_px - cell_size_px * 0.5f);
+DrawRectangleLines(px, py, (int)cell_size_px, (int)cell_size_px, (Color){45, 55, 70, 255});
 }
-
+}
+for (int i = 0; i < ed->count; i++) {
+const NetBlueprintBlock* b = &ed->blocks[i];
+float cx = grid_center_px.x + b->gx * cell_size_px;
+float cy = grid_center_px.y + b->gy * cell_size_px;
+Color c = get_block_base_color(b->type, (b->gx == 0 && b->gy == 0), true);
+DrawRectangle((int)(cx - cell_size_px * 0.5f + 1), (int)(cy - cell_size_px * 0.5f + 1),
+(int)cell_size_px - 2, (int)cell_size_px - 2, c);
+Vector2 dir = {cosf(b->angle), sinf(b->angle)};
+if (b->type == BLOCK_THRUSTER) {
+draw_nozzle_world((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
+DrawLineEx((Vector2){cx, cy}, (Vector2){cx + dir.x * cell_size_px * 0.6f, cy + dir.y * cell_size_px * 0.6f}, 2.0f, GREEN);
+} else if (b->type == BLOCK_CANNON) {
+draw_cannon_barrel((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
+} else if (b->type == BLOCK_STORAGE) {
+DrawCircleLines((int)cx, (int)cy, cell_size_px * 0.5f, Fade(LIME, 0.45f));
+draw_storage_contents((Vector2){cx, cy}, b->stored_res, b->stored_count, time_now, cell_size_px);
+}
+}
+Vector2 mouse = GetMousePosition();
+int gx = (int)roundf((mouse.x - grid_center_px.x) / cell_size_px);
+int gy = (int)roundf((mouse.y - grid_center_px.y) / cell_size_px);
+if (gx >= -GRID_RADIUS && gx <= GRID_RADIUS && gy >= -GRID_RADIUS && gy <= GRID_RADIUS) {
+float cx = grid_center_px.x + gx * cell_size_px;
+float cy = grid_center_px.y + gy * cell_size_px;
+DrawRectangleLinesEx((Rectangle){cx - cell_size_px * 0.5f, cy - cell_size_px * 0.5f, cell_size_px, cell_size_px}, 2.0f, YELLOW);
+Vector2 dir = {cosf(ed->brush_angle), sinf(ed->brush_angle)};
+if (ed->selected_tool == BLOCK_THRUSTER) draw_nozzle_world((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
+else if (ed->selected_tool == BLOCK_CANNON) draw_cannon_barrel((Vector2){cx, cy}, dir, 0.0f, cell_size_px);
+}
+Vector2 com = editor_compute_com(ed);
+int com_x = (int)(grid_center_px.x + com.x * cell_size_px);
+int com_y = (int)(grid_center_px.y + com.y * cell_size_px);
+DrawCircle(com_x, com_y, 6.0f, RED);
+DrawCircleLines(com_x, com_y, 10.0f, RED);
+int have_s, have_m, have_f;
+editor_count_stored_resources(ed, &have_s, &have_m, &have_f);
+DrawText(TextFormat("CARGO AVAILABLE:  Steel: %d  |  Mech: %d  |  Fuel: %d", have_s, have_m, have_f), 20, 18, 22, GOLD);
+DrawText("[1] Shield (2 Steel)   [2] Thruster (1 Steel, 1 Fuel)   [3] Cannon (1 Steel, 1 Mech, 1 Fuel)   [4] Storage (1 Steel, 1 Mech)", 20, 48, 18, SKYBLUE);
+DrawText("LMB - Build / Rotate | RMB - Salvage (Refunds to Storage) | Wheel/QE - Angle | TAB - Launch!", 20, 74, 18, LIGHTGRAY);
+}

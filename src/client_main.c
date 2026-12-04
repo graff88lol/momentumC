@@ -52,7 +52,7 @@ int main(int argc, char** argv) {
 
     Vector2 editor_center = {640.0f, 380.0f};
     float editor_cell_px = 44.0f;
-    uint8_t recv_buf[4096];
+    uint8_t recv_buf[16384];
 
     while (!WindowShouldClose()) {
         // 1. Читаем все пришедшие от сервера пакеты состояния (берем самый свежий)
@@ -69,14 +69,16 @@ while ((bytes = net_recv_from(&sock, recv_buf, sizeof(recv_buf), &from)) > 0) {
 }
 
         // 2. Переключение Полет <-> Редактор
-        if (IsKeyPressed(KEY_TAB)) {
-            if (mode == MODE_FLIGHT) {
-                mode = MODE_EDITOR;
-            } else {
-                send_blueprint(&sock, &srv_addr, &editor);
-                mode = MODE_FLIGHT;
-            }
-        }
+if (IsKeyPressed(KEY_TAB)) {
+    if (mode == MODE_FLIGHT && has_state) {
+        editor_sync_from_net_ship(&editor, &net_state.ships[net_state.your_player_id]);
+        mode = MODE_EDITOR;
+    } else if (mode == MODE_EDITOR) {
+        send_blueprint(&sock, &srv_addr, &editor);
+        mode = MODE_FLIGHT;
+    }
+}
+
 
         // 3. Обработка ввода и отправка команд на сервер
         ClientInputPacket input = {0};
