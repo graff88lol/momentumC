@@ -1,4 +1,5 @@
-/home/g_raff/Projects/momentumC/build/CMakeFiles/highfleet_proto.dir
+/home/g_raff/Projects/momentumC/build/CMakeFiles/server.dir
+/home/g_raff/Projects/momentumC/build/CMakeFiles/client.dir
 /home/g_raff/Projects/momentumC/build/CMakeFiles/package.dir
 /home/g_raff/Projects/momentumC/build/CMakeFiles/package_source.dir
 /home/g_raff/Projects/momentumC/build/CMakeFiles/edit_cache.dir

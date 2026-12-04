@@ -178,22 +178,34 @@ preinstall/fast:
 
 # clear depends
 depend:
-	$(CMAKE_COMMAND) -P /home/g_raff/Projects/momentumC/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named highfleet_proto
+# Target rules for targets named server
 
 # Build rule for target.
-highfleet_proto: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 highfleet_proto
-.PHONY : highfleet_proto
+server: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 server
+.PHONY : server
 
 # fast build rule for target.
-highfleet_proto/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/build
-.PHONY : highfleet_proto/fast
+server/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/build
+.PHONY : server/fast
+
+#=============================================================================
+# Target rules for targets named client
+
+# Build rule for target.
+client: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 client
+.PHONY : client
+
+# fast build rule for target.
+client/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/build
+.PHONY : client/fast
 
 #=============================================================================
 # Target rules for targets named raylib
@@ -247,12 +259,36 @@ box2d/fast:
 	$(MAKE) $(MAKESILENT) -f deps/box2d/src/CMakeFiles/box2d.dir/build.make deps/box2d/src/CMakeFiles/box2d.dir/build
 .PHONY : box2d/fast
 
+src/client_main.o: src/client_main.c.o
+.PHONY : src/client_main.o
+
+# target to build an object file
+src/client_main.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/client_main.c.o
+.PHONY : src/client_main.c.o
+
+src/client_main.i: src/client_main.c.i
+.PHONY : src/client_main.i
+
+# target to preprocess a source file
+src/client_main.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/client_main.c.i
+.PHONY : src/client_main.c.i
+
+src/client_main.s: src/client_main.c.s
+.PHONY : src/client_main.s
+
+# target to generate assembly for a file
+src/client_main.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/client_main.c.s
+.PHONY : src/client_main.c.s
+
 src/editor.o: src/editor.c.o
 .PHONY : src/editor.o
 
 # target to build an object file
 src/editor.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/editor.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/editor.c.o
 .PHONY : src/editor.c.o
 
 src/editor.i: src/editor.c.i
@@ -260,7 +296,7 @@ src/editor.i: src/editor.c.i
 
 # target to preprocess a source file
 src/editor.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/editor.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/editor.c.i
 .PHONY : src/editor.c.i
 
 src/editor.s: src/editor.c.s
@@ -268,39 +304,42 @@ src/editor.s: src/editor.c.s
 
 # target to generate assembly for a file
 src/editor.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/editor.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/editor.c.s
 .PHONY : src/editor.c.s
 
-src/main.o: src/main.c.o
-.PHONY : src/main.o
+src/net.o: src/net.c.o
+.PHONY : src/net.o
 
 # target to build an object file
-src/main.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/main.c.o
-.PHONY : src/main.c.o
+src/net.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/net.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/net.c.o
+.PHONY : src/net.c.o
 
-src/main.i: src/main.c.i
-.PHONY : src/main.i
+src/net.i: src/net.c.i
+.PHONY : src/net.i
 
 # target to preprocess a source file
-src/main.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/main.c.i
-.PHONY : src/main.c.i
+src/net.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/net.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/net.c.i
+.PHONY : src/net.c.i
 
-src/main.s: src/main.c.s
-.PHONY : src/main.s
+src/net.s: src/net.c.s
+.PHONY : src/net.s
 
 # target to generate assembly for a file
-src/main.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/main.c.s
-.PHONY : src/main.c.s
+src/net.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/net.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/net.c.s
+.PHONY : src/net.c.s
 
 src/render.o: src/render.c.o
 .PHONY : src/render.o
 
 # target to build an object file
 src/render.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/render.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/render.c.o
 .PHONY : src/render.c.o
 
 src/render.i: src/render.c.i
@@ -308,7 +347,7 @@ src/render.i: src/render.c.i
 
 # target to preprocess a source file
 src/render.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/render.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/render.c.i
 .PHONY : src/render.c.i
 
 src/render.s: src/render.c.s
@@ -316,32 +355,32 @@ src/render.s: src/render.c.s
 
 # target to generate assembly for a file
 src/render.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/render.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/render.c.s
 .PHONY : src/render.c.s
 
-src/ship.o: src/ship.c.o
-.PHONY : src/ship.o
+src/server_main.o: src/server_main.c.o
+.PHONY : src/server_main.o
 
 # target to build an object file
-src/ship.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/ship.c.o
-.PHONY : src/ship.c.o
+src/server_main.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/server_main.c.o
+.PHONY : src/server_main.c.o
 
-src/ship.i: src/ship.c.i
-.PHONY : src/ship.i
+src/server_main.i: src/server_main.c.i
+.PHONY : src/server_main.i
 
 # target to preprocess a source file
-src/ship.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/ship.c.i
-.PHONY : src/ship.c.i
+src/server_main.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/server_main.c.i
+.PHONY : src/server_main.c.i
 
-src/ship.s: src/ship.c.s
-.PHONY : src/ship.s
+src/server_main.s: src/server_main.c.s
+.PHONY : src/server_main.s
 
 # target to generate assembly for a file
-src/ship.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/highfleet_proto.dir/build.make CMakeFiles/highfleet_proto.dir/src/ship.c.s
-.PHONY : src/ship.c.s
+src/server_main.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/server_main.c.s
+.PHONY : src/server_main.c.s
 
 # Help Target
 help:
@@ -359,21 +398,25 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... update_mappings"
 	@echo "... box2d"
+	@echo "... client"
 	@echo "... glfw"
-	@echo "... highfleet_proto"
 	@echo "... raylib"
+	@echo "... server"
+	@echo "... src/client_main.o"
+	@echo "... src/client_main.i"
+	@echo "... src/client_main.s"
 	@echo "... src/editor.o"
 	@echo "... src/editor.i"
 	@echo "... src/editor.s"
-	@echo "... src/main.o"
-	@echo "... src/main.i"
-	@echo "... src/main.s"
+	@echo "... src/net.o"
+	@echo "... src/net.i"
+	@echo "... src/net.s"
 	@echo "... src/render.o"
 	@echo "... src/render.i"
 	@echo "... src/render.s"
-	@echo "... src/ship.o"
-	@echo "... src/ship.i"
-	@echo "... src/ship.s"
+	@echo "... src/server_main.o"
+	@echo "... src/server_main.i"
+	@echo "... src/server_main.s"
 .PHONY : help
 
 
@@ -385,7 +428,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	$(CMAKE_COMMAND) -P /home/g_raff/Projects/momentumC/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 
