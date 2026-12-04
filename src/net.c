@@ -1,9 +1,9 @@
 #include "net.h"
-#include <unistd.h>
+#include <arpa/inet.h>
 #include <fcntl.h>
 #include <string.h>
-#include <arpa/inet.h>
 #include <sys/socket.h>
+#include <unistd.h>
 
 static bool set_nonblocking(int fd) {
     int flags = fcntl(fd, F_GETFL, 0);
@@ -58,4 +58,3 @@ int net_recv_from(UdpSocket* sock, void* buf, size_t max_len, struct sockaddr_in
     socklen_t from_len = sizeof(*out_from);
     return (int)recvfrom(sock->fd, buf, max_len, 0, (struct sockaddr*)out_from, &from_len);
 }
-

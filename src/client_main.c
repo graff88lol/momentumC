@@ -1,22 +1,21 @@
-#include "raylib.h"
-#include "protocol.h"
-#include "net.h"
 #include "editor.h"
+#include "net.h"
+#include "protocol.h"
+#include "raylib.h"
 #include "render.h"
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include <stddef.h>
 
-typedef enum {
-    MODE_FLIGHT,
-    MODE_EDITOR
-} GameMode;
+typedef enum { MODE_FLIGHT, MODE_EDITOR } GameMode;
 
 static void send_blueprint(UdpSocket* sock, const struct sockaddr_in* srv_addr, const ShipEditor* ed) {
     ClientBlueprintPacket pkt = {0};
     pkt.pkt_type = PKT_CLIENT_BLUEPRINT;
+    pkt.hangar_id = (uint8_t)ed->active_hangar_id;
+    pkt.updated_stock = ed->hangar_stock;
     pkt.block_count = (uint8_t)ed->count;
     memcpy(pkt.blocks, ed->blocks, sizeof(NetBlueprintBlock) * ed->count);
     net_send_to(sock, &pkt, sizeof(pkt), srv_addr);
@@ -55,49 +54,67 @@ int main(int argc, char** argv) {
     uint8_t recv_buf[16384];
 
     while (!WindowShouldClose()) {
-        // 1. Читаем все пришедшие от сервера пакеты состояния (берем самый свежий)
+        // 1. Читаем все пришедшие от сервера пакеты состояния (берем самый
+        // свежий)
         struct sockaddr_in from;
         int bytes;
-size_t min_pkt_size = offsetof(ServerStatePacket, visible_tiles);
-while ((bytes = net_recv_from(&sock, recv_buf, sizeof(recv_buf), &from)) > 0) {
-    if (recv_buf[0] == PKT_SERVER_STATE && (size_t)bytes >= min_pkt_size) {
-        memset(&net_state, 0, sizeof(net_state));
-        size_t copy_len = ((size_t)bytes < sizeof(net_state)) ? (size_t)bytes : sizeof(net_state);
-        memcpy(&net_state, recv_buf, copy_len);
-        has_state = true;
-    }
-}
+        size_t min_pkt_size = offsetof(ServerStatePacket, visible_tiles);
+        while ((bytes = net_recv_from(&sock, recv_buf, sizeof(recv_buf), &from)) > 0) {
+            if (recv_buf[0] == PKT_SERVER_STATE && (size_t)bytes >= min_pkt_size) {
+                memset(&net_state, 0, sizeof(net_state));
+                size_t copy_len = ((size_t)bytes < sizeof(net_state)) ? (size_t)bytes : sizeof(net_state);
+                memcpy(&net_state, recv_buf, copy_len);
+                has_state = true;
+            }
+        }
 
         // 2. Переключение Полет <-> Редактор
-if (IsKeyPressed(KEY_TAB)) {
-    if (mode == MODE_FLIGHT && has_state) {
-        editor_sync_from_net_ship(&editor, &net_state.ships[net_state.your_player_id]);
-        mode = MODE_EDITOR;
-    } else if (mode == MODE_EDITOR) {
-        send_blueprint(&sock, &srv_addr, &editor);
-        mode = MODE_FLIGHT;
-    }
-}
+        // Внутри цикла while (!WindowShouldClose()) в src/client_main.c:
+        if (IsKeyPressed(KEY_TAB)) {
+            if (mode == MODE_FLIGHT && has_state && net_state.docked_hangar_id >= 0) {
+                int hid = net_state.docked_hangar_id;
+                editor_enter_hangar(&editor, hid, net_state.hangars[hid].my_stock,
+                                    &net_state.ships[net_state.your_player_id]);
 
+                uint8_t enter_pkt = PKT_CLIENT_ENTER_HANGAR;
+                net_send_to(&sock, &enter_pkt, 1, &srv_addr);
+                mode = MODE_EDITOR;
+            } else if (mode == MODE_EDITOR) {
+                send_blueprint(&sock, &srv_addr, &editor);
+                mode = MODE_FLIGHT;
+            }
+        }
+
+        if (mode == MODE_FLIGHT && IsKeyPressed(KEY_R)) {
+            uint8_t respawn_pkt = PKT_CLIENT_RESPAWN;
+            net_send_to(&sock, &respawn_pkt, 1, &srv_addr);
+        }
 
         // 3. Обработка ввода и отправка команд на сервер
         ClientInputPacket input = {0};
         input.pkt_type = PKT_CLIENT_INPUT;
 
         if (mode == MODE_FLIGHT) {
-            if (IsKeyDown(KEY_W))      input.move_y = -1.0f;
-            else if (IsKeyDown(KEY_S)) input.move_y =  1.0f;
-            else if (IsKeyDown(KEY_A)) input.move_x = -1.0f;
-            else if (IsKeyDown(KEY_D)) input.move_x =  1.0f;
-            else if (IsKeyDown(KEY_Q)) input.torque = -1.0f;
-            else if (IsKeyDown(KEY_E)) input.torque =  1.0f;
+            if (IsKeyDown(KEY_W))
+                input.move_y = -1.0f;
+            else if (IsKeyDown(KEY_S))
+                input.move_y = 1.0f;
+            else if (IsKeyDown(KEY_A))
+                input.move_x = -1.0f;
+            else if (IsKeyDown(KEY_D))
+                input.move_x = 1.0f;
+            else if (IsKeyDown(KEY_Q))
+                input.torque = -1.0f;
+            else if (IsKeyDown(KEY_E))
+                input.torque = 1.0f;
 
-            if (IsKeyDown(KEY_SPACE))  input.fire = 1;
+            if (IsKeyDown(KEY_SPACE)) input.fire = 1;
         } else {
             editor_update(&editor, editor_center, editor_cell_px);
         }
 
-        // Шлем пакет каждый кадр (работает и как heartbeat, чтобы сервер не отключил по таймауту в редакторе)
+        // Шлем пакет каждый кадр (работает и как heartbeat, чтобы сервер не
+        // отключил по таймауту в редакторе)
         net_send_to(&sock, &input, sizeof(input), &srv_addr);
 
         // 4. Рендер
@@ -117,4 +134,3 @@ if (IsKeyPressed(KEY_TAB)) {
     CloseWindow();
     return 0;
 }
-

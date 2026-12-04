@@ -1,7 +1,9 @@
 CMakeFiles/client.dir/src/render.c.o: \
  /home/g_raff/Projects/momentumC/src/render.c /usr/include/stdc-predef.h \
  /home/g_raff/Projects/momentumC/src/render.h \
+ /home/g_raff/Projects/momentumC/src/editor.h \
  /home/g_raff/Projects/momentumC/src/protocol.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -18,8 +20,6 @@ CMakeFiles/client.dir/src/render.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /home/g_raff/Projects/momentumC/src/editor.h \
  /home/g_raff/Projects/momentumC/deps/raylib/src/raylib.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
