@@ -8,6 +8,21 @@
 #include <time.h>
 #include <unistd.h>
 
+#define TILE_EVENT_HISTORY 256
+static NetTileDelta g_tile_events[TILE_EVENT_HISTORY];
+static uint32_t g_tile_seq = 0;
+
+static void record_tile_event(uint8_t gx, uint8_t gy, uint8_t type, uint8_t hp) {
+    g_tile_seq++;
+    g_tile_events[g_tile_seq % TILE_EVENT_HISTORY] = (NetTileDelta){
+        .seq = g_tile_seq,
+        .gx = gx,
+        .gy = gy,
+        .type = type,
+        .hp = hp
+    };
+}
+
 typedef enum { OBJ_SHIP_BLOCK = 1, OBJ_WORLD_TILE = 2 } PhysicsObjKind;
 
 typedef struct {
@@ -540,19 +555,21 @@ static void step_projectiles(b2WorldId world_id, ServerProjectile* projs, float 
                                 b2DestroyShape(blk->shape_id, true);
                             }
                         }
-                    } else if (tag->kind == OBJ_WORLD_TILE) {
-                        ServerWorldTile* tile = (ServerWorldTile*)tag->ptr;
-                        if (tile && tile->type == WORLD_TILE_HULL) {
-                            tile->hp -= pr->damage;
-                            if (tile->hp <= 0.0f) {
-                                b2Vec2 drop_pos = {(float)tile->gx + 0.5f, (float)tile->gy + 0.5f};
-                                drop_block_loot(world_id, BLOCK_HULL, NULL, 0, drop_pos);
-                                tile->type = WORLD_TILE_EMPTY;
-                                tile->hp = 0.0f;
-                                b2DestroyShape(tile->shape_id, false);
-                            }
-                        }
-                    }
+} else if (tag->kind == OBJ_WORLD_TILE) {
+    ServerWorldTile* tile = (ServerWorldTile*)tag->ptr;
+    if (tile && tile->type == WORLD_TILE_HULL) {
+        tile->hp -= pr->damage;
+        if (tile->hp <= 0.0f) {
+            b2Vec2 drop_pos = {(float)tile->gx + 0.5f, (float)tile->gy + 0.5f};
+            drop_block_loot(world_id, BLOCK_HULL, NULL, 0, drop_pos);
+            tile->type = WORLD_TILE_EMPTY;
+            tile->hp = 0.0f;
+            b2DestroyShape(tile->shape_id, false);
+        }
+        record_tile_event(tile->gx, tile->gy, tile->type, (uint8_t)tile->hp);
+    }
+}
+
                 }
                 pr->active = false;
                 continue;
@@ -752,27 +769,6 @@ int main(int argc, char** argv) {
                 state.projectiles[i].vx = projs[i].vel.x;
                 state.projectiles[i].vy = projs[i].vel.y;
             }
-            int min_gx = (int)floorf(my_com.x - VIEW_RADIUS_X);
-            int max_gx = (int)ceilf(my_com.x + VIEW_RADIUS_X);
-            int min_gy = (int)floorf(my_com.y - VIEW_RADIUS_Y);
-            int max_gy = (int)ceilf(my_com.y + VIEW_RADIUS_Y);
-            if (min_gx < 0) min_gx = 0;
-            if (max_gx >= WORLD_GRID_W) max_gx = WORLD_GRID_W - 1;
-            if (min_gy < 0) min_gy = 0;
-            if (max_gy >= WORLD_GRID_H) max_gy = WORLD_GRID_H - 1;
-            uint16_t vis_count = 0;
-            for (int y = min_gy; y <= max_gy; y++) {
-                for (int x = min_gx; x <= max_gx; x++) {
-                    if (g_world[y][x].type != WORLD_TILE_EMPTY && vis_count < MAX_VISIBLE_WORLD_BLOCKS) {
-                        state.visible_tiles[vis_count++] =
-                            (NetWorldTile){.gx = (uint8_t)x,
-                                           .gy = (uint8_t)y,
-                                           .type = g_world[y][x].type,
-                                           .hp = (g_world[y][x].hp < 0.0f) ? 255 : (uint8_t)g_world[y][x].hp};
-                    }
-                }
-            }
-            state.visible_tile_count = vis_count;
             uint16_t res_count = 0;
             for (int r = 0; r < MAX_WORLD_RESOURCES; r++) {
                 if (!g_resources[r].active) continue;
@@ -785,7 +781,37 @@ int main(int argc, char** argv) {
                 }
             }
             state.visible_res_count = res_count;
+                        // 1. Если клиент еще не скачал карту — отправляем ему 8 чанков карты
+            if (!players[target].last_input.has_map) {
+                for (uint8_t c = 0; c < 8; c++) {
+                    ServerMapChunkPacket mp = {0};
+                    mp.pkt_type = PKT_SERVER_MAP_CHUNK;
+                    mp.chunk_idx = c;
+                    mp.current_seq = g_tile_seq;
+                    for (int row = 0; row < 8; row++) {
+                        int y = c * 8 + row;
+                        for (int x = 0; x < WORLD_GRID_W; x++) {
+                            mp.types[row][x] = g_world[y][x].type;
+                            mp.hps[row][x] = (g_world[y][x].hp < 0.0f) ? 255 : (uint8_t)g_world[y][x].hp;
+                        }
+                    }
+                    net_send_to(&sock, &mp, sizeof(mp), &players[target].addr);
+                }
+            }
+
+            // 2. Кладем в тик-пакет только новые дельта-события разрушений карты
+            uint8_t d_cnt = 0;
+            uint32_t ack = players[target].last_input.ack_tile_seq;
+            uint32_t start_seq = (g_tile_seq > TILE_EVENT_HISTORY) ? (g_tile_seq - TILE_EVENT_HISTORY + 1) : 1;
+            if (ack + 1 > start_seq) start_seq = ack + 1;
+
+            for (uint32_t s = start_seq; s <= g_tile_seq && d_cnt < MAX_TILE_DELTAS; s++) {
+                state.deltas[d_cnt++] = g_tile_events[s % TILE_EVENT_HISTORY];
+            }
+            state.delta_count = d_cnt;
+
             net_send_to(&sock, &state, sizeof(state), &players[target].addr);
+
         }
         double elapsed = now_sec() - frame_start;
         if (elapsed < dt) {

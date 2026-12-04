@@ -96,7 +96,9 @@ static Color get_block_base_color(uint8_t type, bool is_core, bool is_mine) {
     if (is_core) return is_mine ? GOLD : ORANGE;
     return GRAY;
 }
-void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
+void render_net_flight_scene(const ServerStatePacket* state, bool connected,
+                             const uint8_t map_type[WORLD_GRID_H][WORLD_GRID_W],
+                             const uint8_t map_hp[WORLD_GRID_H][WORLD_GRID_W]) {
     if (!connected) {
         DrawText("Connecting to server...", 480, 340, 28, YELLOW);
         return;
@@ -116,12 +118,28 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
     int start_y = (int)floorf(state->cam_y - VIEW_RADIUS_Y);
     int end_y = (int)ceilf(state->cam_y + VIEW_RADIUS_Y);
 
+    // 2. Видимые блоки карты из локальной копии
     for (int y = start_y; y <= end_y; y++) {
         for (int x = start_x; x <= end_x; x++) {
             if (x < 0 || x >= WORLD_GRID_W || y < 0 || y >= WORLD_GRID_H) continue;
-            DrawRectangleLines(x * (int)PPM, y * (int)PPM, (int)PPM, (int)PPM, (Color){26, 32, 40, 255});
+            uint8_t t = map_type[y][x];
+            if (t == WORLD_TILE_EMPTY) continue;
+
+            int px = x * (int)PPM;
+            int py = y * (int)PPM;
+
+            if (t == WORLD_TILE_INDESTRUCTIBLE) {
+                DrawRectangle(px, py, (int)PPM, (int)PPM, (Color){48, 52, 62, 255});
+                DrawRectangleLines(px, py, (int)PPM, (int)PPM, (Color){30, 34, 42, 255});
+            } else if (t == WORLD_TILE_HULL) {
+                float hp_ratio = (float)map_hp[y][x] / HP_HULL;
+                Color c = ColorBrightness((Color){95, 105, 118, 255}, -0.45f * (1.0f - hp_ratio));
+                DrawRectangle(px, py, (int)PPM, (int)PPM, c);
+                DrawRectangleLines(px, py, (int)PPM, (int)PPM, BLACK);
+            }
         }
     }
+
 
     // 1. Отрисовка 3 общих ангаров
     for (int h = 0; h < HANGAR_COUNT; h++) {
@@ -137,23 +155,6 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
                  zone_col);
         DrawText(TextFormat("S:%d M:%d F:%d", hg->my_stock.steel, hg->my_stock.mech, hg->my_stock.fuel),
                  (int)(hpos.x - 48), (int)(hpos.y + r_px + 6), 14, LIGHTGRAY);
-    }
-
-    // 2. Видимые блоки карты
-    for (uint16_t i = 0; i < state->visible_tile_count; i++) {
-        const NetWorldTile* t = &state->visible_tiles[i];
-        int px = t->gx * (int)PPM;
-        int py = t->gy * (int)PPM;
-
-        if (t->type == WORLD_TILE_INDESTRUCTIBLE) {
-            DrawRectangle(px, py, (int)PPM, (int)PPM, (Color){48, 52, 62, 255});
-            DrawRectangleLines(px, py, (int)PPM, (int)PPM, (Color){30, 34, 42, 255});
-        } else if (t->type == WORLD_TILE_HULL) {
-            float hp_ratio = (float)t->hp / HP_HULL;
-            Color c = ColorBrightness((Color){95, 105, 118, 255}, -0.45f * (1.0f - hp_ratio));
-            DrawRectangle(px, py, (int)PPM, (int)PPM, c);
-            DrawRectangleLines(px, py, (int)PPM, (int)PPM, BLACK);
-        }
     }
 
     // 3. Видимые свободные ресурсы в мире

@@ -23,6 +23,12 @@ static bool g_has_state = false;
 static GameMode g_mode = MODE_FLIGHT;
 static uint8_t g_recv_buf[16384];
 
+static uint8_t g_map_type[WORLD_GRID_H][WORLD_GRID_W] = {0};
+static uint8_t g_map_hp[WORLD_GRID_H][WORLD_GRID_W] = {0};
+static uint8_t g_chunks_mask = 0;
+static uint32_t g_last_tile_seq = 0;
+
+
 static void send_blueprint(void) {
     ClientBlueprintPacket pkt = {0};
     pkt.pkt_type = PKT_CLIENT_BLUEPRINT;
@@ -36,16 +42,39 @@ static void send_blueprint(void) {
 static void update_draw_frame(void) {
     struct sockaddr_in from;
     int bytes;
-    size_t min_pkt_size = offsetof(ServerStatePacket, visible_tiles);
 
     while ((bytes = net_recv_from(&g_sock, g_recv_buf, sizeof(g_recv_buf), &from)) > 0) {
-        if (g_recv_buf[0] == PKT_SERVER_STATE && (size_t)bytes >= min_pkt_size) {
-            memset(&g_net_state, 0, sizeof(g_net_state));
-            size_t copy_len = ((size_t)bytes < sizeof(g_net_state)) ? (size_t)bytes : sizeof(g_net_state);
-            memcpy(&g_net_state, g_recv_buf, copy_len);
+        uint8_t pkt_type = g_recv_buf[0];
+
+        if (pkt_type == PKT_SERVER_MAP_CHUNK && bytes >= (int)sizeof(ServerMapChunkPacket)) {
+            ServerMapChunkPacket* mp = (ServerMapChunkPacket*)g_recv_buf;
+            if (mp->chunk_idx < 8) {
+                for (int row = 0; row < 8; row++) {
+                    int y = mp->chunk_idx * 8 + row;
+                    memcpy(g_map_type[y], mp->types[row], WORLD_GRID_W);
+                    memcpy(g_map_hp[y], mp->hps[row], WORLD_GRID_W);
+                }
+                g_chunks_mask |= (uint8_t)(1u << mp->chunk_idx);
+                if (g_chunks_mask == 0xFF && mp->current_seq > g_last_tile_seq) {
+                    g_last_tile_seq = mp->current_seq;
+                }
+            }
+        } else if (pkt_type == PKT_SERVER_STATE && bytes >= (int)sizeof(ServerStatePacket)) {
+            memcpy(&g_net_state, g_recv_buf, sizeof(ServerStatePacket));
             g_has_state = true;
+
+            // Применяем дельта-разрушения карты
+            for (uint8_t i = 0; i < g_net_state.delta_count && i < MAX_TILE_DELTAS; i++) {
+                const NetTileDelta* d = &g_net_state.deltas[i];
+                if (d->seq > g_last_tile_seq && d->gx < WORLD_GRID_W && d->gy < WORLD_GRID_H) {
+                    g_map_type[d->gy][d->gx] = d->type;
+                    g_map_hp[d->gy][d->gx] = d->hp;
+                    g_last_tile_seq = d->seq;
+                }
+            }
         }
     }
+
 
     Vector2 editor_center = {640.0f, 380.0f};
     float editor_cell_px = 44.0f;
@@ -71,6 +100,9 @@ static void update_draw_frame(void) {
 
     ClientInputPacket input = {0};
     input.pkt_type = PKT_CLIENT_INPUT;
+    input.has_map = (g_chunks_mask == 0xFF) ? 1 : 0;
+    input.ack_tile_seq = g_last_tile_seq;
+
 
     if (g_mode == MODE_FLIGHT) {
         if (IsKeyDown(KEY_W))
@@ -96,10 +128,11 @@ static void update_draw_frame(void) {
     ClearBackground((Color){18, 22, 28, 255});
 
     if (g_mode == MODE_FLIGHT) {
-        render_net_flight_scene(&g_net_state, g_has_state);
+        render_net_flight_scene(&g_net_state, g_has_state, g_map_type, g_map_hp);
     } else {
         render_editor_scene(&g_editor, editor_center, editor_cell_px);
     }
+
 
     EndDrawing();
 }
