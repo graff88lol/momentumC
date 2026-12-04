@@ -1,33 +1,30 @@
 CMakeFiles/client.dir/src/render.c.o: \
- /home/g_raff/Projects/momentumC/src/render.c /usr/include/stdc-predef.h \
- /home/g_raff/Projects/momentumC/src/render.h \
- /home/g_raff/Projects/momentumC/src/editor.h \
- /home/g_raff/Projects/momentumC/src/protocol.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
- /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
- /usr/include/features.h /usr/include/features-time64.h \
- /usr/include/x86_64-linux-gnu/bits/wordsize.h \
- /usr/include/x86_64-linux-gnu/bits/timesize.h \
- /usr/include/x86_64-linux-gnu/sys/cdefs.h \
- /usr/include/x86_64-linux-gnu/bits/long-double.h \
- /usr/include/x86_64-linux-gnu/gnu/stubs.h \
- /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
- /usr/include/x86_64-linux-gnu/bits/types.h \
- /usr/include/x86_64-linux-gnu/bits/typesizes.h \
- /usr/include/x86_64-linux-gnu/bits/time64.h \
- /usr/include/x86_64-linux-gnu/bits/wchar.h \
- /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
- /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
- /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /home/g_raff/Projects/momentumC/deps/raylib/src/raylib.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h /usr/include/math.h \
- /usr/include/x86_64-linux-gnu/bits/math-vector.h \
- /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
- /usr/include/x86_64-linux-gnu/bits/floatn.h \
- /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
- /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
- /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
- /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
- /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
- /usr/include/x86_64-linux-gnu/bits/mathcalls.h
+  /home/g_raff/Projects/momentumC/src/render.c \
+  /home/g_raff/Projects/momentumC/src/render.h \
+  /home/g_raff/Projects/momentumC/src/editor.h \
+  /home/g_raff/Projects/momentumC/src/protocol.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdbool.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdint.h \
+  /usr/include/stdint.h /usr/include/bits/libc-header-start.h \
+  /usr/include/features.h /usr/include/features-time64.h \
+  /usr/include/bits/wordsize.h /usr/include/bits/timesize.h \
+  /usr/include/stdc-predef.h /usr/include/sys/cdefs.h \
+  /usr/include/bits/long-double.h /usr/include/gnu/stubs.h \
+  /usr/include/gnu/stubs-64.h /usr/include/bits/types.h \
+  /usr/include/bits/typesizes.h /usr/include/bits/time64.h \
+  /usr/include/bits/wchar.h /usr/include/bits/stdint-intn.h \
+  /usr/include/bits/stdint-uintn.h /usr/include/bits/stdint-least.h \
+  /home/g_raff/Projects/momentumC/deps/raylib/src/raylib.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdarg.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_header_macro.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg___gnuc_va_list.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_list.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_arg.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg___va_copy.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_copy.h \
+  /usr/include/math.h /usr/include/bits/math-vector.h \
+  /usr/include/bits/libm-simd-decl-stubs.h /usr/include/bits/floatn.h \
+  /usr/include/bits/floatn-common.h /usr/include/bits/flt-eval-method.h \
+  /usr/include/bits/fp-logb.h /usr/include/bits/fp-fast.h \
+  /usr/include/bits/mathcalls-helper-functions.h \
+  /usr/include/bits/mathcalls.h

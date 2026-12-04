@@ -1,5 +1,6 @@
 # Сборка CMake и бинарники
 build/
+build-win/
 cmake-build-*/
 *.o
 *.obj

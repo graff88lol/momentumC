@@ -1,13 +1,16 @@
 cmake_minimum_required(VERSION 3.15)
+
+if(NOT DEFINED CMAKE_C_COMPILER)
+    set(CMAKE_C_COMPILER "zig;cc")
+    set(CMAKE_CXX_COMPILER "zig;c++")
+endif()
+
 project(momentumC C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
-    add_compile_options(-Wall -Wextra)
-endif()
 
 set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 add_subdirectory(deps/raylib EXCLUDE_FROM_ALL)

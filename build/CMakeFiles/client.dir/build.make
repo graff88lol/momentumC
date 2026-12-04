@@ -76,57 +76,57 @@ CMakeFiles/client.dir/src/client_main.c.o: CMakeFiles/client.dir/flags.make
 CMakeFiles/client.dir/src/client_main.c.o: /home/g_raff/Projects/momentumC/src/client_main.c
 CMakeFiles/client.dir/src/client_main.c.o: CMakeFiles/client.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/client.dir/src/client_main.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/client_main.c.o -MF CMakeFiles/client.dir/src/client_main.c.o.d -o CMakeFiles/client.dir/src/client_main.c.o -c /home/g_raff/Projects/momentumC/src/client_main.c
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/client_main.c.o -MF CMakeFiles/client.dir/src/client_main.c.o.d -o CMakeFiles/client.dir/src/client_main.c.o -c /home/g_raff/Projects/momentumC/src/client_main.c
 
 CMakeFiles/client.dir/src/client_main.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/client.dir/src/client_main.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/client_main.c > CMakeFiles/client.dir/src/client_main.c.i
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/client_main.c > CMakeFiles/client.dir/src/client_main.c.i
 
 CMakeFiles/client.dir/src/client_main.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/client.dir/src/client_main.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/client_main.c -o CMakeFiles/client.dir/src/client_main.c.s
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/client_main.c -o CMakeFiles/client.dir/src/client_main.c.s
 
 CMakeFiles/client.dir/src/net.c.o: CMakeFiles/client.dir/flags.make
 CMakeFiles/client.dir/src/net.c.o: /home/g_raff/Projects/momentumC/src/net.c
 CMakeFiles/client.dir/src/net.c.o: CMakeFiles/client.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/client.dir/src/net.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/net.c.o -MF CMakeFiles/client.dir/src/net.c.o.d -o CMakeFiles/client.dir/src/net.c.o -c /home/g_raff/Projects/momentumC/src/net.c
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/net.c.o -MF CMakeFiles/client.dir/src/net.c.o.d -o CMakeFiles/client.dir/src/net.c.o -c /home/g_raff/Projects/momentumC/src/net.c
 
 CMakeFiles/client.dir/src/net.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/client.dir/src/net.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/net.c > CMakeFiles/client.dir/src/net.c.i
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/net.c > CMakeFiles/client.dir/src/net.c.i
 
 CMakeFiles/client.dir/src/net.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/client.dir/src/net.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/net.c -o CMakeFiles/client.dir/src/net.c.s
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/net.c -o CMakeFiles/client.dir/src/net.c.s
 
 CMakeFiles/client.dir/src/editor.c.o: CMakeFiles/client.dir/flags.make
 CMakeFiles/client.dir/src/editor.c.o: /home/g_raff/Projects/momentumC/src/editor.c
 CMakeFiles/client.dir/src/editor.c.o: CMakeFiles/client.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/client.dir/src/editor.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/editor.c.o -MF CMakeFiles/client.dir/src/editor.c.o.d -o CMakeFiles/client.dir/src/editor.c.o -c /home/g_raff/Projects/momentumC/src/editor.c
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/editor.c.o -MF CMakeFiles/client.dir/src/editor.c.o.d -o CMakeFiles/client.dir/src/editor.c.o -c /home/g_raff/Projects/momentumC/src/editor.c
 
 CMakeFiles/client.dir/src/editor.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/client.dir/src/editor.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/editor.c > CMakeFiles/client.dir/src/editor.c.i
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/editor.c > CMakeFiles/client.dir/src/editor.c.i
 
 CMakeFiles/client.dir/src/editor.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/client.dir/src/editor.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/editor.c -o CMakeFiles/client.dir/src/editor.c.s
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/editor.c -o CMakeFiles/client.dir/src/editor.c.s
 
 CMakeFiles/client.dir/src/render.c.o: CMakeFiles/client.dir/flags.make
 CMakeFiles/client.dir/src/render.c.o: /home/g_raff/Projects/momentumC/src/render.c
 CMakeFiles/client.dir/src/render.c.o: CMakeFiles/client.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/client.dir/src/render.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/render.c.o -MF CMakeFiles/client.dir/src/render.c.o.d -o CMakeFiles/client.dir/src/render.c.o -c /home/g_raff/Projects/momentumC/src/render.c
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/render.c.o -MF CMakeFiles/client.dir/src/render.c.o.d -o CMakeFiles/client.dir/src/render.c.o -c /home/g_raff/Projects/momentumC/src/render.c
 
 CMakeFiles/client.dir/src/render.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/client.dir/src/render.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/render.c > CMakeFiles/client.dir/src/render.c.i
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/render.c > CMakeFiles/client.dir/src/render.c.i
 
 CMakeFiles/client.dir/src/render.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/client.dir/src/render.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/render.c -o CMakeFiles/client.dir/src/render.c.s
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/render.c -o CMakeFiles/client.dir/src/render.c.s
 
 # Object files for target client
 client_OBJECTS = \

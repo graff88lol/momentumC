@@ -76,29 +76,29 @@ CMakeFiles/server.dir/src/server_main.c.o: CMakeFiles/server.dir/flags.make
 CMakeFiles/server.dir/src/server_main.c.o: /home/g_raff/Projects/momentumC/src/server_main.c
 CMakeFiles/server.dir/src/server_main.c.o: CMakeFiles/server.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/server.dir/src/server_main.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/server.dir/src/server_main.c.o -MF CMakeFiles/server.dir/src/server_main.c.o.d -o CMakeFiles/server.dir/src/server_main.c.o -c /home/g_raff/Projects/momentumC/src/server_main.c
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/server.dir/src/server_main.c.o -MF CMakeFiles/server.dir/src/server_main.c.o.d -o CMakeFiles/server.dir/src/server_main.c.o -c /home/g_raff/Projects/momentumC/src/server_main.c
 
 CMakeFiles/server.dir/src/server_main.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/server.dir/src/server_main.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/server_main.c > CMakeFiles/server.dir/src/server_main.c.i
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/server_main.c > CMakeFiles/server.dir/src/server_main.c.i
 
 CMakeFiles/server.dir/src/server_main.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/server.dir/src/server_main.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/server_main.c -o CMakeFiles/server.dir/src/server_main.c.s
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/server_main.c -o CMakeFiles/server.dir/src/server_main.c.s
 
 CMakeFiles/server.dir/src/net.c.o: CMakeFiles/server.dir/flags.make
 CMakeFiles/server.dir/src/net.c.o: /home/g_raff/Projects/momentumC/src/net.c
 CMakeFiles/server.dir/src/net.c.o: CMakeFiles/server.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/server.dir/src/net.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/server.dir/src/net.c.o -MF CMakeFiles/server.dir/src/net.c.o.d -o CMakeFiles/server.dir/src/net.c.o -c /home/g_raff/Projects/momentumC/src/net.c
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/server.dir/src/net.c.o -MF CMakeFiles/server.dir/src/net.c.o.d -o CMakeFiles/server.dir/src/net.c.o -c /home/g_raff/Projects/momentumC/src/net.c
 
 CMakeFiles/server.dir/src/net.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/server.dir/src/net.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/net.c > CMakeFiles/server.dir/src/net.c.i
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/net.c > CMakeFiles/server.dir/src/net.c.i
 
 CMakeFiles/server.dir/src/net.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/server.dir/src/net.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/net.c -o CMakeFiles/server.dir/src/net.c.s
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/net.c -o CMakeFiles/server.dir/src/net.c.s
 
 # Object files for target server
 server_OBJECTS = \

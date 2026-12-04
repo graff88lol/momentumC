@@ -76,85 +76,85 @@ deps/raylib/raylib/CMakeFiles/raylib.dir/rcore.c.o: deps/raylib/raylib/CMakeFile
 deps/raylib/raylib/CMakeFiles/raylib.dir/rcore.c.o: /home/g_raff/Projects/momentumC/deps/raylib/src/rcore.c
 deps/raylib/raylib/CMakeFiles/raylib.dir/rcore.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object deps/raylib/raylib/CMakeFiles/raylib.dir/rcore.c.o"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rcore.c.o -MF CMakeFiles/raylib.dir/rcore.c.o.d -o CMakeFiles/raylib.dir/rcore.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rcore.c
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rcore.c.o -MF CMakeFiles/raylib.dir/rcore.c.o.d -o CMakeFiles/raylib.dir/rcore.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rcore.c
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rcore.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/raylib.dir/rcore.c.i"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rcore.c > CMakeFiles/raylib.dir/rcore.c.i
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rcore.c > CMakeFiles/raylib.dir/rcore.c.i
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rcore.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/raylib.dir/rcore.c.s"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rcore.c -o CMakeFiles/raylib.dir/rcore.c.s
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rcore.c -o CMakeFiles/raylib.dir/rcore.c.s
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/flags.make
 deps/raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.o: /home/g_raff/Projects/momentumC/deps/raylib/src/rshapes.c
 deps/raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object deps/raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.o"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.o -MF CMakeFiles/raylib.dir/rshapes.c.o.d -o CMakeFiles/raylib.dir/rshapes.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rshapes.c
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.o -MF CMakeFiles/raylib.dir/rshapes.c.o.d -o CMakeFiles/raylib.dir/rshapes.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rshapes.c
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/raylib.dir/rshapes.c.i"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rshapes.c > CMakeFiles/raylib.dir/rshapes.c.i
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rshapes.c > CMakeFiles/raylib.dir/rshapes.c.i
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/raylib.dir/rshapes.c.s"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rshapes.c -o CMakeFiles/raylib.dir/rshapes.c.s
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rshapes.c -o CMakeFiles/raylib.dir/rshapes.c.s
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtext.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/flags.make
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtext.c.o: /home/g_raff/Projects/momentumC/deps/raylib/src/rtext.c
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtext.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object deps/raylib/raylib/CMakeFiles/raylib.dir/rtext.c.o"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rtext.c.o -MF CMakeFiles/raylib.dir/rtext.c.o.d -o CMakeFiles/raylib.dir/rtext.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rtext.c
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rtext.c.o -MF CMakeFiles/raylib.dir/rtext.c.o.d -o CMakeFiles/raylib.dir/rtext.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rtext.c
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtext.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/raylib.dir/rtext.c.i"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rtext.c > CMakeFiles/raylib.dir/rtext.c.i
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rtext.c > CMakeFiles/raylib.dir/rtext.c.i
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtext.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/raylib.dir/rtext.c.s"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rtext.c -o CMakeFiles/raylib.dir/rtext.c.s
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rtext.c -o CMakeFiles/raylib.dir/rtext.c.s
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/flags.make
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.o: /home/g_raff/Projects/momentumC/deps/raylib/src/rtextures.c
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object deps/raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.o"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.o -MF CMakeFiles/raylib.dir/rtextures.c.o.d -o CMakeFiles/raylib.dir/rtextures.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rtextures.c
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.o -MF CMakeFiles/raylib.dir/rtextures.c.o.d -o CMakeFiles/raylib.dir/rtextures.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rtextures.c
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/raylib.dir/rtextures.c.i"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rtextures.c > CMakeFiles/raylib.dir/rtextures.c.i
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rtextures.c > CMakeFiles/raylib.dir/rtextures.c.i
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/raylib.dir/rtextures.c.s"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rtextures.c -o CMakeFiles/raylib.dir/rtextures.c.s
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rtextures.c -o CMakeFiles/raylib.dir/rtextures.c.s
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/raudio.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/flags.make
 deps/raylib/raylib/CMakeFiles/raylib.dir/raudio.c.o: /home/g_raff/Projects/momentumC/deps/raylib/src/raudio.c
 deps/raylib/raylib/CMakeFiles/raylib.dir/raudio.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object deps/raylib/raylib/CMakeFiles/raylib.dir/raudio.c.o"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/raudio.c.o -MF CMakeFiles/raylib.dir/raudio.c.o.d -o CMakeFiles/raylib.dir/raudio.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/raudio.c
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/raudio.c.o -MF CMakeFiles/raylib.dir/raudio.c.o.d -o CMakeFiles/raylib.dir/raudio.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/raudio.c
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/raudio.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/raylib.dir/raudio.c.i"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/raudio.c > CMakeFiles/raylib.dir/raudio.c.i
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/raudio.c > CMakeFiles/raylib.dir/raudio.c.i
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/raudio.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/raylib.dir/raudio.c.s"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/raudio.c -o CMakeFiles/raylib.dir/raudio.c.s
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/raudio.c -o CMakeFiles/raylib.dir/raudio.c.s
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/flags.make
 deps/raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.o: /home/g_raff/Projects/momentumC/deps/raylib/src/rmodels.c
 deps/raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.o: deps/raylib/raylib/CMakeFiles/raylib.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object deps/raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.o"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.o -MF CMakeFiles/raylib.dir/rmodels.c.o.d -o CMakeFiles/raylib.dir/rmodels.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rmodels.c
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT deps/raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.o -MF CMakeFiles/raylib.dir/rmodels.c.o.d -o CMakeFiles/raylib.dir/rmodels.c.o -c /home/g_raff/Projects/momentumC/deps/raylib/src/rmodels.c
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/raylib.dir/rmodels.c.i"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rmodels.c > CMakeFiles/raylib.dir/rmodels.c.i
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/deps/raylib/src/rmodels.c > CMakeFiles/raylib.dir/rmodels.c.i
 
 deps/raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/raylib.dir/rmodels.c.s"
-	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rmodels.c -o CMakeFiles/raylib.dir/rmodels.c.s
+	cd /home/g_raff/Projects/momentumC/build/deps/raylib/raylib && /home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/deps/raylib/src/rmodels.c -o CMakeFiles/raylib.dir/rmodels.c.s
 
 # Object files for target raylib
 raylib_OBJECTS = \
