@@ -11,19 +11,24 @@
 #define VIEW_RADIUS_X 23.0f
 #define VIEW_RADIUS_Y 14.5f
 
-#define MAX_VISIBLE_WORLD_BLOCKS 512
+// #define MAX_VISIBLE_WORLD_BLOCKS 4 //64 //512
 #define MAX_WORLD_RESOURCES 256
-#define MAX_VISIBLE_RESOURCES 128
+// #define MAX_VISIBLE_RESOURCES 4 //32 //128
 
 #define HANGAR_COUNT 3
 #define HANGAR_RADIUS 2.6f
 #define RESOURCE_TICK_SEC 60.0f
 
-#define MAX_BLOCKS 32
+// #define MAX_BLOCKS 32
 #define MAX_PLAYERS 2
-#define MAX_PROJECTILES 64
+// #define MAX_PROJECTILES 64
 #define GRID_RADIUS 6
 #define STORAGE_CAPACITY 4
+
+#define MAX_VISIBLE_WORLD_BLOCKS 55
+#define MAX_VISIBLE_RESOURCES 12
+#define MAX_BLOCKS 16
+#define MAX_PROJECTILES 20
 
 #define THRUSTER_FORCE 130.0f
 #define HP_HULL 40.0f
@@ -91,10 +96,10 @@ typedef struct {
     uint8_t type;
     uint8_t active;
     float angle;
-    float hp;
-    float max_hp;
-    float throttle;
-    float cooldown_ratio;
+    uint8_t hp;     // Было float (4 байта) -> теперь 1 байт (хватает до 255 ХП)
+    uint8_t max_hp; // Было float (4 байта) -> теперь 1 байт
+    uint8_t throttle_u8; // 0..255 вместо float
+    uint8_t cd_u8;       // 0..255 вместо float
     uint8_t stored_count;
     uint8_t stored_res[STORAGE_CAPACITY];
 } NetBlockState;
@@ -118,7 +123,7 @@ typedef struct {
 typedef struct {
     uint8_t gx, gy;
     uint8_t type;
-    float hp;
+    uint8_t hp; // Было float (4 байта) -> теперь 1 байт!
 } NetWorldTile;
 
 typedef struct {

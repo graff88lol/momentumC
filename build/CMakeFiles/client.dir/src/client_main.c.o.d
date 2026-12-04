@@ -1,8 +1,15 @@
 CMakeFiles/client.dir/src/client_main.c.o: \
   /home/g_raff/Projects/momentumC/src/client_main.c \
-  /home/g_raff/Projects/momentumC/src/editor.h \
-  /home/g_raff/Projects/momentumC/src/protocol.h \
+  /home/g_raff/Projects/momentumC/deps/raylib/src/raylib.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdarg.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_header_macro.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg___gnuc_va_list.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_list.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_arg.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg___va_copy.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_copy.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdbool.h \
+  /home/g_raff/Projects/momentumC/src/protocol.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdint.h \
   /usr/include/stdint.h /usr/include/bits/libc-header-start.h \
   /usr/include/features.h /usr/include/features-time64.h \
@@ -13,14 +20,6 @@ CMakeFiles/client.dir/src/client_main.c.o: \
   /usr/include/bits/typesizes.h /usr/include/bits/time64.h \
   /usr/include/bits/wchar.h /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-uintn.h /usr/include/bits/stdint-least.h \
-  /home/g_raff/Projects/momentumC/deps/raylib/src/raylib.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdarg.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_header_macro.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg___gnuc_va_list.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_list.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_arg.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg___va_copy.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg_va_copy.h \
   /home/g_raff/Projects/momentumC/src/net.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stddef.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_header_macro.h \
@@ -56,6 +55,7 @@ CMakeFiles/client.dir/src/client_main.c.o: \
   /usr/include/asm-generic/bitsperlong.h /usr/include/asm/sockios.h \
   /usr/include/asm-generic/sockios.h \
   /usr/include/bits/types/struct_osockaddr.h /usr/include/bits/in.h \
+  /home/g_raff/Projects/momentumC/src/editor.h \
   /home/g_raff/Projects/momentumC/src/render.h /usr/include/stdio.h \
   /usr/include/bits/types/__fpos_t.h \
   /usr/include/bits/types/__mbstate_t.h \

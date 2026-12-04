@@ -48,10 +48,20 @@ CMakeFiles/server.dir/src/net.c.o: \
   /usr/include/bits/types/struct_osockaddr.h /usr/include/bits/in.h \
   /usr/include/string.h /usr/include/bits/types/locale_t.h \
   /usr/include/bits/types/__locale_t.h /usr/include/strings.h \
+  /usr/include/stdio.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdarg.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg___gnuc_va_list.h \
+  /usr/include/bits/types/__fpos_t.h \
+  /usr/include/bits/types/__mbstate_t.h \
+  /usr/include/bits/types/__fpos64_t.h /usr/include/bits/types/__FILE.h \
+  /usr/include/bits/types/FILE.h /usr/include/bits/types/struct_FILE.h \
+  /usr/include/bits/types/cookie_io_functions_t.h \
+  /usr/include/bits/stdio_lim.h /usr/include/bits/floatn.h \
+  /usr/include/bits/floatn-common.h /usr/include/bits/stdio.h \
   /usr/include/unistd.h /usr/include/bits/posix_opt.h \
   /usr/include/bits/environments.h /usr/include/bits/confname.h \
   /usr/include/bits/getopt_posix.h /usr/include/bits/getopt_core.h \
   /usr/include/bits/unistd_ext.h /usr/include/fcntl.h \
   /usr/include/bits/fcntl.h /usr/include/bits/fcntl-linux.h \
   /usr/include/bits/stat.h /usr/include/bits/struct_stat.h \
-  /usr/include/arpa/inet.h
+  /usr/include/arpa/inet.h /usr/include/netinet/tcp.h

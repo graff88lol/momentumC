@@ -598,6 +598,8 @@ static int find_or_register_player(b2WorldId world_id, ServerPlayer* players, co
 }
 
 int main(int argc, char** argv) {
+    printf("[SERVER] Packet size: %zu bytes\n", sizeof(ServerStatePacket));
+
     srand((unsigned int)time(NULL));
     uint16_t port = (argc > 1) ? (uint16_t)atoi(argv[1]) : SERVER_PORT;
 
@@ -732,10 +734,11 @@ int main(int argc, char** argv) {
                     nb->type = sb->bp.type;
                     nb->active = sb->active ? 1 : 0;
                     nb->angle = sb->bp.angle;
-                    nb->hp = sb->hp;
-                    nb->max_hp = sb->max_hp;
-                    nb->throttle = sb->throttle;
-                    nb->cooldown_ratio = sb->cooldown / CANNON_COOLDOWN;
+                    nb->hp = (uint8_t)sb->hp;
+                    nb->max_hp = (uint8_t)sb->max_hp;
+                    nb->throttle_u8 = (uint8_t)(sb->throttle * 255.0f);
+                    nb->cd_u8 = (uint8_t)((sb->cooldown / CANNON_COOLDOWN) * 255.0f);
+
                     nb->stored_count = sb->bp.stored_count;
                     memcpy(nb->stored_res, sb->bp.stored_res, STORAGE_CAPACITY);
                 }
@@ -761,10 +764,11 @@ int main(int argc, char** argv) {
             for (int y = min_gy; y <= max_gy; y++) {
                 for (int x = min_gx; x <= max_gx; x++) {
                     if (g_world[y][x].type != WORLD_TILE_EMPTY && vis_count < MAX_VISIBLE_WORLD_BLOCKS) {
-                        state.visible_tiles[vis_count++] = (NetWorldTile){.gx = (uint8_t)x,
-                                                                          .gy = (uint8_t)y,
-                                                                          .type = g_world[y][x].type,
-                                                                          .hp = g_world[y][x].hp};
+                        state.visible_tiles[vis_count++] =
+                            (NetWorldTile){.gx = (uint8_t)x,
+                                           .gy = (uint8_t)y,
+                                           .type = g_world[y][x].type,
+                                           .hp = (g_world[y][x].hp < 0.0f) ? 255 : (uint8_t)g_world[y][x].hp};
                     }
                 }
             }

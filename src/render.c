@@ -149,7 +149,7 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
             DrawRectangle(px, py, (int)PPM, (int)PPM, (Color){48, 52, 62, 255});
             DrawRectangleLines(px, py, (int)PPM, (int)PPM, (Color){30, 34, 42, 255});
         } else if (t->type == WORLD_TILE_HULL) {
-            float hp_ratio = t->hp / HP_HULL;
+            float hp_ratio = (float)t->hp / HP_HULL;
             Color c = ColorBrightness((Color){95, 105, 118, 255}, -0.45f * (1.0f - hp_ratio));
             DrawRectangle(px, py, (int)PPM, (int)PPM, c);
             DrawRectangleLines(px, py, (int)PPM, (int)PPM, BLACK);
@@ -180,7 +180,7 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
             Vector2 origin = {PPM * 0.5f, PPM * 0.5f};
 
             Color c = get_block_base_color(b->type, (b->gx == 0 && b->gy == 0), is_mine);
-            float hp_ratio = (b->max_hp > 0.0f) ? (b->hp / b->max_hp) : 1.0f;
+            float hp_ratio = (b->max_hp > 0) ? ((float)b->hp / (float)b->max_hp) : 1.0f;
             c = ColorBrightness(c, -0.45f * (1.0f - hp_ratio));
             DrawRectanglePro(rect, origin, angle_deg, c);
         }
@@ -194,70 +194,72 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
             float world_dir_angle = ship->angle + b->angle;
             Vector2 world_dir = {cosf(world_dir_angle), sinf(world_dir_angle)};
 
+            float throttle = (float)b->throttle_u8 / 255.0f;
+            float cd_ratio = (float)b->cd_u8 / 255.0f;
+
             if (b->type == BLOCK_THRUSTER) {
-                draw_nozzle_world(pos_px, world_dir, b->throttle, PPM);
+                draw_nozzle_world(pos_px, world_dir, throttle, PPM);
             } else if (b->type == BLOCK_CANNON) {
-                draw_cannon_barrel(pos_px, world_dir, b->cooldown_ratio, PPM);
+                draw_cannon_barrel(pos_px, world_dir, cd_ratio, PPM);
             } else if (b->type == BLOCK_STORAGE) {
-                DrawCircleLines((int)pos_px.x, (int)pos_px.y, PPM * 0.5f, Fade(LIME, 0.35f));
-                draw_storage_contents(pos_px, b->stored_res, b->stored_count, state->server_time, PPM);
+
+                if (b->hp < b->max_hp) {
+                    float w = PPM * 0.8f;
+                    float ratio = (float)b->hp / (float)b->max_hp;
+                    DrawRectangle((int)(pos_px.x - w * 0.5f), (int)(pos_px.y - PPM * 0.65f), (int)w, 4,
+                                  BLACK);
+                    DrawRectangle((int)(pos_px.x - w * 0.5f), (int)(pos_px.y - PPM * 0.65f), (int)(w * ratio),
+                                  4, LIME);
+                }
             }
 
-            if (b->hp < b->max_hp) {
-                float w = PPM * 0.8f;
-                float ratio = b->hp / b->max_hp;
-                DrawRectangle((int)(pos_px.x - w * 0.5f), (int)(pos_px.y - PPM * 0.65f), (int)w, 4, BLACK);
-                DrawRectangle((int)(pos_px.x - w * 0.5f), (int)(pos_px.y - PPM * 0.65f), (int)(w * ratio), 4,
-                              LIME);
+            int cx = (int)(ship->com_x * PPM);
+            int cy = (int)(ship->com_y * PPM);
+            DrawCircle(cx, cy, 4.0f, RED);
+            if (is_mine) DrawCircleLines(cx, cy, 12.0f, GREEN);
+        }
+
+        // 5. Видимые снаряды
+        for (int i = 0; i < MAX_PROJECTILES; i++) {
+            const NetProjectileState* pr = &state->projectiles[i];
+            if (!pr->active) continue;
+            Vector2 p_px = {pr->x * PPM, pr->y * PPM};
+            Vector2 tail_px = {(pr->x - pr->vx * 0.03f) * PPM, (pr->y - pr->vy * 0.03f) * PPM};
+            DrawLineEx(tail_px, p_px, 4.0f, ORANGE);
+            DrawCircleV(p_px, 3.5f, YELLOW);
+        }
+
+        EndMode2D();
+
+        // Подсчет ресурсов в трюме корабля для HUD
+        int s_cnt = 0, m_cnt = 0, f_cnt = 0;
+        const NetShipState* my_ship = &state->ships[state->your_player_id];
+        for (int i = 0; i < my_ship->block_count; i++) {
+            if (!my_ship->blocks[i].active || my_ship->blocks[i].type != BLOCK_STORAGE) continue;
+            for (int r = 0; r < my_ship->blocks[i].stored_count; r++) {
+                uint8_t rt = my_ship->blocks[i].stored_res[r];
+                if (rt == RES_STEEL)
+                    s_cnt++;
+                else if (rt == RES_MECH)
+                    m_cnt++;
+                else if (rt == RES_FUEL)
+                    f_cnt++;
             }
         }
 
-        int cx = (int)(ship->com_x * PPM);
-        int cy = (int)(ship->com_y * PPM);
-        DrawCircle(cx, cy, 4.0f, RED);
-        if (is_mine) DrawCircleLines(cx, cy, 12.0f, GREEN);
-    }
+        DrawText(TextFormat("[Player #%d] Cargo -> S:%d M:%d F:%d | Next +1 Res: "
+                            "%.0fs | [R] Scuttle & Respawn",
+                            state->your_player_id + 1, s_cnt, m_cnt, f_cnt, state->next_income_sec),
+                 20, 20, 19, RAYWHITE);
 
-    // 5. Видимые снаряды
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
-        const NetProjectileState* pr = &state->projectiles[i];
-        if (!pr->active) continue;
-        Vector2 p_px = {pr->x * PPM, pr->y * PPM};
-        Vector2 tail_px = {(pr->x - pr->vx * 0.03f) * PPM, (pr->y - pr->vy * 0.03f) * PPM};
-        DrawLineEx(tail_px, p_px, 4.0f, ORANGE);
-        DrawCircleV(p_px, 3.5f, YELLOW);
-    }
-
-    EndMode2D();
-
-    // Подсчет ресурсов в трюме корабля для HUD
-    int s_cnt = 0, m_cnt = 0, f_cnt = 0;
-    const NetShipState* my_ship = &state->ships[state->your_player_id];
-    for (int i = 0; i < my_ship->block_count; i++) {
-        if (!my_ship->blocks[i].active || my_ship->blocks[i].type != BLOCK_STORAGE) continue;
-        for (int r = 0; r < my_ship->blocks[i].stored_count; r++) {
-            uint8_t rt = my_ship->blocks[i].stored_res[r];
-            if (rt == RES_STEEL)
-                s_cnt++;
-            else if (rt == RES_MECH)
-                m_cnt++;
-            else if (rt == RES_FUEL)
-                f_cnt++;
+        if (state->docked_hangar_id >= 0) {
+            DrawText(TextFormat("DOCKED AT HANGAR #%d — PRESS [TAB] TO UNLOAD "
+                                "CARGO & EDIT SHIP",
+                                state->docked_hangar_id + 1),
+                     310, 670, 20, LIME);
+        } else {
+            DrawText("Fly into a HANGAR zone to edit ship", 470, 670, 18, GRAY);
         }
-    }
-
-    DrawText(TextFormat("[Player #%d] Cargo -> S:%d M:%d F:%d | Next +1 Res: "
-                        "%.0fs | [R] Scuttle & Respawn",
-                        state->your_player_id + 1, s_cnt, m_cnt, f_cnt, state->next_income_sec),
-             20, 20, 19, RAYWHITE);
-
-    if (state->docked_hangar_id >= 0) {
-        DrawText(TextFormat("DOCKED AT HANGAR #%d — PRESS [TAB] TO UNLOAD "
-                            "CARGO & EDIT SHIP",
-                            state->docked_hangar_id + 1),
-                 310, 670, 20, LIME);
-    } else {
-        DrawText("Fly into a HANGAR zone to edit ship", 470, 670, 18, GRAY);
     }
 }
 
