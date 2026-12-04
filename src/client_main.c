@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <stddef.h>
 
 typedef enum {
     MODE_FLIGHT,
@@ -57,12 +58,15 @@ int main(int argc, char** argv) {
         // 1. Читаем все пришедшие от сервера пакеты состояния (берем самый свежий)
         struct sockaddr_in from;
         int bytes;
-        while ((bytes = net_recv_from(&sock, recv_buf, sizeof(recv_buf), &from)) > 0) {
-            if (recv_buf[0] == PKT_SERVER_STATE && bytes >= (int)sizeof(ServerStatePacket)) {
-                memcpy(&net_state, recv_buf, sizeof(ServerStatePacket));
-                has_state = true;
-            }
-        }
+size_t min_pkt_size = offsetof(ServerStatePacket, visible_tiles);
+while ((bytes = net_recv_from(&sock, recv_buf, sizeof(recv_buf), &from)) > 0) {
+    if (recv_buf[0] == PKT_SERVER_STATE && (size_t)bytes >= min_pkt_size) {
+        memset(&net_state, 0, sizeof(net_state));
+        size_t copy_len = ((size_t)bytes < sizeof(net_state)) ? (size_t)bytes : sizeof(net_state);
+        memcpy(&net_state, recv_buf, copy_len);
+        has_state = true;
+    }
+}
 
         // 2. Переключение Полет <-> Редактор
         if (IsKeyPressed(KEY_TAB)) {

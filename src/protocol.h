@@ -5,21 +5,24 @@
 
 #define SERVER_PORT 7777
 #define PPM 32.0f
-#define ARENA_WIDTH_M 40.0f   // 1280 px
-#define ARENA_HEIGHT_M 22.5f  // 720 px
 
+#define WORLD_GRID_W 64
+#define WORLD_GRID_H 64
+#define VIEW_RADIUS_X 23.0f      // Чуть больше половины экрана (1280 / 32 / 2 = 20м)
+#define VIEW_RADIUS_Y 14.5f      // Чуть больше половины экрана (720 / 32 / 2 = 11.25м)
+
+#define MAX_VISIBLE_WORLD_BLOCKS 512
 #define MAX_BLOCKS 32
 #define MAX_PLAYERS 2
 #define MAX_PROJECTILES 64
 #define GRID_RADIUS 6
 
+#define THRUSTER_FORCE 130.0f
 #define HP_HULL 40.0f
 #define HP_THRUSTER 15.0f
 #define HP_CANNON 40.0f
 #define CANNON_DAMAGE 10.0f
 #define CANNON_COOLDOWN 1.0f
-
-#define THRUSTER_FORCE 120.0f // Было 45.0f — теперь один двигатель тянет ~12 блоков вверх
 
 typedef enum {
     BLOCK_NONE = 0,
@@ -27,6 +30,12 @@ typedef enum {
     BLOCK_THRUSTER,
     BLOCK_CANNON
 } BlockType;
+
+typedef enum {
+    WORLD_TILE_EMPTY = 0,
+    WORLD_TILE_HULL,         // Разрушимый блок корпуса (40 HP)
+    WORLD_TILE_INDESTRUCTIBLE // Неразрушимый периметр
+} WorldTileType;
 
 typedef enum {
     PKT_CLIENT_INPUT = 1,
@@ -38,45 +47,42 @@ typedef enum {
 
 typedef struct {
     int8_t gx, gy;
-    uint8_t type;       // BlockType
-    float angle;        // Радианы
+    uint8_t type;
+    float angle;
     float max_force;
 } NetBlueprintBlock;
 
-// Пакет 1: Клиент -> Сервер (управление каждый кадр)
 typedef struct {
-    uint8_t pkt_type;   // PKT_CLIENT_INPUT
+    uint8_t pkt_type;
     float move_x;
     float move_y;
     float torque;
     uint8_t fire;
 } ClientInputPacket;
 
-// Пакет 2: Клиент -> Сервер (отправка нового корабля после выхода из редактора)
 typedef struct {
-    uint8_t pkt_type;   // PKT_CLIENT_BLUEPRINT
+    uint8_t pkt_type;
     uint8_t block_count;
     NetBlueprintBlock blocks[MAX_BLOCKS];
 } ClientBlueprintPacket;
 
-// Состояние одного блока в снимке мира
 typedef struct {
     int8_t gx, gy;
     uint8_t type;
     uint8_t active;
-    float angle;        // Локальный угол сопла/ствола
+    float angle;
     float hp;
     float max_hp;
-    float throttle;     // Для отрисовки пламени у всех игроков
+    float throttle;
     float cooldown_ratio;
 } NetBlockState;
 
-// Состояние одного корабля в снимке мира
 typedef struct {
     uint8_t connected;
+    uint8_t visible;         // 1 если в поле зрения, 0 если скрыт сервером
     float pos_x, pos_y;
-    float angle;        // Угол корпуса корабля
-    float com_x, com_y; // Мировой центр масс
+    float angle;
+    float com_x, com_y;
     uint8_t block_count;
     NetBlockState blocks[MAX_BLOCKS];
 } NetShipState;
@@ -87,12 +93,20 @@ typedef struct {
     float vx, vy;
 } NetProjectileState;
 
-// Пакет 3: Сервер -> Клиент (полный снимок мира, < 1400 байт -> влезает в 1 UDP пакет)
 typedef struct {
-    uint8_t pkt_type;       // PKT_SERVER_STATE
-    uint8_t your_player_id; // 0 или 1
+    uint8_t gx, gy;
+    uint8_t type;            // WorldTileType
+    float hp;
+} NetWorldTile;
+
+typedef struct {
+    uint8_t pkt_type;
+    uint8_t your_player_id;
+    float cam_x, cam_y;      // Координаты камеры (центр вашего корабля)
     NetShipState ships[MAX_PLAYERS];
     NetProjectileState projectiles[MAX_PROJECTILES];
+    uint16_t visible_tile_count;
+    NetWorldTile visible_tiles[MAX_VISIBLE_WORLD_BLOCKS];
 } ServerStatePacket;
 
 #pragma pack(pop)

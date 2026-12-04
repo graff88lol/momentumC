@@ -21,7 +21,7 @@ static void draw_nozzle_world(Vector2 center_px, Vector2 thrust_dir, float throt
         Vector2 tip = {center_px.x + exhaust.x * flame_len, center_px.y + exhaust.y * flame_len};
 
         Vector2 nozzle_exit = {center_px.x + exhaust.x * outer_dist, center_px.y + exhaust.y * outer_dist};
-        DrawCircleGradient(nozzle_exit, scale_px * 0.65f, Fade(ORANGE, 0.45f), BLANK);
+        DrawCircleV(nozzle_exit, scale_px * 0.55f, Fade(ORANGE, 0.30f));
 
         DrawTriangle(p4, p3, tip, ORANGE);
 
@@ -59,25 +59,56 @@ static Vector2 local_to_world_px(float ship_x, float ship_y, float ship_angle, f
 }
 
 void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
-    // Стены арены со всех 4 сторон (толщина 1 метр = 32 px)
-    Color wall_col = (Color){40, 50, 62, 255};
-    DrawRectangle(0, 0, 1280, 32, wall_col);           // Потолок
-    DrawRectangle(0, 720 - 32, 1280, 32, wall_col);    // Пол
-    DrawRectangle(0, 0, 32, 720, wall_col);            // Левая стена
-    DrawRectangle(1280 - 32, 0, 32, 720, wall_col);    // Правая стена
-
     if (!connected) {
         DrawText("Connecting to server...", 480, 340, 28, YELLOW);
         return;
     }
 
+    Camera2D cam = {0};
+    cam.target = (Vector2){state->cam_x * PPM, state->cam_y * PPM};
+    cam.offset = (Vector2){640.0f, 360.0f};
+    cam.rotation = 0.0f;
+    cam.zoom = 1.0f;
+
+    BeginMode2D(cam);
+
+    // 0. Фоновая координатная сетка мира (чтобы ощущалась скорость полета)
+    int start_x = (int)floorf(state->cam_x - VIEW_RADIUS_X);
+    int end_x   = (int)ceilf(state->cam_x + VIEW_RADIUS_X);
+    int start_y = (int)floorf(state->cam_y - VIEW_RADIUS_Y);
+    int end_y   = (int)ceilf(state->cam_y + VIEW_RADIUS_Y);
+
+    for (int y = start_y; y <= end_y; y++) {
+        for (int x = start_x; x <= end_x; x++) {
+            if (x < 0 || x >= WORLD_GRID_W || y < 0 || y >= WORLD_GRID_H) continue;
+            DrawRectangleLines(x * (int)PPM, y * (int)PPM, (int)PPM, (int)PPM, (Color){26, 32, 40, 255});
+        }
+    }
+
+    // 1. Видимые блоки мира (присланные сервером)
+    for (uint16_t i = 0; i < state->visible_tile_count; i++) {
+        const NetWorldTile* t = &state->visible_tiles[i];
+        int px = t->gx * (int)PPM;
+        int py = t->gy * (int)PPM;
+
+        if (t->type == WORLD_TILE_INDESTRUCTIBLE) {
+            DrawRectangle(px, py, (int)PPM, (int)PPM, (Color){48, 52, 62, 255});
+            DrawRectangleLines(px, py, (int)PPM, (int)PPM, (Color){30, 34, 42, 255});
+        } else if (t->type == WORLD_TILE_HULL) {
+            float hp_ratio = t->hp / HP_HULL;
+            Color c = ColorBrightness((Color){95, 105, 118, 255}, -0.45f * (1.0f - hp_ratio));
+            DrawRectangle(px, py, (int)PPM, (int)PPM, c);
+            DrawRectangleLines(px, py, (int)PPM, (int)PPM, BLACK);
+        }
+    }
+
+    // 2. Корабли в поле зрения
     for (int s = 0; s < MAX_PLAYERS; s++) {
         const NetShipState* ship = &state->ships[s];
-        if (!ship->connected) continue;
+        if (!ship->connected || !ship->visible) continue;
 
         float angle_deg = ship->angle * RAD2DEG;
 
-        // 1. Блоки
         for (int i = 0; i < ship->block_count; i++) {
             const NetBlockState* b = &ship->blocks[i];
             if (!b->active) continue;
@@ -96,7 +127,6 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
             DrawRectanglePro(rect, origin, angle_deg, c);
         }
 
-        // 2. Сопла, пушки и полоски ХП
         for (int i = 0; i < ship->block_count; i++) {
             const NetBlockState* b = &ship->blocks[i];
             if (!b->active) continue;
@@ -119,7 +149,6 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
             }
         }
 
-        // 3. ЦТ и кольцо вашего игрока
         int cx = (int)(ship->com_x * PPM);
         int cy = (int)(ship->com_y * PPM);
         DrawCircle(cx, cy, 4.0f, RED);
@@ -128,7 +157,7 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
         }
     }
 
-    // 4. Снаряды
+    // 3. Снаряды в поле зрения
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         const NetProjectileState* pr = &state->projectiles[i];
         if (!pr->active) continue;
@@ -138,9 +167,13 @@ void render_net_flight_scene(const ServerStatePacket* state, bool connected) {
         DrawCircleV(p_px, 3.5f, YELLOW);
     }
 
-    DrawText(TextFormat("[ONLINE - You are Player #%d] WASD - Thrust | QE - Rotate | SPACE - Fire | TAB - Ship Editor",
-             state->your_player_id + 1), 42, 38, 19, RAYWHITE);
+    EndMode2D();
+
+    // Экранный HUD поверх камеры
+    DrawText(TextFormat("[ONLINE - Player #%d] Pos: (%.1f, %.1f) | Visible Tiles: %u | WASD/QE/SPACE | TAB - Editor",
+             state->your_player_id + 1, state->cam_x, state->cam_y, state->visible_tile_count), 20, 20, 19, RAYWHITE);
 }
+
 
 void render_editor_scene(const ShipEditor* ed, Vector2 grid_center_px, float cell_size_px) {
     for (int y = -GRID_RADIUS; y <= GRID_RADIUS; y++) {
