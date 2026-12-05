@@ -106,6 +106,40 @@ static Color get_block_base_color(uint8_t type, bool is_core, bool is_mine) {
     if (is_core) return is_mine ? GOLD : ORANGE;
     return GRAY;
 }
+
+static void draw_offscreen_indicator(Vector2 cam_world_m, Vector2 target_world_m, Color col, const char* label) {
+    float dx_px = (target_world_m.x - cam_world_m.x) * PPM;
+    float dy_px = (target_world_m.y - cam_world_m.y) * PPM;
+
+    // Если цель уже видна на экране (1280x720) — стрелка не нужна
+    if (fabsf(dx_px) <= 610.0f && fabsf(dy_px) <= 330.0f) return;
+
+    float ang = atan2f(dy_px, dx_px);
+    float cos_a = cosf(ang);
+    float sin_a = sinf(ang);
+
+    // Пересечение луча из центра (640, 360) с прямоугольником с отступом 42px от краев
+    float max_x = 640.0f - 42.0f;
+    float max_y = 360.0f - 42.0f;
+    float tx = (fabsf(cos_a) > 1e-4f) ? (max_x / fabsf(cos_a)) : 1e9f;
+    float ty = (fabsf(sin_a) > 1e-4f) ? (max_y / fabsf(sin_a)) : 1e9f;
+    float t = (tx < ty) ? tx : ty;
+
+    Vector2 tip = {640.0f + cos_a * t, 360.0f + sin_a * t};
+    Vector2 back = {tip.x - cos_a * 16.0f, tip.y - sin_a * 16.0f};
+    Vector2 perp = {-sin_a, cos_a};
+    Vector2 left = {back.x + perp.x * 9.0f, back.y + perp.y * 9.0f};
+    Vector2 right = {back.x - perp.x * 9.0f, back.y - perp.y * 9.0f};
+
+    DrawTriangle(tip, left, right, col);
+    DrawTriangleLines(tip, left, right, BLACK);
+
+    float dist_m = hypotf(target_world_m.x - cam_world_m.x, target_world_m.y - cam_world_m.y);
+    const char* txt = TextFormat("%s (%.0fm)", label, dist_m);
+    int tw = MeasureText(txt, 14);
+    Vector2 text_pos = {tip.x - cos_a * 28.0f - tw * 0.5f, tip.y - sin_a * 24.0f - 7.0f};
+    DrawText(txt, (int)text_pos.x, (int)text_pos.y, 14, col);
+}
 void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id, float next_income_sec) {
     if (!connected || !sim->players[my_id].connected) {
         DrawText("Connecting to server...", 480, 340, 28, YELLOW);
@@ -255,6 +289,18 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
 
     EndMode2D();
 
+    Vector2 cam_v = {cam_m.x, cam_m.y};
+    for (int h = 0; h < HANGAR_COUNT; h++) {
+        draw_offscreen_indicator(cam_v, (Vector2){sim->hangars[h].pos.x, sim->hangars[h].pos.y},
+                                 SKYBLUE, TextFormat("H#%d", h + 1));
+    }
+    for (int s = 0; s < MAX_PLAYERS; s++) {
+        if (s == (int)my_id || !sim->players[s].connected || sim->players[s].in_hangar) continue;
+        if (!b2Body_IsValid(sim->players[s].body_id)) continue;
+        b2Vec2 epos = b2Body_GetWorldCenter(sim->players[s].body_id);
+        draw_offscreen_indicator(cam_v, (Vector2){epos.x, epos.y}, RED, "ENEMY");
+    }
+
     int s_cnt = 0, m_cnt = 0, f_cnt = 0;
     for (int i = 0; i < me->block_count; i++) {
         if (!me->blocks[i].active || me->blocks[i].bp.type != BLOCK_STORAGE) continue;
@@ -350,6 +396,20 @@ DrawCircleLines(com_x, com_y, 10.0f, RED);
     ed_x += MeasureText(" | ", 22);
 
     draw_text_with_res_icon(TextFormat("Fuel: %d", ed->hangar_stock.fuel), ed_x, 18, 22, GOLD, RES_FUEL);
-DrawText("[1] Shield (2 Steel)   [2] Thruster (1 Steel, 1 Fuel)   [3] Cannon (1 Steel, 1 Mech, 1 Fuel)   [4] Storage (1 Steel, 1 Mech)", 20, 48, 18, SKYBLUE);
+    int bx = 20, by = 48;
+    bx = draw_text_with_res_icon("[1] Shield: 2", bx, by, 18, SKYBLUE, RES_STEEL);
+    DrawText("  ", bx, by, 18, SKYBLUE); bx += 14;
+
+    bx = draw_text_with_res_icon("[2] Thruster: 1", bx, by, 18, SKYBLUE, RES_STEEL);
+    bx = draw_text_with_res_icon("1", bx, by, 18, SKYBLUE, RES_FUEL);
+    DrawText("  ", bx, by, 18, SKYBLUE); bx += 14;
+
+    bx = draw_text_with_res_icon("[3] Cannon: 1", bx, by, 18, SKYBLUE, RES_STEEL);
+    bx = draw_text_with_res_icon("1", bx, by, 18, SKYBLUE, RES_MECH);
+    bx = draw_text_with_res_icon("1", bx, by, 18, SKYBLUE, RES_FUEL);
+    DrawText("  ", bx, by, 18, SKYBLUE); bx += 14;
+
+    bx = draw_text_with_res_icon("[4] Storage: 1", bx, by, 18, SKYBLUE, RES_STEEL);
+    draw_text_with_res_icon("1", bx, by, 18, SKYBLUE, RES_MECH);
 DrawText("LMB - Build / Rotate | RMB - Salvage (Refunds to Hangar) | Wheel/QE - Angle | TAB - Launch!", 20, 74, 18, LIGHTGRAY);
 }

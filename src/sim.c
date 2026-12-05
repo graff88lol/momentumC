@@ -1,6 +1,7 @@
 #include "sim.h"
 #include <math.h>
 #include <string.h>
+#include <stdlib.h>
 
 // Детерминированный ГПСЧ (Xorshift32), чтобы у клиента и сервера карта и дроп совпадали 1-в-1
 static uint32_t sim_rand_u32(SimWorld* sim) {
@@ -434,6 +435,109 @@ static void sim_step_ship(SimWorld* sim, int pid, float dt) {
                     break;
                 }
             }
+        }
+    }
+}
+
+static void sim_spawn_debris(SimWorld* sim, const SimBlock* src_blk, b2BodyId ship_body) {
+    for (int i = 0; i < MAX_DEBRIS; i++) {
+        if (!sim->debris[i].active) {
+            b2Vec2 world_pos = b2Body_GetWorldPoint(ship_body, (b2Vec2){(float)src_blk->bp.gx, (float)src_blk->bp.gy});
+            b2Rot rot = b2Body_GetRotation(ship_body);
+            b2Vec2 vel = b2Body_GetLinearVelocity(ship_body);
+
+            b2BodyDef bd = b2DefaultBodyDef();
+            bd.type = b2_dynamicBody;
+            bd.position = world_pos;
+            bd.rotation = rot;
+            bd.linearVelocity = (b2Vec2){vel.x + sim_randf(sim, -2.5f, 2.5f), vel.y + sim_randf(sim, -2.5f, 2.5f)};
+            bd.angularVelocity = b2Body_GetAngularVelocity(ship_body) + sim_randf(sim, -4.0f, 4.0f);
+            bd.linearDamping = 0.2f;
+            bd.angularDamping = 0.2f;
+
+            b2BodyId body = b2CreateBody(sim->world_id, &bd);
+            SimDebris* d = &sim->debris[i];
+            d->active = true;
+            d->bp = src_blk->bp;
+            d->hp = src_blk->hp;
+            d->max_hp = src_blk->max_hp;
+            d->body_id = body;
+            d->tag = (BodyUserTag){OBJ_DEBRIS_BLOCK, d}; // Не забудь добавить OBJ_DEBRIS_BLOCK = 3 в PhysicsObjKind!
+
+            b2Polygon box = b2MakeBox(0.5f, 0.5f);
+            b2ShapeDef sd = b2DefaultShapeDef();
+            sd.density = 1.0f;
+            sd.userData = &d->tag;
+            b2CreatePolygonShape(body, &sd, &box);
+            return;
+        }
+    }
+}
+
+// Поиск связности (BFS) от центрального ядра (0,0): все отрезанные блоки отпадают как обломки
+void sim_detach_disconnected_blocks(SimWorld* sim, SimPlayer* p) {
+    if (!p || !p->connected || p->in_hangar || !b2Body_IsValid(p->body_id)) return;
+
+    int core_idx = -1;
+    for (int i = 0; i < p->block_count; i++) {
+        if (p->blocks[i].active && p->blocks[i].bp.gx == 0 && p->blocks[i].bp.gy == 0) {
+            core_idx = i;
+            break;
+        }
+    }
+
+    bool visited[MAX_BLOCKS] = {false};
+    int queue[MAX_BLOCKS];
+    int head = 0, tail = 0;
+
+    if (core_idx >= 0) {
+        visited[core_idx] = true;
+        queue[tail++] = core_idx;
+    }
+
+    while (head < tail) {
+        int cur = queue[head++];
+        int cx = p->blocks[cur].bp.gx;
+        int cy = p->blocks[cur].bp.gy;
+
+        for (int i = 0; i < p->block_count; i++) {
+            if (visited[i] || !p->blocks[i].active) continue;
+            int dx = abs(p->blocks[i].bp.gx - cx);
+            int dy = abs(p->blocks[i].bp.gy - cy);
+            if (dx + dy == 1) {
+                visited[i] = true;
+                queue[tail++] = i;
+            }
+        }
+    }
+
+    bool any_detached = false;
+    for (int i = 0; i < p->block_count; i++) {
+        if (p->blocks[i].active && !visited[i]) {
+            sim_spawn_debris(sim, &p->blocks[i], p->body_id);
+            b2DestroyShape(p->blocks[i].shape_id, false);
+            p->blocks[i].active = false;
+            p->blocks[i].hp = 0.0f;
+            any_detached = true;
+        }
+    }
+
+    if (any_detached) {
+        b2Body_UpdateMassFromShapes(p->body_id);
+    }
+}
+
+static void sim_step_debris(SimWorld* sim, float dt) {
+    for (int i = 0; i < MAX_DEBRIS; i++) {
+        SimDebris* d = &sim->debris[i];
+        if (!d->active) continue;
+
+        d->hp -= DEBRIS_DECAY_PER_SEC * dt;
+        if (d->hp <= 0.0f) {
+            b2Vec2 pos = b2Body_GetPosition(d->body_id);
+            sim_drop_block_loot(sim, d->bp.type, d->bp.stored_res, d->bp.stored_count, pos);
+            b2DestroyBody(d->body_id);
+            d->active = false;
         }
     }
 }

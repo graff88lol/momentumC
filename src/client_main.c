@@ -102,15 +102,22 @@ static void apply_server_sync(const ServerStatePacket* st) {
             b2Body_SetAngularVelocity(sp->body_id, ns->ang_vel);
 
             // Синхронизируем ХП и разрушенные блоки
+            // Синхронизируем ХП и разрушенные блоки
+            bool any_block_lost = false;
             for (int b = 0; b < sp->block_count && b < MAX_BLOCKS; b++) {
                 bool srv_alive = ((ns->active_mask >> b) & 1u) != 0;
                 if (sp->blocks[b].active && !srv_alive) {
                     sp->blocks[b].active = false;
                     sp->blocks[b].hp = 0.0f;
-                    b2DestroyShape(sp->blocks[b].shape_id, true);
+                    b2DestroyShape(sp->blocks[b].shape_id, false);
+                    any_block_lost = true;
                 } else if (sp->blocks[b].active) {
                     sp->blocks[b].hp = (float)ns->block_hp[b];
                 }
+            }
+
+            if (any_block_lost) {
+                sim_detach_disconnected_blocks(&g_sim, sp);
             }
         }
     }

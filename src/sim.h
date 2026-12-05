@@ -5,7 +5,8 @@
 
 typedef enum {
     OBJ_SHIP_BLOCK = 1,
-    OBJ_WORLD_TILE = 2
+    OBJ_WORLD_TILE = 2,
+    OBJ_DEBRIS_BLOCK = 3
 } PhysicsObjKind;
 
 typedef struct {
@@ -67,6 +68,15 @@ typedef struct {
 } SimProjectile;
 
 typedef struct {
+    bool active;
+    NetBlueprintBlock bp;
+    float hp;
+    float max_hp;
+    b2BodyId body_id;
+    BodyUserTag tag;
+} SimDebris;
+
+typedef struct {
     b2WorldId world_id;
     b2BodyId world_body;
     uint32_t rng_state;
@@ -79,6 +89,7 @@ typedef struct {
     SimPlayer players[MAX_PLAYERS];
     SimProjectile projs[MAX_PROJECTILES];
     SimResource resources[MAX_WORLD_RESOURCES];
+    SimDebris debris[MAX_DEBRIS];
 } SimWorld;
 
 void sim_init(SimWorld* sim, uint32_t seed);
@@ -90,4 +101,6 @@ void sim_build_player_ship(SimWorld* sim, int pid, b2Vec2 pos, const NetBlueprin
 void sim_build_default_ship(SimWorld* sim, int pid);
 void sim_enter_hangar(SimWorld* sim, int pid, int hangar_id);
 void sim_respawn_player(SimWorld* sim, int pid);
+// В src/sim.h:
+void sim_detach_disconnected_blocks(SimWorld* sim, SimPlayer* p);
 
