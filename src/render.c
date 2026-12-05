@@ -89,6 +89,16 @@ static Vector2 local_to_world_px(float ship_x, float ship_y, float ship_angle, f
     };
 }
 
+// Рисует текст и сразу после него иконку ресурса; возвращает конечную X-координату
+static int draw_text_with_res_icon(const char* text, int x, int y, int font_size, Color text_col, uint8_t res_type) {
+    DrawText(text, x, y, font_size, text_col);
+    int w = MeasureText(text, font_size);
+    float icon_scale = (float)font_size * 1.9f;
+    Vector2 icon_center = {(float)(x + w) + icon_scale * 0.25f + 3.0f, (float)y + (float)font_size * 0.48f};
+    draw_resource_octagon(icon_center, res_type, 22.5f, icon_scale);
+    return (int)(icon_center.x + icon_scale * 0.25f + 6.0f);
+}
+
 static Color get_block_base_color(uint8_t type, bool is_core, bool is_mine) {
     if (type == BLOCK_THRUSTER) return DARKBLUE;
     if (type == BLOCK_CANNON)   return MAROON;
@@ -144,9 +154,12 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
         DrawCircleV(hpos, r_px, Fade(zone_col, 0.12f));
         DrawCircleLines((int)hpos.x, (int)hpos.y, r_px, Fade(zone_col, 0.65f));
         DrawText(TextFormat("HANGAR #%d", h + 1), (int)(hpos.x - 42), (int)(hpos.y - r_px - 22), 16, zone_col);
-        DrawText(TextFormat("S:%d M:%d F:%d",
-                 hg->player_stocks[my_id].steel, hg->player_stocks[my_id].mech, hg->player_stocks[my_id].fuel),
-                 (int)(hpos.x - 48), (int)(hpos.y + r_px + 6), 14, LIGHTGRAY);
+        HangarStock st = sim->hangars[h].player_stocks[my_id];
+        int hx = (int)(hpos.x - 68);
+        int hy = (int)(hpos.y + r_px + 6);
+        hx = draw_text_with_res_icon(TextFormat("S:%d", st.steel), hx, hy, 14, LIGHTGRAY, RES_STEEL);
+        hx = draw_text_with_res_icon(TextFormat("M:%d", st.mech),  hx, hy, 14, LIGHTGRAY, RES_MECH);
+        draw_text_with_res_icon(TextFormat("F:%d", st.fuel),       hx, hy, 14, LIGHTGRAY, RES_FUEL);
     }
 
     for (int y = start_y; y <= end_y; y++) {
@@ -253,8 +266,17 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
         }
     }
 
-    DrawText(TextFormat("[Player #%d] Cargo -> S:%d M:%d F:%d | Next +1 Res: %.0fs | [R] Scuttle & Respawn",
-             my_id + 1, s_cnt, m_cnt, f_cnt, next_income_sec), 20, 20, 19, RAYWHITE);
+    int hud_x = 20;
+    const char* prefix = TextFormat("[Player #%d] Cargo -> ", my_id + 1);
+    DrawText(prefix, hud_x, 20, 19, RAYWHITE);
+    hud_x += MeasureText(prefix, 19);
+
+    hud_x = draw_text_with_res_icon(TextFormat("S:%d", s_cnt), hud_x, 20, 19, RAYWHITE, RES_STEEL);
+    hud_x = draw_text_with_res_icon(TextFormat("M:%d", m_cnt), hud_x, 20, 19, RAYWHITE, RES_MECH);
+    hud_x = draw_text_with_res_icon(TextFormat("F:%d", f_cnt), hud_x, 20, 19, RAYWHITE, RES_FUEL);
+
+    DrawText(TextFormat(" | Next +1 Res: %.0fs | [R] Scuttle & Respawn", next_income_sec),
+             hud_x, 20, 19, RAYWHITE);
 
     if (docked_hid >= 0) {
         DrawText(TextFormat("DOCKED AT HANGAR #%d — PRESS [TAB] TO UNLOAD CARGO & EDIT SHIP",
@@ -263,6 +285,7 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
         DrawText("Fly into a HANGAR zone to edit ship", 470, 670, 18, GRAY);
     }
 }
+
 
 void render_editor_scene(const ShipEditor* ed, Vector2 grid_center_px, float cell_size_px) {
     float time_now = (float)GetTime();
@@ -313,9 +336,20 @@ int com_x = (int)(grid_center_px.x + com.x * cell_size_px);
 int com_y = (int)(grid_center_px.y + com.y * cell_size_px);
 DrawCircle(com_x, com_y, 6.0f, RED);
 DrawCircleLines(com_x, com_y, 10.0f, RED);
-DrawText(TextFormat("HANGAR #%d STORAGE:  Steel: %d  |  Mech: %d  |  Fuel: %d",
-ed->active_hangar_id + 1, ed->hangar_stock.steel, ed->hangar_stock.mech, ed->hangar_stock.fuel),
-20, 18, 22, GOLD);
+    int ed_x = 20;
+    const char* ed_title = TextFormat("HANGAR #%d STORAGE:  ", ed->active_hangar_id + 1);
+    DrawText(ed_title, ed_x, 18, 22, GOLD);
+    ed_x += MeasureText(ed_title, 22);
+
+    ed_x = draw_text_with_res_icon(TextFormat("Steel: %d", ed->hangar_stock.steel), ed_x, 18, 22, GOLD, RES_STEEL);
+    DrawText(" | ", ed_x, 18, 22, GRAY);
+    ed_x += MeasureText(" | ", 22);
+
+    ed_x = draw_text_with_res_icon(TextFormat("Mech: %d", ed->hangar_stock.mech), ed_x, 18, 22, GOLD, RES_MECH);
+    DrawText(" | ", ed_x, 18, 22, GRAY);
+    ed_x += MeasureText(" | ", 22);
+
+    draw_text_with_res_icon(TextFormat("Fuel: %d", ed->hangar_stock.fuel), ed_x, 18, 22, GOLD, RES_FUEL);
 DrawText("[1] Shield (2 Steel)   [2] Thruster (1 Steel, 1 Fuel)   [3] Cannon (1 Steel, 1 Mech, 1 Fuel)   [4] Storage (1 Steel, 1 Mech)", 20, 48, 18, SKYBLUE);
 DrawText("LMB - Build / Rotate | RMB - Salvage (Refunds to Hangar) | Wheel/QE - Angle | TAB - Launch!", 20, 74, 18, LIGHTGRAY);
 }
