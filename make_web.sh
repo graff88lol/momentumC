@@ -21,7 +21,7 @@ CLIENT_FILES=(
     "src/render.c"
 )
 
-emcc -std=gnu11 -O2 \
+emcc -std=gnu11 -O1 \
     -DPLATFORM_WEB -DGRAPHICS_API_OPENGL_ES2 \
     -Isrc -I"$RAYLIB_SRC" \
     "${RAYLIB_FILES[@]}" \

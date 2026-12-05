@@ -40,7 +40,7 @@ static EM_BOOL on_ws_close(int eventType, const EmscriptenWebSocketCloseEvent* e
 static EM_BOOL on_ws_message(int eventType, const EmscriptenWebSocketMessageEvent* e, void* userData) {
     (void)eventType;
     (void)userData;
-    if (!e->isText && e->numBytes > 0 && e->numBytes <= WS_MAX_PKT_SIZE) {
+    if (e->numBytes > 0 && e->numBytes <= WS_MAX_PKT_SIZE) {
         int next = (g_ws_head + 1) % WS_QUEUE_SIZE;
         if (next != g_ws_tail) {
             memcpy(g_ws_queue[g_ws_head].data, e->data, (size_t)e->numBytes);

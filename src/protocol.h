@@ -15,7 +15,7 @@
 
 // Сетевые лимиты (подобраны так, чтобы пакет был < 1200 байт)
 #define MAX_PLAYERS 2
-#define MAX_BLOCKS 14
+#define MAX_BLOCKS 20
 #define MAX_PROJECTILES 16
 #define MAX_VISIBLE_RESOURCES 12
 #define MAX_TILE_DELTAS 12
