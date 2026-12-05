@@ -73,7 +73,8 @@ int main(int argc, char** argv) {
            sizeof(ServerStatePacket), offsetof(ServerStatePacket, blueprints));
     printf("[SERVER] Listening on UDP 0.0.0.0:%u (seed: %u)\n", port, seed);
 
-    const float dt = 1.0f / 60.0f;
+    const float tick_dt = 1.0f / 60.0f;
+    const float sim_dt  = tick_dt * SIM_TIME_SCALE;
     double start_time = now_sec();
     double last_income_time = start_time;
     uint32_t sim_tick = 0;
@@ -101,9 +102,12 @@ int main(int argc, char** argv) {
             if (pid < 0) continue;
 
             uint8_t pkt_type = recv_buf[0];
-            if (pkt_type == PKT_CLIENT_INPUT && bytes >= (int)sizeof(ClientInputPacket)) {
-                memcpy(&sim.players[pid].last_input, recv_buf, sizeof(ClientInputPacket));
-            } else if (pkt_type == PKT_CLIENT_ENTER_HANGAR) {
+            
+if (pkt_type == PKT_CLIENT_INPUT && bytes >= (int)sizeof(ClientInputPacket)) {
+    memcpy(&sim.players[pid].last_input, recv_buf, sizeof(ClientInputPacket));
+    memcpy(peers[pid].ack_revisions, sim.players[pid].last_input.ack_revisions, sizeof(peers[pid].ack_revisions));
+}
+ else if (pkt_type == PKT_CLIENT_ENTER_HANGAR) {
                 int docked = sim_get_docked_hangar(&sim, pid);
                 if (docked >= 0) {
                     sim_enter_hangar(&sim, pid, docked);
@@ -133,7 +137,7 @@ int main(int argc, char** argv) {
             }
         }
 
-        sim_step(&sim, dt);
+        sim_step(&sim, sim_dt);
         sim_tick++;
 
         for (int target = 0; target < MAX_PLAYERS; target++) {
@@ -202,8 +206,8 @@ int main(int argc, char** argv) {
         }
 
         double elapsed = now_sec() - frame_start;
-        if (elapsed < dt) {
-            usleep((useconds_t)((dt - elapsed) * 1e6));
+        if (elapsed < tick_dt) {
+            usleep((useconds_t)((tick_dt - elapsed) * 1e6));
         }
     }
 

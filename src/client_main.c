@@ -161,8 +161,13 @@ static void update_draw_frame(void) {
         net_send_to(&g_sock, &respawn_pkt, 1, &g_srv_addr);
     }
 
-    ClientInputPacket input = {0};
-    input.pkt_type = PKT_CLIENT_INPUT;
+ClientInputPacket input = {0};
+input.pkt_type = PKT_CLIENT_INPUT;
+if (g_sim_ready) {
+    for (int i = 0; i < MAX_PLAYERS; i++) {
+        input.ack_revisions[i] = g_sim.players[i].ship_revision;
+    }
+}
 
     if (g_mode == MODE_FLIGHT) {
         if (IsKeyDown(KEY_W))      input.move_y = -1.0f;
@@ -179,7 +184,7 @@ static void update_draw_frame(void) {
     // Применяем свои кнопки локально мгновенно (без ожидания ответа сервера!)
     if (g_sim_ready) {
         g_sim.players[g_my_pid].last_input = input;
-        sim_step(&g_sim, 1.0f / 60.0f);
+        sim_step(&g_sim, (1.0f / 60.0f) * SIM_TIME_SCALE);
     }
 
     net_send_to(&g_sock, &input, sizeof(input), &g_srv_addr);

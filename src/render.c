@@ -1,6 +1,52 @@
 #include "render.h"
 #include <math.h>
 
+#define MAX_PARTICLES 256
+
+typedef struct {
+    bool active;
+    Vector2 pos_m;
+    Vector2 vel_m;
+    float life;
+    float max_life;
+    float size_px;
+    Color color;
+} VisualParticle;
+
+static VisualParticle g_particles[MAX_PARTICLES];
+static float g_prev_sim_time = -1.0f;
+
+static void spawn_particle(Vector2 pos_m, Vector2 vel_m, float life, float size_px, Color col) {
+    for (int i = 0; i < MAX_PARTICLES; i++) {
+        if (!g_particles[i].active) {
+            g_particles[i] = (VisualParticle){true, pos_m, vel_m, life, life, size_px, col};
+            return;
+        }
+    }
+}
+
+static void update_and_draw_particles(float dt) {
+    for (int i = 0; i < MAX_PARTICLES; i++) {
+        VisualParticle* p = &g_particles[i];
+        if (!p->active) continue;
+
+        p->life -= dt;
+        if (p->life <= 0.0f) {
+            p->active = false;
+            continue;
+        }
+
+        p->pos_m.x += p->vel_m.x * dt;
+        p->pos_m.y += p->vel_m.y * dt;
+        p->vel_m.x *= 0.96f;
+        p->vel_m.y *= 0.96f;
+
+        float alpha = p->life / p->max_life;
+        float radius = p->size_px * (0.4f + 0.6f * alpha);
+        DrawCircleV((Vector2){p->pos_m.x * PPM, p->pos_m.y * PPM}, radius, Fade(p->color, alpha));
+    }
+}
+
 static Color get_resource_color(uint8_t res_type) {
     if (res_type == RES_STEEL) return (Color){180, 190, 205, 255};
     if (res_type == RES_MECH)  return (Color){230, 130, 40, 255};
@@ -145,6 +191,9 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
         DrawText("Connecting to server...", 480, 340, 28, YELLOW);
         return;
     }
+    float dt = (g_prev_sim_time >= 0.0f) ? (sim->sim_time - g_prev_sim_time) : (1.0f / 60.0f);
+    if (dt < 0.0f || dt > 0.1f) dt = 1.0f / 60.0f;
+    g_prev_sim_time = sim->sim_time;
 
     const SimPlayer* me = &sim->players[my_id];
     b2Vec2 cam_m;
@@ -267,6 +316,18 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
             if (b->hp < b->max_hp) {
                 float w = PPM * 0.8f;
                 float ratio = b->hp / b->max_hp;
+
+    // Дым и искры от поврежденных блоков корабля
+    float hp_ratio = b->hp / b->max_hp;
+    if (hp_ratio < 0.65f && GetRandomValue(0, 100) < (int)((1.0f - hp_ratio) * 35.0f)) {
+        Vector2 wpos = {pos_px.x / PPM, pos_px.y / PPM};
+        Vector2 pvel = {(float)GetRandomValue(-12, 12) * 0.1f, (float)GetRandomValue(-25, -8) * 0.1f};
+        spawn_particle(wpos, pvel, 0.65f, (float)GetRandomValue(4, 8), (hp_ratio < 0.35f) ? DARKGRAY : GRAY);
+        if (hp_ratio < 0.35f && GetRandomValue(0, 100) < 40) {
+            Vector2 svel = {(float)GetRandomValue(-35, 35) * 0.1f, (float)GetRandomValue(-35, 35) * 0.1f};
+            spawn_particle(wpos, svel, 0.28f, 2.5f, ORANGE);
+        }
+    }
                 DrawRectangle((int)(pos_px.x - w * 0.5f), (int)(pos_px.y - PPM * 0.65f), (int)w, 4, BLACK);
                 DrawRectangle((int)(pos_px.x - w * 0.5f), (int)(pos_px.y - PPM * 0.65f), (int)(w * ratio), 4, LIME);
             }
@@ -277,16 +338,44 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
         DrawCircle(cx, cy, 4.0f, RED);
         if (is_mine) DrawCircleLines(cx, cy, 12.0f, GREEN);
     }
-
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         const SimProjectile* pr = &sim->projs[i];
         if (!pr->active) continue;
         Vector2 p_px = {pr->pos.x * PPM, pr->pos.y * PPM};
-        Vector2 tail_px = {(pr->pos.x - pr->vel.x * 0.03f) * PPM, (pr->pos.y - pr->vel.y * 0.03f) * PPM};
-        DrawLineEx(tail_px, p_px, 4.0f, ORANGE);
-        DrawCircleV(p_px, 3.5f, YELLOW);
+        Vector2 tail_px = {(pr->pos.x - pr->vel.x * 0.04f) * PPM, (pr->pos.y - pr->vel.y * 0.04f) * PPM};
+        DrawLineEx(tail_px, p_px, 5.0f, ORANGE);
+        DrawCircleV(p_px, 4.5f, YELLOW);
     }
 
+    for (int i = 0; i < MAX_DEBRIS; i++) {
+        const SimDebris* d = &sim->debris[i];
+        if (!d->active || !b2Body_IsValid(d->body_id)) continue;
+
+        b2Vec2 dpos = b2Body_GetPosition(d->body_id);
+        float dang = b2Rot_GetAngle(b2Body_GetRotation(d->body_id));
+        Vector2 pos_px = {dpos.x * PPM, dpos.y * PPM};
+
+        Color c = get_block_base_color(d->bp.type, false, false);
+        float hp_ratio = (d->max_hp > 0.0f) ? (d->hp / d->max_hp) : 1.0f;
+        c = ColorBrightness(c, -0.55f * (1.0f - hp_ratio));
+        DrawRectanglePro((Rectangle){pos_px.x, pos_px.y, PPM, PPM}, (Vector2){PPM * 0.5f, PPM * 0.5f}, dang * RAD2DEG, c);
+        DrawRectangleLines((int)(pos_px.x - PPM * 0.5f), (int)(pos_px.y - PPM * 0.5f), (int)PPM, (int)PPM, DARKGRAY);
+
+        // ---> ВСТАВЛЯТЬ СЮДА <---
+        // Горящий дым и искры от распадающихся обломков
+        if (GetRandomValue(0, 100) < 45) {
+            Vector2 pvel = {(float)GetRandomValue(-15, 15) * 0.1f, (float)GetRandomValue(-28, -10) * 0.1f};
+            spawn_particle((Vector2){dpos.x, dpos.y}, pvel, 0.55f, 5.5f, (GetRandomValue(0, 1) == 0) ? ORANGE : DARKGRAY);
+        }
+        if (d->hp <= DEBRIS_DECAY_PER_SEC * 0.05f) {
+            // Финальный микро-взрыв при полном распаде обломка
+            for (int k = 0; k < 10; k++) {
+                Vector2 evel = {(float)GetRandomValue(-50, 50) * 0.1f, (float)GetRandomValue(-50, 50) * 0.1f};
+                spawn_particle((Vector2){dpos.x, dpos.y}, evel, 0.40f, 4.5f, (k % 2 == 0) ? YELLOW : RED);
+            }
+        }
+    }
+update_and_draw_particles(dt);
     EndMode2D();
 
     Vector2 cam_v = {cam_m.x, cam_m.y};
@@ -330,6 +419,46 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
     } else {
         DrawText("Fly into a HANGAR zone to edit ship", 470, 670, 18, GRAY);
     }
+
+    // Поиск центрального ядра (0,0) и расчёт общего состояния корабля
+    float core_hp = 0.0f;
+    float core_max_hp = HP_HULL;
+    int alive_blocks = 0;
+    for (int i = 0; i < me->block_count; i++) {
+        if (!me->blocks[i].active) continue;
+        alive_blocks++;
+        if (me->blocks[i].bp.gx == 0 && me->blocks[i].bp.gy == 0) {
+            core_hp = me->blocks[i].hp;
+            core_max_hp = me->blocks[i].max_hp;
+        }
+    }
+
+    if (!me->in_hangar) {
+        float core_ratio = (core_max_hp > 0.0f) ? (core_hp / core_max_hp) : 0.0f;
+        int bar_x = 20, bar_y = 50, bar_w = 220, bar_h = 18;
+
+        DrawRectangle(bar_x, bar_y, bar_w, bar_h, (Color){30, 34, 42, 220});
+        Color bar_col = (core_ratio > 0.5f) ? GOLD : ((core_ratio > 0.25f) ? ORANGE : RED);
+        DrawRectangle(bar_x + 2, bar_y + 2, (int)((bar_w - 4) * core_ratio), bar_h - 4, bar_col);
+        DrawRectangleLines(bar_x, bar_y, bar_w, bar_h, RAYWHITE);
+        DrawText(TextFormat("CORE HP: %.0f / %.0f  (Blocks: %d)", core_hp, core_max_hp, alive_blocks),
+                 bar_x + bar_w + 12, bar_y + 1, 17, bar_col);
+
+        // Мигающее предупреждение о критическом состоянии ядра
+        if (core_hp <= 0.0f || core_ratio <= 0.30f) {
+            bool blink = ((int)(sim->sim_time * 6.0f) % 2) == 0;
+            if (blink) {
+                const char* warn = (core_hp <= 0.0f)
+                    ? "CORE DESTROYED! PRESS [R] TO RESPAWN"
+                    : "WARNING: CRITICAL CORE DAMAGE! RETURN TO HANGAR";
+                int ww = MeasureText(warn, 22);
+                DrawText(warn, 640 - ww / 2, 105, 22, RED);
+            }
+        }
+    }
+
+
+
 }
 
 

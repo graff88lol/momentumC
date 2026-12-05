@@ -34,6 +34,8 @@
 #define HANGAR_RADIUS 2.6f
 #define RESOURCE_TICK_SEC 60.0f
 
+#define SIM_TIME_SCALE 0.4f // Скорость течения времени в физике (0.4 = замедление в 2.5 раза)
+
 typedef enum {
     BLOCK_NONE = 0,
     BLOCK_HULL,
@@ -82,6 +84,7 @@ typedef struct {
 
 typedef struct {
     uint8_t pkt_type;
+    uint16_t ack_revisions[MAX_PLAYERS]; // Ревизии кораблей, которые клиент уже получил
     float move_x;
     float move_y;
     float torque;
