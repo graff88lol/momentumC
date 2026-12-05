@@ -1,1 +1,0 @@
-/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc -O3 -DNDEBUG -Xlinker --dependency-file=CMakeFiles/server.dir/link.d CMakeFiles/server.dir/src/server_main.c.o CMakeFiles/server.dir/src/net.c.o CMakeFiles/server.dir/src/sim.c.o -o server  deps/box2d/src/libbox2d.a -lm
