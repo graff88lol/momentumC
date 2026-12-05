@@ -8,6 +8,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/client.dir/src/net.c.o.d"
   "CMakeFiles/client.dir/src/render.c.o"
   "CMakeFiles/client.dir/src/render.c.o.d"
+  "CMakeFiles/client.dir/src/sim.c.o"
+  "CMakeFiles/client.dir/src/sim.c.o.d"
   "client"
   "client.pdb"
 )

@@ -1,33 +1,35 @@
 #include "raylib.h"
 #include "protocol.h"
 #include "net.h"
+#include "sim.h"
 #include "editor.h"
 #include "render.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stddef.h>
 #include <string.h>
+#include <math.h>
 #include <time.h>
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten/emscripten.h>
 #endif
 
-typedef enum { MODE_FLIGHT, MODE_EDITOR } GameMode;
+typedef enum {
+    MODE_FLIGHT,
+    MODE_EDITOR
+} GameMode;
 
 static UdpSocket g_sock;
 static struct sockaddr_in g_srv_addr;
+static SimWorld g_sim;
+static bool g_sim_ready = false;
+static uint8_t g_my_pid = 0;
+static float g_next_income_sec = 60.0f;
+
 static ShipEditor g_editor;
-static ServerStatePacket g_net_state = {0};
-static bool g_has_state = false;
 static GameMode g_mode = MODE_FLIGHT;
-static uint8_t g_recv_buf[16384];
-
-static uint8_t g_map_type[WORLD_GRID_H][WORLD_GRID_W] = {0};
-static uint8_t g_map_hp[WORLD_GRID_H][WORLD_GRID_W] = {0};
-static uint8_t g_chunks_mask = 0;
-static uint32_t g_last_tile_seq = 0;
-
+static uint8_t g_recv_buf[4096];
 
 static void send_blueprint(void) {
     ClientBlueprintPacket pkt = {0};
@@ -39,51 +41,104 @@ static void send_blueprint(void) {
     net_send_to(&g_sock, &pkt, sizeof(pkt), &g_srv_addr);
 }
 
-static void update_draw_frame(void) {
-    struct sockaddr_in from;
-    int bytes;
+// Применяем эталонный снимок от сервера к локальной физике (мягкая коррекция без рывков)
+static void apply_server_sync(const ServerStatePacket* st) {
+    if (!g_sim_ready || g_sim.world_seed != st->world_seed) {
+        if (g_sim_ready) sim_destroy(&g_sim);
+        sim_init(&g_sim, st->world_seed);
+        g_sim_ready = true;
+    }
 
-    while ((bytes = net_recv_from(&g_sock, g_recv_buf, sizeof(g_recv_buf), &from)) > 0) {
-        uint8_t pkt_type = g_recv_buf[0];
+    g_my_pid = st->your_player_id;
+    g_next_income_sec = st->next_income_sec;
 
-        if (pkt_type == PKT_SERVER_MAP_CHUNK && bytes >= (int)sizeof(ServerMapChunkPacket)) {
-            ServerMapChunkPacket* mp = (ServerMapChunkPacket*)g_recv_buf;
-            if (mp->chunk_idx < 8) {
-                for (int row = 0; row < 8; row++) {
-                    int y = mp->chunk_idx * 8 + row;
-                    memcpy(g_map_type[y], mp->types[row], WORLD_GRID_W);
-                    memcpy(g_map_hp[y], mp->hps[row], WORLD_GRID_W);
-                }
-                g_chunks_mask |= (uint8_t)(1u << mp->chunk_idx);
-                if (g_chunks_mask == 0xFF && mp->current_seq > g_last_tile_seq) {
-                    g_last_tile_seq = mp->current_seq;
-                }
+    for (int h = 0; h < HANGAR_COUNT; h++) {
+        g_sim.hangars[h].player_stocks[g_my_pid] = st->my_hangar_stocks[h];
+    }
+
+    for (int i = 0; i < MAX_PLAYERS; i++) {
+        const NetShipSync* ns = &st->ships[i];
+        SimPlayer* sp = &g_sim.players[i];
+
+        if (!ns->connected) {
+            if (sp->connected && b2Body_IsValid(sp->body_id)) b2DestroyBody(sp->body_id);
+            memset(sp, 0, sizeof(SimPlayer));
+            continue;
+        }
+
+        sp->connected = true;
+        sp->current_hangar_id = ns->current_hangar_id;
+        if (i != g_my_pid) {
+            sp->last_input = ns->last_input;
+        }
+
+        if (ns->in_hangar) {
+            if (!sp->in_hangar) sim_enter_hangar(&g_sim, i, ns->current_hangar_id);
+            continue;
+        }
+
+        // Если корабль пересобрался в ангаре (новая ревизия) и в пакете есть чертеж — перестраиваем тело
+        if ((sp->ship_revision != ns->ship_revision || !b2Body_IsValid(sp->body_id) || sp->in_hangar) &&
+            st->includes_blueprints && st->blueprints[i].revision == ns->ship_revision) {
+            sp->in_hangar = false;
+            sp->spawn_pos = (b2Vec2){ns->pos_x, ns->pos_y};
+            sim_build_player_ship(&g_sim, i, sp->spawn_pos, st->blueprints[i].blocks, st->blueprints[i].block_count);
+            sp->ship_revision = ns->ship_revision;
+        }
+
+        if (!sp->in_hangar && b2Body_IsValid(sp->body_id)) {
+            b2Vec2 cur_pos = b2Body_GetPosition(sp->body_id);
+            float dist_err = hypotf(ns->pos_x - cur_pos.x, ns->pos_y - cur_pos.y);
+
+            // Если расхождение большое (> 0.6м) — ставим точно, если маленькое — плавно подтягиваем на 25%
+            if (dist_err > 0.6f) {
+                b2Body_SetTransform(sp->body_id, (b2Vec2){ns->pos_x, ns->pos_y}, b2MakeRot(ns->angle));
+            } else if (dist_err > 0.03f) {
+                b2Vec2 blended = {cur_pos.x + (ns->pos_x - cur_pos.x) * 0.25f,
+                                  cur_pos.y + (ns->pos_y - cur_pos.y) * 0.25f};
+                b2Body_SetTransform(sp->body_id, blended, b2MakeRot(ns->angle));
             }
-        } else if (pkt_type == PKT_SERVER_STATE && bytes >= (int)sizeof(ServerStatePacket)) {
-            memcpy(&g_net_state, g_recv_buf, sizeof(ServerStatePacket));
-            g_has_state = true;
+            b2Body_SetLinearVelocity(sp->body_id, (b2Vec2){ns->vel_x, ns->vel_y});
+            b2Body_SetAngularVelocity(sp->body_id, ns->ang_vel);
 
-            // Применяем дельта-разрушения карты
-            for (uint8_t i = 0; i < g_net_state.delta_count && i < MAX_TILE_DELTAS; i++) {
-                const NetTileDelta* d = &g_net_state.deltas[i];
-                if (d->seq > g_last_tile_seq && d->gx < WORLD_GRID_W && d->gy < WORLD_GRID_H) {
-                    g_map_type[d->gy][d->gx] = d->type;
-                    g_map_hp[d->gy][d->gx] = d->hp;
-                    g_last_tile_seq = d->seq;
+            // Синхронизируем ХП и разрушенные блоки
+            for (int b = 0; b < sp->block_count && b < MAX_BLOCKS; b++) {
+                bool srv_alive = ((ns->active_mask >> b) & 1u) != 0;
+                if (sp->blocks[b].active && !srv_alive) {
+                    sp->blocks[b].active = false;
+                    sp->blocks[b].hp = 0.0f;
+                    b2DestroyShape(sp->blocks[b].shape_id, true);
+                } else if (sp->blocks[b].active) {
+                    sp->blocks[b].hp = (float)ns->block_hp[b];
                 }
             }
         }
     }
+}
+static void update_draw_frame(void) {
+    struct sockaddr_in from;
+    int bytes;
+    size_t min_sync_size = offsetof(ServerStatePacket, blueprints);
 
+    while ((bytes = net_recv_from(&g_sock, g_recv_buf, sizeof(g_recv_buf), &from)) > 0) {
+        if (g_recv_buf[0] == PKT_SERVER_STATE && (size_t)bytes >= min_sync_size) {
+            ServerStatePacket st = {0};
+            size_t copy_len = ((size_t)bytes < sizeof(st)) ? (size_t)bytes : sizeof(st);
+            memcpy(&st, g_recv_buf, copy_len);
+            apply_server_sync(&st);
+        }
+    }
 
     Vector2 editor_center = {640.0f, 380.0f};
     float editor_cell_px = 44.0f;
 
-    if (IsKeyPressed(KEY_TAB)) {
-        if (g_mode == MODE_FLIGHT && g_has_state && g_net_state.docked_hangar_id >= 0) {
-            int hid = g_net_state.docked_hangar_id;
-            editor_enter_hangar(&g_editor, hid, g_net_state.hangars[hid].my_stock,
-                                &g_net_state.ships[g_net_state.your_player_id]);
+
+    if (IsKeyPressed(KEY_TAB) && g_sim_ready) {
+        int docked = sim_get_docked_hangar(&g_sim, g_my_pid);
+        if (g_mode == MODE_FLIGHT && docked >= 0) {
+            editor_enter_hangar(&g_editor, docked, g_sim.hangars[docked].player_stocks[g_my_pid], &g_sim.players[g_my_pid]);
+            sim_enter_hangar(&g_sim, g_my_pid, docked);
+
             uint8_t enter_pkt = PKT_CLIENT_ENTER_HANGAR;
             net_send_to(&g_sock, &enter_pkt, 1, &g_srv_addr);
             g_mode = MODE_EDITOR;
@@ -93,33 +148,31 @@ static void update_draw_frame(void) {
         }
     }
 
-    if (g_mode == MODE_FLIGHT && IsKeyPressed(KEY_R)) {
+
+    if (g_mode == MODE_FLIGHT && g_sim_ready && IsKeyPressed(KEY_R)) {
         uint8_t respawn_pkt = PKT_CLIENT_RESPAWN;
         net_send_to(&g_sock, &respawn_pkt, 1, &g_srv_addr);
     }
 
     ClientInputPacket input = {0};
     input.pkt_type = PKT_CLIENT_INPUT;
-    input.has_map = (g_chunks_mask == 0xFF) ? 1 : 0;
-    input.ack_tile_seq = g_last_tile_seq;
-
 
     if (g_mode == MODE_FLIGHT) {
-        if (IsKeyDown(KEY_W))
-            input.move_y = -1.0f;
-        else if (IsKeyDown(KEY_S))
-            input.move_y = 1.0f;
-        else if (IsKeyDown(KEY_A))
-            input.move_x = -1.0f;
-        else if (IsKeyDown(KEY_D))
-            input.move_x = 1.0f;
-        else if (IsKeyDown(KEY_Q))
-            input.torque = -1.0f;
-        else if (IsKeyDown(KEY_E))
-            input.torque = 1.0f;
-        if (IsKeyDown(KEY_SPACE)) input.fire = 1;
+        if (IsKeyDown(KEY_W))      input.move_y = -1.0f;
+        else if (IsKeyDown(KEY_S)) input.move_y =  1.0f;
+        else if (IsKeyDown(KEY_A)) input.move_x = -1.0f;
+        else if (IsKeyDown(KEY_D)) input.move_x =  1.0f;
+        else if (IsKeyDown(KEY_Q)) input.torque = -1.0f;
+        else if (IsKeyDown(KEY_E)) input.torque =  1.0f;
+        if (IsKeyDown(KEY_SPACE))  input.fire = 1;
     } else {
         editor_update(&g_editor, editor_center, editor_cell_px);
+    }
+
+    // Применяем свои кнопки локально мгновенно (без ожидания ответа сервера!)
+    if (g_sim_ready) {
+        g_sim.players[g_my_pid].last_input = input;
+        sim_step(&g_sim, 1.0f / 60.0f);
     }
 
     net_send_to(&g_sock, &input, sizeof(input), &g_srv_addr);
@@ -128,11 +181,10 @@ static void update_draw_frame(void) {
     ClearBackground((Color){18, 22, 28, 255});
 
     if (g_mode == MODE_FLIGHT) {
-        render_net_flight_scene(&g_net_state, g_has_state, g_map_type, g_map_hp);
+        render_sim_flight_scene(&g_sim, g_sim_ready, g_my_pid, g_next_income_sec);
     } else {
         render_editor_scene(&g_editor, editor_center, editor_cell_px);
     }
-
 
     EndDrawing();
 }
@@ -156,13 +208,11 @@ int main(int argc, char** argv) {
     editor_init(&g_editor);
 
 #ifdef __EMSCRIPTEN__
-    // В браузере отключим перехват TAB страницей, чтобы TAB открывал редактор
-    EM_ASM({
-        window.addEventListener(
-            "keydown", function(e) {
-                if (e.key == = "Tab" || e.key == = " ") e.preventDefault();
-            });
-    });
+    emscripten_run_script(
+        "window.addEventListener('keydown', function(e) {"
+        "  if (e.key === 'Tab' || e.key === ' ') e.preventDefault();"
+        "});"
+    );
     emscripten_set_main_loop(update_draw_frame, 60, 1);
 #else
     SetTargetFPS(60);
@@ -171,7 +221,9 @@ int main(int argc, char** argv) {
     }
 #endif
 
+    if (g_sim_ready) sim_destroy(&g_sim);
     net_close(&g_sock);
     CloseWindow();
     return 0;
 }
+

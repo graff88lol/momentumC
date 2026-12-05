@@ -12,6 +12,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/g_raff/Projects/momentumC/src/editor.c" "CMakeFiles/client.dir/src/editor.c.o" "gcc" "CMakeFiles/client.dir/src/editor.c.o.d"
   "/home/g_raff/Projects/momentumC/src/net.c" "CMakeFiles/client.dir/src/net.c.o" "gcc" "CMakeFiles/client.dir/src/net.c.o.d"
   "/home/g_raff/Projects/momentumC/src/render.c" "CMakeFiles/client.dir/src/render.c.o" "gcc" "CMakeFiles/client.dir/src/render.c.o.d"
+  "/home/g_raff/Projects/momentumC/src/sim.c" "CMakeFiles/client.dir/src/sim.c.o" "gcc" "CMakeFiles/client.dir/src/sim.c.o.d"
   "" "client" "gcc" "CMakeFiles/client.dir/link.d"
   )
 

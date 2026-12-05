@@ -208,12 +208,12 @@ deps/raylib/raylib/external/glfw/src/clean: deps/raylib/raylib/external/glfw/src
 CMakeFiles/server.dir/all: deps/box2d/src/CMakeFiles/box2d.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=80,81,82 "Built target server"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=81,82,83,84 "Built target server"
 .PHONY : CMakeFiles/server.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/server.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 47
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 48
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/server.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 0
 .PHONY : CMakeFiles/server.dir/rule
@@ -225,7 +225,7 @@ server: CMakeFiles/server.dir/rule
 # codegen rule for target.
 CMakeFiles/server.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=80,81,82 "Finished codegen for target server"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=81,82,83,84 "Finished codegen for target server"
 .PHONY : CMakeFiles/server.dir/codegen
 
 # clean rule for target.
@@ -242,12 +242,12 @@ CMakeFiles/client.dir/all: deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.
 CMakeFiles/client.dir/all: deps/box2d/src/CMakeFiles/box2d.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=45,46,47,48,49 "Built target client"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=45,46,47,48,49,50 "Built target client"
 .PHONY : CMakeFiles/client.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/client.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 79
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 80
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/client.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/g_raff/Projects/momentumC/build/CMakeFiles 0
 .PHONY : CMakeFiles/client.dir/rule
@@ -259,7 +259,7 @@ client: CMakeFiles/client.dir/rule
 # codegen rule for target.
 CMakeFiles/client.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=45,46,47,48,49 "Finished codegen for target client"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=45,46,47,48,49,50 "Finished codegen for target client"
 .PHONY : CMakeFiles/client.dir/codegen
 
 # clean rule for target.
@@ -274,7 +274,7 @@ CMakeFiles/client.dir/clean:
 deps/raylib/raylib/CMakeFiles/raylib.dir/all: deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/CMakeFiles/raylib.dir/build.make deps/raylib/raylib/CMakeFiles/raylib.dir/depend
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/CMakeFiles/raylib.dir/build.make deps/raylib/raylib/CMakeFiles/raylib.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=73,74,75,76,77,78,79 "Built target raylib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=74,75,76,77,78,79,80 "Built target raylib"
 .PHONY : deps/raylib/raylib/CMakeFiles/raylib.dir/all
 
 # Build rule for subdir invocation for target.
@@ -291,7 +291,7 @@ raylib: deps/raylib/raylib/CMakeFiles/raylib.dir/rule
 # codegen rule for target.
 deps/raylib/raylib/CMakeFiles/raylib.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/CMakeFiles/raylib.dir/build.make deps/raylib/raylib/CMakeFiles/raylib.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=73,74,75,76,77,78,79 "Finished codegen for target raylib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=74,75,76,77,78,79,80 "Finished codegen for target raylib"
 .PHONY : deps/raylib/raylib/CMakeFiles/raylib.dir/codegen
 
 # clean rule for target.
@@ -306,7 +306,7 @@ deps/raylib/raylib/CMakeFiles/raylib.dir/clean:
 deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/all:
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/depend
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72 "Built target glfw"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73 "Built target glfw"
 .PHONY : deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/all
 
 # Build rule for subdir invocation for target.
@@ -323,7 +323,7 @@ glfw: deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/rule
 # codegen rule for target.
 deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72 "Finished codegen for target glfw"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73 "Finished codegen for target glfw"
 .PHONY : deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/codegen
 
 # clean rule for target.
@@ -338,7 +338,7 @@ deps/raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/clean:
 deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/all:
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/depend
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=83 "Built target update_mappings"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=85 "Built target update_mappings"
 .PHONY : deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/all
 
 # Build rule for subdir invocation for target.
@@ -355,7 +355,7 @@ update_mappings: deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings
 # codegen rule for target.
 deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/build.make deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=83 "Finished codegen for target update_mappings"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=85 "Finished codegen for target update_mappings"
 .PHONY : deps/raylib/raylib/external/glfw/src/CMakeFiles/update_mappings.dir/codegen
 
 # clean rule for target.

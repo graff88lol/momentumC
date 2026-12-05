@@ -13,6 +13,12 @@
 },
 {
   "directory": "/home/g_raff/Projects/momentumC/build",
+  "command": "/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc  -I/home/g_raff/Projects/momentumC/src -I/home/g_raff/Projects/momentumC/deps/box2d/src/../include -I/home/g_raff/Projects/momentumC/build/deps/box2d/src -O3 -DNDEBUG -std=gnu11 -o CMakeFiles/server.dir/src/sim.c.o -c /home/g_raff/Projects/momentumC/src/sim.c",
+  "file": "/home/g_raff/Projects/momentumC/src/sim.c",
+  "output": "CMakeFiles/server.dir/src/sim.c.o"
+},
+{
+  "directory": "/home/g_raff/Projects/momentumC/build",
   "command": "/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I/home/g_raff/Projects/momentumC/src -I/home/g_raff/Projects/momentumC/deps/raylib/src -I/home/g_raff/Projects/momentumC/deps/box2d/src/../include -I/home/g_raff/Projects/momentumC/build/deps/box2d/src -O3 -DNDEBUG -std=gnu11 -o CMakeFiles/client.dir/src/client_main.c.o -c /home/g_raff/Projects/momentumC/src/client_main.c",
   "file": "/home/g_raff/Projects/momentumC/src/client_main.c",
   "output": "CMakeFiles/client.dir/src/client_main.c.o"
@@ -22,6 +28,12 @@
   "command": "/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I/home/g_raff/Projects/momentumC/src -I/home/g_raff/Projects/momentumC/deps/raylib/src -I/home/g_raff/Projects/momentumC/deps/box2d/src/../include -I/home/g_raff/Projects/momentumC/build/deps/box2d/src -O3 -DNDEBUG -std=gnu11 -o CMakeFiles/client.dir/src/net.c.o -c /home/g_raff/Projects/momentumC/src/net.c",
   "file": "/home/g_raff/Projects/momentumC/src/net.c",
   "output": "CMakeFiles/client.dir/src/net.c.o"
+},
+{
+  "directory": "/home/g_raff/Projects/momentumC/build",
+  "command": "/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -I/home/g_raff/Projects/momentumC/src -I/home/g_raff/Projects/momentumC/deps/raylib/src -I/home/g_raff/Projects/momentumC/deps/box2d/src/../include -I/home/g_raff/Projects/momentumC/build/deps/box2d/src -O3 -DNDEBUG -std=gnu11 -o CMakeFiles/client.dir/src/sim.c.o -c /home/g_raff/Projects/momentumC/src/sim.c",
+  "file": "/home/g_raff/Projects/momentumC/src/sim.c",
+  "output": "CMakeFiles/client.dir/src/sim.c.o"
 },
 {
   "directory": "/home/g_raff/Projects/momentumC/build",

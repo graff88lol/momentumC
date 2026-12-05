@@ -20,18 +20,20 @@ set(BOX2D_BENCHMARKS OFF CACHE BOOL "" FORCE)
 set(BOX2D_UNIT_TESTS OFF CACHE BOOL "" FORCE)
 add_subdirectory(deps/box2d EXCLUDE_FROM_ALL)
 
-# 1. Выделенный сервер (без графики)
+# 1. Выделенный сервер
 add_executable(server
     src/server_main.c
     src/net.c
+    src/sim.c
 )
 target_include_directories(server PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(server PRIVATE box2d m)
 
-# 2. Клиент (с графикой и редактором)
+# 2. Клиент (теперь со своей физической симуляцией Box2D)
 add_executable(client
     src/client_main.c
     src/net.c
+    src/sim.c
     src/editor.c
     src/render.c
 )

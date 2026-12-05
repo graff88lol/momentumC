@@ -1,16 +1,7 @@
 CMakeFiles/server.dir/src/server_main.c.o: \
   /home/g_raff/Projects/momentumC/src/server_main.c \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/box2d.h \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/base.h \
+  /home/g_raff/Projects/momentumC/src/protocol.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdbool.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stddef.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_header_macro.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_ptrdiff_t.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_size_t.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_wchar_t.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_null.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_max_align_t.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_offsetof.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdint.h \
   /usr/include/stdint.h /usr/include/bits/libc-header-start.h \
   /usr/include/features.h /usr/include/features-time64.h \
@@ -21,28 +12,20 @@ CMakeFiles/server.dir/src/server_main.c.o: \
   /usr/include/bits/typesizes.h /usr/include/bits/time64.h \
   /usr/include/bits/wchar.h /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-uintn.h /usr/include/bits/stdint-least.h \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/config.h \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/collision.h \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/math_types.h \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/constants.h \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/math_functions.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/float.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_header_macro.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_float.h \
-  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_infinity_nan.h \
-  /usr/include/math.h /usr/include/bits/math-vector.h \
-  /usr/include/bits/libm-simd-decl-stubs.h /usr/include/bits/floatn.h \
-  /usr/include/bits/floatn-common.h /usr/include/bits/flt-eval-method.h \
-  /usr/include/bits/fp-logb.h /usr/include/bits/fp-fast.h \
-  /usr/include/bits/mathcalls-helper-functions.h \
-  /usr/include/bits/mathcalls.h \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/id.h \
-  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/types.h \
-  /home/g_raff/Projects/momentumC/src/net.h /usr/include/netinet/in.h \
-  /usr/include/sys/socket.h /usr/include/bits/types/struct_iovec.h \
-  /usr/include/bits/socket.h /usr/include/sys/types.h \
-  /usr/include/bits/types/clock_t.h /usr/include/bits/types/clockid_t.h \
-  /usr/include/bits/types/time_t.h /usr/include/bits/types/timer_t.h \
+  /home/g_raff/Projects/momentumC/src/net.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stddef.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_header_macro.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_ptrdiff_t.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_size_t.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_wchar_t.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_null.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_max_align_t.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_offsetof.h \
+  /usr/include/netinet/in.h /usr/include/sys/socket.h \
+  /usr/include/bits/types/struct_iovec.h /usr/include/bits/socket.h \
+  /usr/include/sys/types.h /usr/include/bits/types/clock_t.h \
+  /usr/include/bits/types/clockid_t.h /usr/include/bits/types/time_t.h \
+  /usr/include/bits/types/timer_t.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/endian.h \
   /usr/include/endian.h /usr/include/bits/endian.h \
   /usr/include/bits/endianness.h /usr/include/bits/byteswap.h \
@@ -64,7 +47,27 @@ CMakeFiles/server.dir/src/server_main.c.o: \
   /usr/include/asm-generic/bitsperlong.h /usr/include/asm/sockios.h \
   /usr/include/asm-generic/sockios.h \
   /usr/include/bits/types/struct_osockaddr.h /usr/include/bits/in.h \
-  /home/g_raff/Projects/momentumC/src/protocol.h /usr/include/stdio.h \
+  /home/g_raff/Projects/momentumC/src/sim.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/box2d.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/base.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/config.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/collision.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/math_types.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/constants.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/math_functions.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/float.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_header_macro.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_float.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_infinity_nan.h \
+  /usr/include/math.h /usr/include/bits/math-vector.h \
+  /usr/include/bits/libm-simd-decl-stubs.h /usr/include/bits/floatn.h \
+  /usr/include/bits/floatn-common.h /usr/include/bits/flt-eval-method.h \
+  /usr/include/bits/fp-logb.h /usr/include/bits/fp-fast.h \
+  /usr/include/bits/mathcalls-helper-functions.h \
+  /usr/include/bits/mathcalls.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/id.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/src/../include/box2d/types.h \
+  /usr/include/stdio.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdarg.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stdarg___gnuc_va_list.h \
   /usr/include/bits/types/__fpos_t.h \

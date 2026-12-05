@@ -118,6 +118,7 @@ CMakeFiles/server.dir/src/server_main.c.o: /home/g_raff/Projects/momentumC/src/s
   /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/types.h \
   /home/g_raff/Projects/momentumC/src/net.h \
   /home/g_raff/Projects/momentumC/src/protocol.h \
+  /home/g_raff/Projects/momentumC/src/sim.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_float.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_header_macro.h \
   /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_infinity_nan.h \
@@ -236,12 +237,74 @@ CMakeFiles/server.dir/src/server_main.c.o: /home/g_raff/Projects/momentumC/src/s
   /usr/include/time.h \
   /usr/include/unistd.h
 
+CMakeFiles/server.dir/src/sim.c.o: /home/g_raff/Projects/momentumC/src/sim.c \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/base.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/box2d.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/collision.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/config.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/constants.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/id.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/math_functions.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/math_types.h \
+  /home/g_raff/Projects/momentumC/deps/box2d/include/box2d/types.h \
+  /home/g_raff/Projects/momentumC/src/protocol.h \
+  /home/g_raff/Projects/momentumC/src/sim.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_float.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_header_macro.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__float_infinity_nan.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_header_macro.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_max_align_t.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_null.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_offsetof.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_ptrdiff_t.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_size_t.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_wchar_t.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/float.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdbool.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stddef.h \
+  /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/stdint.h \
+  /usr/include/bits/floatn-common.h \
+  /usr/include/bits/floatn.h \
+  /usr/include/bits/flt-eval-method.h \
+  /usr/include/bits/fp-fast.h \
+  /usr/include/bits/fp-logb.h \
+  /usr/include/bits/libc-header-start.h \
+  /usr/include/bits/libm-simd-decl-stubs.h \
+  /usr/include/bits/long-double.h \
+  /usr/include/bits/math-vector.h \
+  /usr/include/bits/mathcalls-helper-functions.h \
+  /usr/include/bits/mathcalls.h \
+  /usr/include/bits/stdint-intn.h \
+  /usr/include/bits/stdint-least.h \
+  /usr/include/bits/stdint-uintn.h \
+  /usr/include/bits/time64.h \
+  /usr/include/bits/timesize.h \
+  /usr/include/bits/types.h \
+  /usr/include/bits/types/__locale_t.h \
+  /usr/include/bits/types/locale_t.h \
+  /usr/include/bits/typesizes.h \
+  /usr/include/bits/wchar.h \
+  /usr/include/bits/wordsize.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/gnu/stubs-64.h \
+  /usr/include/gnu/stubs.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/sys/cdefs.h
+
 server: CMakeFiles/server.dir/src/net.c.o \
   CMakeFiles/server.dir/src/server_main.c.o \
+  CMakeFiles/server.dir/src/sim.c.o \
   deps/box2d/src/libbox2d.a
 
 
 deps/box2d/src/libbox2d.a:
+
+CMakeFiles/server.dir/src/sim.c.o:
 
 CMakeFiles/server.dir/src/net.c.o:
 
@@ -353,6 +416,8 @@ CMakeFiles/server.dir/src/net.c.o:
 
 /usr/include/bits/confname.h:
 
+/home/g_raff/Projects/momentumC/src/sim.c:
+
 /usr/include/bits/types/struct_timeval.h:
 
 /home/g_raff/Projects/momentumC/src/net.h:
@@ -403,6 +468,8 @@ CMakeFiles/server.dir/src/net.c.o:
 
 /usr/include/bits/mathcalls-helper-functions.h:
 
+/home/g_raff/Projects/momentumC/src/sim.h:
+
 /usr/include/string.h:
 
 /usr/include/bits/byteswap.h:
@@ -420,6 +487,12 @@ CMakeFiles/server.dir/src/net.c.o:
 /usr/include/bits/stdio_lim.h:
 
 /usr/include/bits/types/__mbstate_t.h:
+
+/usr/include/bits/mathcalls.h:
+
+/usr/include/bits/types/__fpos_t.h:
+
+/usr/include/bits/types/clock_t.h:
 
 /usr/include/bits/types/locale_t.h:
 
@@ -514,9 +587,3 @@ CMakeFiles/server.dir/src/server_main.c.o:
 /home/g_raff/git_cloned/zig/build/stage3/lib/zig/include/__stddef_wchar_t.h:
 
 /usr/include/bits/libm-simd-decl-stubs.h:
-
-/usr/include/bits/types/__fpos_t.h:
-
-/usr/include/bits/types/clock_t.h:
-
-/usr/include/bits/mathcalls.h:

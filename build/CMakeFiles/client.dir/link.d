@@ -1,6 +1,7 @@
 client: \
  CMakeFiles/client.dir/src/client_main.c.o \
  CMakeFiles/client.dir/src/net.c.o \
+ CMakeFiles/client.dir/src/sim.c.o \
  CMakeFiles/client.dir/src/editor.c.o \
  CMakeFiles/client.dir/src/render.c.o \
  deps/raylib/raylib/libraylib.a \
@@ -17,6 +18,8 @@ client: \
 CMakeFiles/client.dir/src/client_main.c.o:
 
 CMakeFiles/client.dir/src/net.c.o:
+
+CMakeFiles/client.dir/src/sim.c.o:
 
 CMakeFiles/client.dir/src/editor.c.o:
 

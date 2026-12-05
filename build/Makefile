@@ -382,6 +382,33 @@ src/server_main.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/server_main.c.s
 .PHONY : src/server_main.c.s
 
+src/sim.o: src/sim.c.o
+.PHONY : src/sim.o
+
+# target to build an object file
+src/sim.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/sim.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/sim.c.o
+.PHONY : src/sim.c.o
+
+src/sim.i: src/sim.c.i
+.PHONY : src/sim.i
+
+# target to preprocess a source file
+src/sim.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/sim.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/sim.c.i
+.PHONY : src/sim.c.i
+
+src/sim.s: src/sim.c.s
+.PHONY : src/sim.s
+
+# target to generate assembly for a file
+src/sim.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/src/sim.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/sim.c.s
+.PHONY : src/sim.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -417,6 +444,9 @@ help:
 	@echo "... src/server_main.o"
 	@echo "... src/server_main.i"
 	@echo "... src/server_main.s"
+	@echo "... src/sim.o"
+	@echo "... src/sim.i"
+	@echo "... src/sim.s"
 .PHONY : help
 
 

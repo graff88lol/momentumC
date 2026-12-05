@@ -100,10 +100,24 @@ CMakeFiles/client.dir/src/net.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/client.dir/src/net.c.s"
 	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/net.c -o CMakeFiles/client.dir/src/net.c.s
 
+CMakeFiles/client.dir/src/sim.c.o: CMakeFiles/client.dir/flags.make
+CMakeFiles/client.dir/src/sim.c.o: /home/g_raff/Projects/momentumC/src/sim.c
+CMakeFiles/client.dir/src/sim.c.o: CMakeFiles/client.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/client.dir/src/sim.c.o"
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/sim.c.o -MF CMakeFiles/client.dir/src/sim.c.o.d -o CMakeFiles/client.dir/src/sim.c.o -c /home/g_raff/Projects/momentumC/src/sim.c
+
+CMakeFiles/client.dir/src/sim.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/client.dir/src/sim.c.i"
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/g_raff/Projects/momentumC/src/sim.c > CMakeFiles/client.dir/src/sim.c.i
+
+CMakeFiles/client.dir/src/sim.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/client.dir/src/sim.c.s"
+	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/g_raff/Projects/momentumC/src/sim.c -o CMakeFiles/client.dir/src/sim.c.s
+
 CMakeFiles/client.dir/src/editor.c.o: CMakeFiles/client.dir/flags.make
 CMakeFiles/client.dir/src/editor.c.o: /home/g_raff/Projects/momentumC/src/editor.c
 CMakeFiles/client.dir/src/editor.c.o: CMakeFiles/client.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/client.dir/src/editor.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/client.dir/src/editor.c.o"
 	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/editor.c.o -MF CMakeFiles/client.dir/src/editor.c.o.d -o CMakeFiles/client.dir/src/editor.c.o -c /home/g_raff/Projects/momentumC/src/editor.c
 
 CMakeFiles/client.dir/src/editor.c.i: cmake_force
@@ -117,7 +131,7 @@ CMakeFiles/client.dir/src/editor.c.s: cmake_force
 CMakeFiles/client.dir/src/render.c.o: CMakeFiles/client.dir/flags.make
 CMakeFiles/client.dir/src/render.c.o: /home/g_raff/Projects/momentumC/src/render.c
 CMakeFiles/client.dir/src/render.c.o: CMakeFiles/client.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/client.dir/src/render.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/client.dir/src/render.c.o"
 	/home/g_raff/git_cloned/zig/build/stage3/bin/zig cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/client.dir/src/render.c.o -MF CMakeFiles/client.dir/src/render.c.o.d -o CMakeFiles/client.dir/src/render.c.o -c /home/g_raff/Projects/momentumC/src/render.c
 
 CMakeFiles/client.dir/src/render.c.i: cmake_force
@@ -132,6 +146,7 @@ CMakeFiles/client.dir/src/render.c.s: cmake_force
 client_OBJECTS = \
 "CMakeFiles/client.dir/src/client_main.c.o" \
 "CMakeFiles/client.dir/src/net.c.o" \
+"CMakeFiles/client.dir/src/sim.c.o" \
 "CMakeFiles/client.dir/src/editor.c.o" \
 "CMakeFiles/client.dir/src/render.c.o"
 
@@ -140,6 +155,7 @@ client_EXTERNAL_OBJECTS =
 
 client: CMakeFiles/client.dir/src/client_main.c.o
 client: CMakeFiles/client.dir/src/net.c.o
+client: CMakeFiles/client.dir/src/sim.c.o
 client: CMakeFiles/client.dir/src/editor.c.o
 client: CMakeFiles/client.dir/src/render.c.o
 client: CMakeFiles/client.dir/build.make
@@ -156,7 +172,7 @@ client: /usr/lib/x86_64-linux-gnu/libICE.so
 client: /usr/lib/x86_64-linux-gnu/libX11.so
 client: /usr/lib/x86_64-linux-gnu/libXext.so
 client: CMakeFiles/client.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking C executable client"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/g_raff/Projects/momentumC/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking C executable client"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/client.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

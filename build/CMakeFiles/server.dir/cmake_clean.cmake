@@ -4,6 +4,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/server.dir/src/net.c.o.d"
   "CMakeFiles/server.dir/src/server_main.c.o"
   "CMakeFiles/server.dir/src/server_main.c.o.d"
+  "CMakeFiles/server.dir/src/sim.c.o"
+  "CMakeFiles/server.dir/src/sim.c.o.d"
   "server"
   "server.pdb"
 )
