@@ -1,6 +1,7 @@
 #include "protocol.h"
 #include "net.h"
 #include "sim.h"
+#include "server_ui.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stddef.h>
@@ -11,7 +12,7 @@
 typedef struct {
     struct sockaddr_in addr;
     double last_seen;
-    uint16_t ack_revisions[MAX_PLAYERS]; // Какие ревизии кораблей клиент уже знает
+    uint16_t ack_revisions[MAX_PLAYERS];
 } ServerNetPeer;
 
 static double now_sec(void) {
@@ -36,8 +37,8 @@ static int find_or_register_player(SimWorld* sim, ServerNetPeer* peers, const st
 
             sim->players[i].connected = true;
             sim->players[i].in_hangar = false;
-            sim->players[i].current_hangar_id = i;
-            sim->players[i].spawn_pos = sim->spawn_points[i];
+            sim->players[i].current_hangar_id = i % HANGAR_COUNT;
+            sim->players[i].spawn_pos = sim->spawn_points[i % MAX_PLAYERS];
 
             peers[i].addr = *from;
             peers[i].last_seen = t;
@@ -47,7 +48,7 @@ static int find_or_register_player(SimWorld* sim, ServerNetPeer* peers, const st
             }
 
             sim_build_default_ship(sim, i);
-            printf("[SERVER] Player #%d connected!\n", i + 1);
+            server_ui_log("Player #%d connected!", i + 1);
             return i;
         }
     }
@@ -69,9 +70,10 @@ int main(int argc, char** argv) {
     sim_init(&sim, seed);
     ServerNetPeer peers[MAX_PLAYERS] = {0};
 
-    printf("[SERVER] Sync packet size: %zu bytes (base: %zu bytes)\n",
-           sizeof(ServerStatePacket), offsetof(ServerStatePacket, blueprints));
-    printf("[SERVER] Listening on UDP 0.0.0.0:%u (seed: %u)\n", port, seed);
+    server_ui_init();
+    server_ui_log("Server started on UDP :%u (WS :8080)", port);
+    server_ui_log("Packet size: %zuB (base %zuB)",
+                  sizeof(ServerStatePacket), offsetof(ServerStatePacket, blueprints));
 
     const float tick_dt = 1.0f / 60.0f;
     const float sim_dt  = tick_dt * SIM_TIME_SCALE;
@@ -93,6 +95,7 @@ int main(int argc, char** argv) {
                     sim.hangars[h].player_stocks[p].fuel  += 1;
                 }
             }
+            server_ui_log("+1 resource added to all hangars");
         }
 
         struct sockaddr_in from;
@@ -102,20 +105,18 @@ int main(int argc, char** argv) {
             if (pid < 0) continue;
 
             uint8_t pkt_type = recv_buf[0];
-            
-if (pkt_type == PKT_CLIENT_INPUT && bytes >= (int)sizeof(ClientInputPacket)) {
-    memcpy(&sim.players[pid].last_input, recv_buf, sizeof(ClientInputPacket));
-    memcpy(peers[pid].ack_revisions, sim.players[pid].last_input.ack_revisions, sizeof(peers[pid].ack_revisions));
-}
- else if (pkt_type == PKT_CLIENT_ENTER_HANGAR) {
+            if (pkt_type == PKT_CLIENT_INPUT && bytes >= (int)sizeof(ClientInputPacket)) {
+                memcpy(&sim.players[pid].last_input, recv_buf, sizeof(ClientInputPacket));
+                memcpy(peers[pid].ack_revisions, sim.players[pid].last_input.ack_revisions, sizeof(peers[pid].ack_revisions));
+            } else if (pkt_type == PKT_CLIENT_ENTER_HANGAR) {
                 int docked = sim_get_docked_hangar(&sim, pid);
                 if (docked >= 0) {
                     sim_enter_hangar(&sim, pid, docked);
-                    printf("[SERVER] Player #%d entered Hangar #%d\n", pid + 1, docked + 1);
+                    server_ui_log("Player #%d entered Hangar #%d", pid + 1, docked + 1);
                 }
             } else if (pkt_type == PKT_CLIENT_RESPAWN) {
                 sim_respawn_player(&sim, pid);
-                printf("[SERVER] Player #%d respawned at Hangar #%d\n", pid + 1, sim.players[pid].current_hangar_id + 1);
+                server_ui_log("Player #%d respawned at Hangar #%d", pid + 1, sim.players[pid].current_hangar_id + 1);
             } else if (pkt_type == PKT_CLIENT_BLUEPRINT && bytes >= (int)sizeof(ClientBlueprintPacket)) {
                 ClientBlueprintPacket* bp_pkt = (ClientBlueprintPacket*)recv_buf;
                 int hid = bp_pkt->hangar_id;
@@ -124,7 +125,7 @@ if (pkt_type == PKT_CLIENT_INPUT && bytes >= (int)sizeof(ClientInputPacket)) {
                     sim.players[pid].in_hangar = false;
                     sim.players[pid].spawn_pos = sim.hangars[hid].pos;
                     sim_build_player_ship(&sim, pid, sim.hangars[hid].pos, bp_pkt->blocks, bp_pkt->block_count);
-                    printf("[SERVER] Player #%d launched from Hangar #%d\n", pid + 1, hid + 1);
+                    server_ui_log("Player #%d launched from Hangar #%d", pid + 1, hid + 1);
                 }
             }
         }
@@ -133,7 +134,7 @@ if (pkt_type == PKT_CLIENT_INPUT && bytes >= (int)sizeof(ClientInputPacket)) {
             if (sim.players[i].connected && (frame_start - peers[i].last_seen) > 10.0) {
                 if (b2Body_IsValid(sim.players[i].body_id)) b2DestroyBody(sim.players[i].body_id);
                 memset(&sim.players[i], 0, sizeof(SimPlayer));
-                printf("[SERVER] Player #%d timed out.\n", i + 1);
+                server_ui_log("Player #%d timed out", i + 1);
             }
         }
 
@@ -205,14 +206,43 @@ if (pkt_type == PKT_CLIENT_INPUT && bytes >= (int)sizeof(ClientInputPacket)) {
             net_send_to(&sock, &state, send_len, &peers[target].addr);
         }
 
-        double elapsed = now_sec() - frame_start;
-        if (elapsed < tick_dt) {
-            usleep((useconds_t)((tick_dt - elapsed) * 1e6));
+        // Обновление терминального интерфейса ncurses (30 FPS)
+        if ((sim_tick % 2) == 0) {
+            double idle_times[MAX_PLAYERS] = {0};
+            for (int i = 0; i < MAX_PLAYERS; i++) {
+                if (sim.players[i].connected) idle_times[i] = frame_start - peers[i].last_seen;
+            }
+
+            bool regen_world = false;
+            float next_inc = (float)(RESOURCE_TICK_SEC - (frame_start - last_income_time));
+            if (!server_ui_update_and_draw(&sim, port, sim_tick, next_inc, idle_times, &regen_world)) {
+                break;
+            }
+
+            if (regen_world) {
+                uint32_t new_seed = (uint32_t)time(NULL) ^ (sim_tick * 2654435761u);
+                sim_destroy(&sim);
+                sim_init(&sim, new_seed);
+                for (int i = 0; i < MAX_PLAYERS; i++) {
+                    if (sim.players[i].connected) {
+                        sim.players[i].in_hangar = false;
+                        sim.players[i].current_hangar_id = i % HANGAR_COUNT;
+                        sim.players[i].spawn_pos = sim.spawn_points[i % MAX_PLAYERS];
+                        for (int h = 0; h < HANGAR_COUNT; h++) sim.hangars[h].player_stocks[i] = (HangarStock){5, 5, 5};
+                        sim_build_default_ship(&sim, i);
+                    }
+                }
+                server_ui_log("World regenerated (seed: %u)", new_seed);
+            }
         }
-    }
 
-    sim_destroy(&sim);
-    net_close(&sock);
-    return 0;
+double elapsed = now_sec() - frame_start;
+if (elapsed < tick_dt) {
+usleep((useconds_t)((tick_dt - elapsed) * 1e6));
 }
-
+}
+server_ui_shutdown();
+sim_destroy(&sim);
+net_close(&sock);
+return 0;
+}
