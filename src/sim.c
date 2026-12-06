@@ -265,6 +265,9 @@ void sim_build_player_ship(SimWorld* sim, int pid, b2Vec2 pos, const NetBlueprin
             b->max_hp = HP_CANNON;
         } else if (bp[i].type == BLOCK_STORAGE) {
             b->max_hp = HP_STORAGE;
+        } else if (bp[i].type == BLOCK_FUEL_TANK) { // <--- ДОБАВИТЬ
+            b->max_hp = HP_FUEL_TANK;
+            b->fuel = FUEL_TANK_CAPACITY; // Полная заправка при выходе из ангара
         } else {
             b->max_hp = HP_HULL;
         }
@@ -284,18 +287,19 @@ void sim_build_default_ship(SimWorld* sim, int pid) {
     SimPlayer* p = &sim->players[pid];
     float facing_dir = (pid == 0) ? 1.0f : -1.0f;
     float cannon_angle = (facing_dir > 0.0f) ? 0.0f : 3.14159265f;
-    NetBlueprintBlock bp[9] = {
-        { 0,  0, BLOCK_HULL,     0.0f, 0.0f, 0, {0}},
-        {-1,  0, BLOCK_HULL,     0.0f, 0.0f, 0, {0}},
-        { 1,  0, BLOCK_HULL,     0.0f, 0.0f, 0, {0}},
-        { 0, -1, BLOCK_STORAGE,  0.0f, 0.0f, 0, {0}},
-        { 0, -2, BLOCK_CANNON,   cannon_angle, 0.0f, 0, {0}},
-        {-1,  1, BLOCK_THRUSTER, -3.14159265f * 0.5f, THRUSTER_FORCE, 0, {0}},
-        { 1,  1, BLOCK_THRUSTER, -3.14159265f * 0.5f, THRUSTER_FORCE, 0, {0}},
-        {-2,  0, BLOCK_THRUSTER, 0.0f, THRUSTER_FORCE, 0, {0}},
-        { 2,  0, BLOCK_THRUSTER, 3.14159265f, THRUSTER_FORCE, 0, {0}}
+    NetBlueprintBlock bp[10] = {
+        { 0,  0, BLOCK_HULL,      0.0f, 0.0f, 0, {0}},
+        {-1,  0, BLOCK_HULL,      0.0f, 0.0f, 0, {0}},
+        { 1,  0, BLOCK_HULL,      0.0f, 0.0f, 0, {0}},
+        { 0, -1, BLOCK_STORAGE,   0.0f, 0.0f, 0, {0}},
+        { 0, -2, BLOCK_CANNON,    cannon_angle, 0.0f, 0, {0}},
+        { 0,  1, BLOCK_FUEL_TANK, 0.0f, 0.0f, 0, {0}}, // <--- ДОБАВИТЬ: стартовый топливный бак
+        {-1,  1, BLOCK_THRUSTER,  -3.14159265f * 0.5f, THRUSTER_FORCE, 0, {0}},
+        { 1,  1, BLOCK_THRUSTER,  -3.14159265f * 0.5f, THRUSTER_FORCE, 0, {0}},
+        {-2,  0, BLOCK_THRUSTER,  0.0f, THRUSTER_FORCE, 0, {0}},
+        { 2,  0, BLOCK_THRUSTER,  3.14159265f, THRUSTER_FORCE, 0, {0}}
     };
-    sim_build_player_ship(sim, pid, p->spawn_pos, bp, 9);
+    sim_build_player_ship(sim, pid, p->spawn_pos, bp, 10);
 }
 
 void sim_enter_hangar(SimWorld* sim, int pid, int hangar_id) {
@@ -341,6 +345,7 @@ void sim_respawn_player(SimWorld* sim, int pid) {
     p->in_hangar = false;
     p->current_hangar_id = best_h;
     sim_build_default_ship(sim, pid);
+    sim_enter_hangar(sim, pid, best_h); // <--- ДОБАВИТЬ: после респавна игрок появляется в ангаре
 }
 
 static void sim_spawn_projectile(SimWorld* sim, b2Vec2 pos, b2Vec2 vel, float damage, b2BodyId owner) {
@@ -361,6 +366,17 @@ static void sim_step_ship(SimWorld* sim, int pid, float dt) {
     b2Vec2 ship_vel = b2Body_GetLinearVelocity(p->body_id);
     ClientInputPacket in = p->last_input;
 
+    // ---> ДОБАВИТЬ: Считаем общее топливо во всех живых баках <---
+    float total_fuel = 0.0f;
+    int active_tanks = 0;
+    for (int i = 0; i < p->block_count; i++) {
+        if (p->blocks[i].active && p->blocks[i].bp.type == BLOCK_FUEL_TANK && p->blocks[i].fuel > 0.0f) {
+            total_fuel += p->blocks[i].fuel;
+            active_tanks++;
+        }
+    }
+    int firing_thrusters = 0;
+
     for (int i = 0; i < p->block_count; i++) {
         SimBlock* b = &p->blocks[i];
         if (!b->active) continue;
@@ -379,8 +395,9 @@ static void sim_step_ship(SimWorld* sim, int pid, float dt) {
             float ry = (float)b->bp.gy - com.y;
             float ang = (rx * b->dir.y - ry * b->dir.x) * in.torque;
 
-            if (lin + ang > EPS) {
+            if (lin + ang > EPS && total_fuel > 0.001f) { // <--- ИЗМЕНИТЬ: работает только при наличии топлива
                 b->throttle = 1.0f;
+                firing_thrusters++;
                 b2Vec2 world_force = b2Body_GetWorldVector(p->body_id, (b2Vec2){b->dir.x * b->bp.max_force, b->dir.y * b->bp.max_force});
                 b2Vec2 world_pt = b2Body_GetWorldPoint(p->body_id, (b2Vec2){(float)b->bp.gx, (float)b->bp.gy});
                 b2Body_ApplyForce(p->body_id, world_force, world_pt, true);
@@ -397,6 +414,17 @@ static void sim_step_ship(SimWorld* sim, int pid, float dt) {
 
             b2Vec2 recoil = {-world_dir.x * 12.0f, -world_dir.y * 12.0f};
             b2Body_ApplyLinearImpulse(p->body_id, recoil, world_pos, true);
+        }
+    }
+
+    // ---> ДОБАВИТЬ: Равномерно тратим топливо во всех непустых баках <---
+    if (firing_thrusters > 0 && active_tanks > 0) {
+        float burn = ((float)firing_thrusters * FUEL_BURN_PER_THRUSTER * dt) / (float)active_tanks;
+        for (int i = 0; i < p->block_count; i++) {
+            if (p->blocks[i].active && p->blocks[i].bp.type == BLOCK_FUEL_TANK && p->blocks[i].fuel > 0.0f) {
+                p->blocks[i].fuel -= burn;
+                if (p->blocks[i].fuel < 0.0f) p->blocks[i].fuel = 0.0f;
+            }
         }
     }
 
@@ -438,6 +466,78 @@ static void sim_step_ship(SimWorld* sim, int pid, float dt) {
         }
     }
 }
+static void sim_explode_fuel_tank(SimWorld* sim, b2Vec2 pos, float fuel_amount) {
+    float ratio = fuel_amount / FUEL_TANK_CAPACITY;
+    if (ratio < 0.15f) ratio = 0.15f;
+
+    float radius = FUEL_EXPLOSION_RADIUS * (0.5f + 0.5f * ratio);
+    float max_dmg = FUEL_EXPLOSION_MAX_DMG * ratio;
+    float max_imp = FUEL_EXPLOSION_IMPULSE * ratio;
+
+    for (int p = 0; p < MAX_PLAYERS; p++) {
+        SimPlayer* sp = &sim->players[p];
+        if (!sp->connected || sp->in_hangar || !b2Body_IsValid(sp->body_id)) continue;
+
+        bool hit_ship = false;
+        for (int b = 0; b < sp->block_count; b++) {
+            SimBlock* blk = &sp->blocks[b];
+            if (!blk->active) continue;
+
+            b2Vec2 bpos = b2Body_GetWorldPoint(sp->body_id, (b2Vec2){(float)blk->bp.gx, (float)blk->bp.gy});
+            float dx = bpos.x - pos.x;
+            float dy = bpos.y - pos.y;
+            float dist = hypotf(dx, dy);
+
+            if (dist <= radius) {
+                float falloff = 1.0f - (dist / radius);
+                blk->hp -= max_dmg * falloff;
+
+                if (dist > 0.01f) {
+                    b2Vec2 imp = {(dx / dist) * max_imp * falloff, (dy / dist) * max_imp * falloff};
+                    b2Body_ApplyLinearImpulse(sp->body_id, imp, bpos, true);
+                }
+
+                if (blk->hp <= 0.0f) {
+                    float saved_fuel = blk->fuel;
+                    blk->hp = 0.0f;
+                    blk->active = false;
+                    b2DestroyShape(blk->shape_id, false);
+                    hit_ship = true;
+                    if (blk->bp.type == BLOCK_FUEL_TANK && saved_fuel > 5.0f) {
+                        sim_explode_fuel_tank(sim, bpos, saved_fuel * 0.5f);
+                    }
+                }
+            }
+        }
+        if (hit_ship) {
+            b2Body_UpdateMassFromShapes(sp->body_id);
+            sim_detach_disconnected_blocks(sim, sp);
+        }
+    }
+
+    int min_x = (int)floorf(pos.x - radius);
+    int max_x = (int)ceilf(pos.x + radius);
+    int min_y = (int)floorf(pos.y - radius);
+    int max_y = (int)ceilf(pos.y + radius);
+    for (int y = min_y; y <= max_y; y++) {
+        for (int x = min_x; x <= max_x; x++) {
+            if (x < 0 || x >= WORLD_GRID_W || y < 0 || y >= WORLD_GRID_H) continue;
+            SimWorldTile* t = &sim->world[y][x];
+            if (t->type != WORLD_TILE_HULL) continue;
+            float dist = hypotf((x + 0.5f) - pos.x, (y + 0.5f) - pos.y);
+            if (dist <= radius) {
+                t->hp -= max_dmg * (1.0f - dist / radius);
+                if (t->hp <= 0.0f) {
+                    sim_drop_block_loot(sim, BLOCK_HULL, NULL, 0, (b2Vec2){x + 0.5f, y + 0.5f});
+                    t->type = WORLD_TILE_EMPTY;
+                    t->hp = 0.0f;
+                    b2DestroyShape(t->shape_id, false);
+                }
+            }
+        }
+    }
+}
+
 
 static void sim_spawn_debris(SimWorld* sim, const SimBlock* src_blk, b2BodyId ship_body) {
     for (int i = 0; i < MAX_DEBRIS; i++) {
@@ -461,6 +561,7 @@ static void sim_spawn_debris(SimWorld* sim, const SimBlock* src_blk, b2BodyId sh
             d->bp = src_blk->bp;
             d->hp = src_blk->hp;
             d->max_hp = src_blk->max_hp;
+            d->fuel = src_blk->fuel; // <--- ДОБАВИТЬ: переносим топливо в оторванный бак
             d->body_id = body;
             d->tag = (BodyUserTag){OBJ_DEBRIS_BLOCK, d}; // Не забудь добавить OBJ_DEBRIS_BLOCK = 3 в PhysicsObjKind!
 
@@ -535,7 +636,11 @@ static void sim_step_debris(SimWorld* sim, float dt) {
         d->hp -= DEBRIS_DECAY_PER_SEC * dt;
         if (d->hp <= 0.0f) {
             b2Vec2 pos = b2Body_GetPosition(d->body_id);
-            sim_drop_block_loot(sim, d->bp.type, d->bp.stored_res, d->bp.stored_count, pos);
+            if (d->bp.type == BLOCK_FUEL_TANK) {
+                sim_explode_fuel_tank(sim, pos, d->fuel);
+            } else {
+                sim_drop_block_loot(sim, d->bp.type, d->bp.stored_res, d->bp.stored_count, pos);
+            }
             b2DestroyBody(d->body_id);
             d->active = false;
         }
@@ -561,7 +666,7 @@ void sim_step(SimWorld* sim, float dt) {
         b2Vec2 step = {pr->vel.x * dt, pr->vel.y * dt};
 
         b2RayResult hit = b2World_CastRayClosest(sim->world_id, pr->pos, step, filter);
-        if (hit.hit) {
+        if (hit.hit && hit.fraction > 0.001f) {
             b2BodyId hit_body = b2Shape_GetBody(hit.shapeId);
             if (!B2_ID_EQUALS(hit_body, pr->owner_body)) {
                 BodyUserTag* tag = (BodyUserTag*)b2Shape_GetUserData(hit.shapeId);
@@ -571,36 +676,74 @@ void sim_step(SimWorld* sim, float dt) {
                         if (blk && blk->active) {
                             blk->hp -= pr->damage;
                             if (blk->hp <= 0.0f) {
-                                b2Vec2 drop_pos = b2Body_GetWorldPoint(hit_body, (b2Vec2){(float)blk->bp.gx, (float)blk->bp.gy});
-                                sim_drop_block_loot(sim, blk->bp.type, blk->bp.stored_res, blk->bp.stored_count, drop_pos);
-blk->hp = 0.0f;
-blk->active = false;
-b2DestroyShape(blk->shape_id, true);
-}
-}
-} else if (tag->kind == OBJ_WORLD_TILE) {
-SimWorldTile* tile = (SimWorldTile*)tag->ptr;
-if (tile && tile->type == WORLD_TILE_HULL) {
-tile->hp -= pr->damage;
-if (tile->hp <= 0.0f) {
-b2Vec2 drop_pos = {(float)tile->gx + 0.5f, (float)tile->gy + 0.5f};
-sim_drop_block_loot(sim, BLOCK_HULL, NULL, 0, drop_pos);
-tile->type = WORLD_TILE_EMPTY;
-tile->hp = 0.0f;
-b2DestroyShape(tile->shape_id, false);
-}
-}
-}
-}
-pr->active = false;
-continue;
-}
-}
-pr->pos.x += step.x;
-pr->pos.y += step.y;
-if (pr->pos.x < 0.0f || pr->pos.x > WORLD_GRID_W || pr->pos.y < 0.0f || pr->pos.y > WORLD_GRID_H) {
-pr->active = false;
-}
-}
-b2World_Step(sim->world_id, dt, 4);
+                                b2Vec2 drop_pos = b2Body_GetWorldPoint(
+                                    hit_body, (b2Vec2){(float)blk->bp.gx, (float)blk->bp.gy});
+                                uint8_t btype = blk->bp.type;
+                                float saved_fuel = blk->fuel;
+                                uint8_t saved_res[STORAGE_CAPACITY];
+                                uint8_t saved_cnt = blk->bp.stored_count;
+                                memcpy(saved_res, blk->bp.stored_res, STORAGE_CAPACITY);
+
+                                blk->hp = 0.0f;
+                                blk->active = false;
+                                b2DestroyShape(blk->shape_id, true);
+
+                                for (int p = 0; p < MAX_PLAYERS; p++) {
+                                    if (B2_ID_EQUALS(sim->players[p].body_id, hit_body)) {
+                                        sim_detach_disconnected_blocks(sim, &sim->players[p]);
+                                        break;
+                                    }
+                                }
+
+                                if (btype == BLOCK_FUEL_TANK) {
+                                    sim_explode_fuel_tank(sim, drop_pos, saved_fuel);
+                                } else {
+                                    sim_drop_block_loot(sim, btype, saved_res, saved_cnt, drop_pos);
+                                }
+                            }
+                        }
+                    } else if (tag->kind == OBJ_DEBRIS_BLOCK) {
+                        SimDebris* deb = (SimDebris*)tag->ptr;
+                        if (deb && deb->active) {
+                            deb->hp -= pr->damage;
+                            if (deb->hp <= 0.0f) {
+                                b2Vec2 pos = b2Body_GetPosition(deb->body_id);
+                                if (deb->bp.type == BLOCK_FUEL_TANK) {
+                                    sim_explode_fuel_tank(sim, pos, deb->fuel);
+                                } else {
+                                    sim_drop_block_loot(sim, deb->bp.type, deb->bp.stored_res,
+                                                        deb->bp.stored_count, pos);
+                                }
+                                b2DestroyBody(deb->body_id);
+                                deb->active = false;
+                            }
+                        }
+                    } else if (tag->kind == OBJ_WORLD_TILE) {
+                        SimWorldTile* tile = (SimWorldTile*)tag->ptr;
+                        if (tile && tile->type == WORLD_TILE_HULL) {
+                            tile->hp -= pr->damage;
+                            if (tile->hp <= 0.0f) {
+                                b2Vec2 drop_pos = {(float)tile->gx + 0.5f, (float)tile->gy + 0.5f};
+                                sim_drop_block_loot(sim, BLOCK_HULL, NULL, 0, drop_pos);
+                                tile->type = WORLD_TILE_EMPTY;
+                                tile->hp = 0.0f;
+                                b2DestroyShape(tile->shape_id, false);
+                            }
+                        }
+                    }
+                }
+                pr->active = false;
+                continue;
+            }
+        }
+
+        pr->pos.x += step.x;
+        pr->pos.y += step.y;
+        if (pr->pos.x < 0.0f || pr->pos.x > WORLD_GRID_W || pr->pos.y < 0.0f || pr->pos.y > WORLD_GRID_H) {
+            pr->active = false;
+        }
+    }
+
+    sim_step_debris(sim, dt);
+    b2World_Step(sim->world_id, dt, 4);
 }

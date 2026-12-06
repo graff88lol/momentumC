@@ -41,6 +41,8 @@ static void get_block_cost(BlockType t, int* s, int* m, int* f) {
     else if (t == BLOCK_THRUSTER) { *s = 1; *f = 1; }
     else if (t == BLOCK_CANNON)   { *s = 1; *m = 1; *f = 1; }
     else if (t == BLOCK_STORAGE)  { *s = 1; *m = 1; }
+    else if (t == BLOCK_FUEL_TANK) { *s = 1; *f = 2; }
+
 }
 
 static bool try_pay_from_hangar(ShipEditor* ed, BlockType t) {
@@ -80,6 +82,7 @@ void editor_update(ShipEditor* ed, Vector2 grid_center_px, float cell_size_px) {
     if (IsKeyPressed(KEY_TWO))   ed->selected_tool = BLOCK_THRUSTER;
     if (IsKeyPressed(KEY_THREE)) ed->selected_tool = BLOCK_CANNON;
     if (IsKeyPressed(KEY_FOUR))  ed->selected_tool = BLOCK_STORAGE;
+    if (IsKeyPressed(KEY_FIVE)) ed->selected_tool = BLOCK_FUEL_TANK;
 
     float wheel = GetMouseWheelMove();
     if (wheel != 0.0f) ed->brush_angle += (wheel > 0 ? 15.0f : -15.0f) * DEG2RAD;

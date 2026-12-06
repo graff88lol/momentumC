@@ -149,6 +149,7 @@ static Color get_block_base_color(uint8_t type, bool is_core, bool is_mine) {
     if (type == BLOCK_THRUSTER) return DARKBLUE;
     if (type == BLOCK_CANNON)   return MAROON;
     if (type == BLOCK_STORAGE)  return (Color){45, 95, 75, 255};
+    if (type == BLOCK_FUEL_TANK) return (Color){25, 115, 160, 255};
     if (is_core) return is_mine ? GOLD : ORANGE;
     return GRAY;
 }
@@ -304,6 +305,7 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
             float world_dir_angle = sang + b->bp.angle;
             Vector2 world_dir = {cosf(world_dir_angle), sinf(world_dir_angle)};
 
+
             if (b->bp.type == BLOCK_THRUSTER) {
                 draw_nozzle_world(pos_px, world_dir, b->throttle, PPM);
             } else if (b->bp.type == BLOCK_CANNON) {
@@ -311,6 +313,14 @@ void render_sim_flight_scene(const SimWorld* sim, bool connected, uint8_t my_id,
             } else if (b->bp.type == BLOCK_STORAGE) {
                 DrawCircleLines((int)pos_px.x, (int)pos_px.y, PPM * 0.5f, Fade(LIME, 0.35f));
                 draw_storage_contents(pos_px, b->bp.stored_res, b->bp.stored_count, sim->sim_time, PPM);
+            } else if (b->bp.type == BLOCK_FUEL_TANK) {
+                float fr = b->fuel / FUEL_TANK_CAPACITY;
+                if (fr < 0.0f) fr = 0.0f;
+                if (fr > 1.0f) fr = 1.0f;
+                DrawCircleLines((int)pos_px.x, (int)pos_px.y, PPM * 0.34f, SKYBLUE);
+                if (fr > 0.01f) {
+                    DrawCircleV(pos_px, PPM * 0.28f * fr, (Color){60, 215, 255, 255});
+                }
             }
 
             if (b->hp < b->max_hp) {
@@ -444,6 +454,28 @@ update_and_draw_particles(dt);
         DrawText(TextFormat("CORE HP: %.0f / %.0f  (Blocks: %d)", core_hp, core_max_hp, alive_blocks),
                  bar_x + bar_w + 12, bar_y + 1, 17, bar_col);
 
+        // Считаем текущее и максимальное топливо во всех живых баках корабля
+        float total_fuel = 0.0f;
+        float max_fuel = 0.0f;
+        for (int i = 0; i < me->block_count; i++) {
+            if (me->blocks[i].active && me->blocks[i].bp.type == BLOCK_FUEL_TANK) {
+                total_fuel += me->blocks[i].fuel;
+                max_fuel += FUEL_TANK_CAPACITY;
+            }
+        }
+
+        int fbar_y = bar_y + 24;
+        float fuel_ratio = (max_fuel > 0.0f) ? (total_fuel / max_fuel) : 0.0f;
+        Color fcol = (fuel_ratio > 0.25f) ? (Color){50, 200, 240, 255} : ORANGE;
+        if (total_fuel <= 0.1f) fcol = RED;
+
+        DrawRectangle(bar_x, fbar_y, bar_w, bar_h, (Color){30, 34, 42, 220});
+        DrawRectangle(bar_x + 2, fbar_y + 2, (int)((bar_w - 4) * fuel_ratio), bar_h - 4, fcol);
+        DrawRectangleLines(bar_x, fbar_y, bar_w, bar_h, RAYWHITE);
+        DrawText(TextFormat("FUEL: %.0f / %.0f%s", total_fuel, max_fuel,
+                 (total_fuel <= 0.1f) ? "  [EMPTY!]" : ""),
+                 bar_x + bar_w + 12, fbar_y + 1, 17, fcol);
+
         // Мигающее предупреждение о критическом состоянии ядра
         if (core_hp <= 0.0f || core_ratio <= 0.30f) {
             bool blink = ((int)(sim->sim_time * 6.0f) % 2) == 0;
@@ -540,5 +572,9 @@ DrawCircleLines(com_x, com_y, 10.0f, RED);
 
     bx = draw_text_with_res_icon("[4] Storage: 1", bx, by, 18, SKYBLUE, RES_STEEL);
     draw_text_with_res_icon("1", bx, by, 18, SKYBLUE, RES_MECH);
-DrawText("LMB - Build / Rotate | RMB - Salvage (Refunds to Hangar) | Wheel/QE - Angle | TAB - Launch!", 20, 74, 18, LIGHTGRAY);
+    DrawText("LMB - Build / Rotate | RMB - Salvage (Refunds to Hangar) | Wheel/QE - Angle | TAB - Launch!", 20, 74, 18, LIGHTGRAY);
+
+    DrawText("  ", bx, by, 18, SKYBLUE); bx += 14;
+    bx = draw_text_with_res_icon("[5] Tank: 1", bx, by, 18, SKYBLUE, RES_STEEL);
+    draw_text_with_res_icon("2", bx, by, 18, SKYBLUE, RES_FUEL);
 }

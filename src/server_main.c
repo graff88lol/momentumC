@@ -22,6 +22,7 @@ static double now_sec(void) {
 }
 
 static int find_or_register_player(SimWorld* sim, ServerNetPeer* peers, const struct sockaddr_in* from, double t) {
+    // 1. Поиск уже подключённого игрока (НЕ трогаем его корабль!)
     for (int i = 0; i < MAX_PLAYERS; i++) {
         if (sim->players[i].connected &&
             peers[i].addr.sin_addr.s_addr == from->sin_addr.s_addr &&
@@ -30,6 +31,7 @@ static int find_or_register_player(SimWorld* sim, ServerNetPeer* peers, const st
             return i;
         }
     }
+    // 2. Регистрация нового игрока (ставим его в ангар только ОДИН раз при входе!)
     for (int i = 0; i < MAX_PLAYERS; i++) {
         if (!sim->players[i].connected) {
             memset(&sim->players[i], 0, sizeof(SimPlayer));
@@ -48,7 +50,8 @@ static int find_or_register_player(SimWorld* sim, ServerNetPeer* peers, const st
             }
 
             sim_build_default_ship(sim, i);
-            server_ui_log("Player #%d connected!", i + 1);
+            sim_enter_hangar(sim, i, i % HANGAR_COUNT);
+            server_ui_log("Player #%d connected in Hangar #%d!", i + 1, (i % HANGAR_COUNT) + 1);
             return i;
         }
     }

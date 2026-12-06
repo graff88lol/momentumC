@@ -23,12 +23,6 @@
 #define STORAGE_CAPACITY 4
 #define THRUSTER_FORCE 130.0f
 
-#define HP_HULL 40.0f
-#define HP_THRUSTER 15.0f
-#define HP_CANNON 40.0f
-#define HP_STORAGE 40.0f
-#define CANNON_DAMAGE 10.0f
-#define CANNON_COOLDOWN 1.0f
 
 #define HANGAR_COUNT 3
 #define HANGAR_RADIUS 2.6f
@@ -36,13 +30,31 @@
 
 #define SIM_TIME_SCALE 0.4f // Скорость течения времени в физике (0.4 = замедление в 2.5 раза)
 
+
+#define HP_HULL 40.0f
+#define HP_THRUSTER 15.0f
+#define HP_CANNON 40.0f
+#define HP_STORAGE 40.0f
+#define HP_FUEL_TANK 25.0f
+
+#define FUEL_TANK_CAPACITY 100.0f
+#define FUEL_BURN_PER_THRUSTER 4.5f
+#define FUEL_EXPLOSION_RADIUS 3.5f
+#define FUEL_EXPLOSION_MAX_DMG 45.0f
+#define FUEL_EXPLOSION_IMPULSE 35.0f
+
+#define CANNON_DAMAGE 10.0f
+#define CANNON_COOLDOWN 1.0f
+
 typedef enum {
     BLOCK_NONE = 0,
     BLOCK_HULL,
     BLOCK_THRUSTER,
     BLOCK_CANNON,
-    BLOCK_STORAGE
+    BLOCK_STORAGE,
+    BLOCK_FUEL_TANK
 } BlockType;
+
 
 typedef enum {
     WORLD_TILE_EMPTY = 0,

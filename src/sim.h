@@ -21,6 +21,7 @@ typedef struct {
     float cooldown;
     float hp;
     float max_hp;
+    float fuel;
     b2ShapeId shape_id;
     BodyUserTag tag;
     bool active;
@@ -72,6 +73,7 @@ typedef struct {
     NetBlueprintBlock bp;
     float hp;
     float max_hp;
+    float fuel;
     b2BodyId body_id;
     BodyUserTag tag;
 } SimDebris;

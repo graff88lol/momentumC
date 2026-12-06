@@ -29,7 +29,11 @@ static float g_next_income_sec = 60.0f;
 
 static ShipEditor g_editor;
 static GameMode g_mode = MODE_FLIGHT;
+static double g_ignore_hangar_until = 0.0;
 static uint8_t g_recv_buf[4096];
+
+static bool g_prev_srv_in_hangar = false;
+static bool g_had_first_sync = false;
 
 static void send_blueprint(void) {
     ClientBlueprintPacket pkt = {0};
@@ -72,13 +76,43 @@ static void apply_server_sync(const ServerStatePacket* st) {
             sp->last_input = ns->last_input;
         }
 
+        // Если пришла новая ревизия чертежа — собираем блоки (даже если корабль в ангаре)
+        // 1. Обновляем чертёж корабля, если пришла новая ревизия от сервера
+        if (sp->ship_revision != ns->ship_revision &&
+            st->includes_blueprints && st->blueprints[i].revision == ns->ship_revision) {
+            sp->spawn_pos = (b2Vec2){ns->pos_x, ns->pos_y};
+            sim_build_player_ship(&g_sim, i, sp->spawn_pos, st->blueprints[i].blocks, st->blueprints[i].block_count);
+            sp->ship_revision = ns->ship_revision;
+            if (ns->in_hangar) {
+                sim_enter_hangar(&g_sim, i, ns->current_hangar_id);
+            }
+        }
+
+        // 2. Если сервер говорит, что игрок в ангаре
         if (ns->in_hangar) {
-            if (!sp->in_hangar) sim_enter_hangar(&g_sim, i, ns->current_hangar_id);
+            if (!sp->in_hangar) {
+                sim_enter_hangar(&g_sim, i, ns->current_hangar_id);
+            }
+            // Открываем редактор ТОЛЬКО при первом входе или при переходе 0 -> 1 со стороны сервера!
+            if (i == (int)g_my_pid && sp->ship_revision == ns->ship_revision &&
+                (!g_had_first_sync || !g_prev_srv_in_hangar)) {
+                editor_enter_hangar(&g_editor, ns->current_hangar_id,
+                                    g_sim.hangars[ns->current_hangar_id].player_stocks[g_my_pid],
+                                    &g_sim.players[g_my_pid]);
+                g_mode = MODE_EDITOR;
+                g_prev_srv_in_hangar = true;
+                g_had_first_sync = true;
+            }
             continue;
         }
 
-        // Если корабль пересобрался в ангаре (новая ревизия) и в пакете есть чертеж — перестраиваем тело
-        if ((sp->ship_revision != ns->ship_revision || !b2Body_IsValid(sp->body_id) || sp->in_hangar) &&
+        if (i == (int)g_my_pid) {
+            g_prev_srv_in_hangar = false;
+            g_had_first_sync = true;
+        }
+
+        // 3. Если сервер говорит, что игрок в полёте, а локально он ещё в ангаре или без тела
+        if ((sp->in_hangar || !b2Body_IsValid(sp->body_id)) &&
             st->includes_blueprints && st->blueprints[i].revision == ns->ship_revision) {
             sp->in_hangar = false;
             sp->spawn_pos = (b2Vec2){ns->pos_x, ns->pos_y};
